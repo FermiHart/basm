@@ -113,6 +113,134 @@ def verify_contract(obj, contract, source, target=None, expected=None):
     return result.stdout
 
 
+def policy_admission(args, obj):
+    """Evaluate an optional external policy against a matching portable package."""
+    if not getattr(args, "policy", None):
+        return None
+    from portable_closure import canonical_json_bytes, parse_json_bytes
+    from portable_evidence import Member, PackagePaths
+    from portable_policy import evaluate_policy, load_anchors, load_policy
+
+    policy = load_policy(args.policy)
+    anchors = load_anchors(args.anchors)
+    requirements = policy["requirements"]
+    needs_analysis = any(requirements.get(field) for field in
+                         ("contracts", "targets", "checkers", "analyses"))
+    if needs_analysis and not args.contract:
+        raise ValueError("policy requires contract analysis but generation has no contract_result")
+    result = evaluate_policy(policy, anchors, args.portable_package)
+    if result["decision"] != "admit":
+        raise ValueError("admission policy refused: " + "; ".join(result["reasons"]))
+
+    package = PackagePaths(args.portable_package)
+    raw = (package.root / "manifest.json").read_bytes()
+    manifest = parse_json_bytes(raw)
+    if canonical_json_bytes(manifest) != raw:
+        raise ValueError("portable package manifest is not canonical")
+    members = {item["id"]: item for item in manifest["members"]}
+    if "object" not in members or members["object"]["role"] != "artifact":
+        raise ValueError("portable package has no object member")
+    item = members["object"]
+    member = Member(item["id"], item["role"], item["path"], item["sha256"],
+                    item["size"], item["required"])
+    package_object = package.resolve_member(member)
+    if digest(package_object) != digest(obj):
+        raise ValueError("portable package object does not match generation object")
+    return result
+
+
+def read_generation_manifest(root: Path) -> dict:
+    """Read the strict generation manifest, rejecting duplicate keys."""
+    with regular_reader(root / "current.json") as stream:
+        raw = stream.read(MANIFEST_MAX + 1)
+    if len(raw) > MANIFEST_MAX:
+        raise ValueError("generation manifest exceeds size limit")
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate manifest key")
+            result[key] = value
+        return result
+
+    manifest = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(manifest, dict) \
+            or set(manifest) != {"schema", "generation", "trust", "files"} \
+            or manifest["schema"] != SCHEMA:
+        raise ValueError("invalid generation manifest schema")
+    return manifest
+
+
+def freshness_requested(args) -> bool:
+    return any(getattr(args, name, None) is not None for name in (
+        "freshness_anchors", "freshness_state", "freshness_signing_key",
+        "freshness_now", "freshness_min_sequence", "freshness_state_digest",
+    ))
+
+
+def freshness_config(args, publishing: bool) -> dict | None:
+    """Resolve the optional external freshness authority."""
+    if not freshness_requested(args):
+        return None
+    if not getattr(args, "freshness_anchors", None) \
+            or not getattr(args, "freshness_state", None):
+        raise ValueError("freshness requires --freshness-anchors and --freshness-state")
+    if publishing and not getattr(args, "freshness_signing_key", None):
+        raise ValueError("freshness publication requires --freshness-signing-key")
+    now = getattr(args, "freshness_now", None)
+    if now is not None and (not isinstance(now, int)
+                            or isinstance(now, bool) or now < 0):
+        raise ValueError("invalid --freshness-now")
+    minimum = getattr(args, "freshness_min_sequence", None)
+    if minimum is None:
+        minimum = 1
+    if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 1:
+        raise ValueError("invalid --freshness-min-sequence")
+    expected = getattr(args, "freshness_state_digest", None)
+    if expected is not None and (
+            not isinstance(expected, str)
+            or not __import__("re").fullmatch(r"[0-9a-f]{64}", expected)):
+        raise ValueError("invalid --freshness-state-digest")
+    from portable_policy import load_anchors
+    from portable_verify import _load_key
+
+    config = {
+        "anchors": load_anchors(args.freshness_anchors),
+        "state": args.freshness_state,
+        "now": now,
+        "min_sequence": minimum,
+        "expected_state_digest": expected,
+    }
+    if publishing:
+        config["seed"] = _load_key(args.freshness_signing_key,
+                                   "freshness signing key")
+    return config
+
+
+def fsync_directory(path: Path) -> None:
+    if hasattr(os, "O_DIRECTORY"):
+        fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
+def write_pointer(root: Path, encoded: bytes) -> Path:
+    fd, name = tempfile.mkstemp(prefix=".current-", suffix=".json", dir=root)
+    temporary = Path(name)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+    return temporary
+
+
 def publish(args):
     root = args.root.resolve()
     generations = root / "generations"
@@ -140,6 +268,7 @@ def publish(args):
             result_path = stage / "contract-result.json"
             result_path.write_text(verify_contract(obj, args.contract, args.source, args.contract_target))
             members.append(("contract_result", result_path))
+        policy_admission(args, obj)
         records = {}
         for name, path in members:
             with path.open("rb") as stream:
@@ -152,29 +281,53 @@ def publish(args):
         if {k: records["attestation"][k] for k in ("sha256", "bytes")} != verified_proof:
             raise ValueError("attestation changed before generation publication")
         encoded = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
-        fd, name = tempfile.mkstemp(prefix=".current-", suffix=".json", dir=root)
-        pointer_temp = Path(name)
-        with os.fdopen(fd, "wb") as stream:
-            stream.write(encoded)
-            stream.flush()
-            os.fsync(stream.fileno())
-        # Completed generation directory entries precede publication of its pointer.
-        if hasattr(os, "O_DIRECTORY"):
-            for directory in (stage, generations):
-                fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
-                try:
-                    os.fsync(fd)
-                finally:
-                    os.close(fd)
-        os.replace(pointer_temp, root / "current.json")
-        pointer_temp = None
-        committed = True
-        if hasattr(os, "O_DIRECTORY"):
-            fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
-            try:
-                os.fsync(fd)
-            finally:
-                os.close(fd)
+        freshness = freshness_config(args, True)
+        if freshness is not None:
+            from portable_freshness import (
+                create_state,
+                load_state,
+                state_digest,
+                state_lock,
+                verify_state,
+                write_state,
+            )
+
+            with state_lock(freshness["state"]):
+                previous = load_state(freshness["state"], allow_missing=True)
+                previous_info = None
+                if previous is not None:
+                    previous_info = verify_state(
+                        previous, freshness["anchors"], freshness["now"],
+                        expected_state_digest=freshness["expected_state_digest"])
+                elif freshness["expected_state_digest"] is not None:
+                    raise ValueError("freshness state is missing for expected digest")
+                sequence = previous_info["sequence"] + 1 if previous_info else 1
+                if sequence < freshness["min_sequence"]:
+                    raise ValueError("freshness sequence would not reach required floor")
+                previous_digest = state_digest(previous) if previous else None
+                next_state = create_state(
+                    manifest, sequence, previous_digest, freshness["seed"],
+                    freshness["anchors"], freshness["now"])
+                # State first, pointer second: a crash between them leaves a
+                # mismatch that verification rejects, never a false admission.
+                write_state(freshness["state"], next_state)
+                pointer_temp = write_pointer(root, encoded)
+                # Completed generation directory entries precede publication.
+                fsync_directory(stage)
+                fsync_directory(generations)
+                os.replace(pointer_temp, root / "current.json")
+                pointer_temp = None
+                committed = True
+                fsync_directory(root)
+        else:
+            pointer_temp = write_pointer(root, encoded)
+            # Completed generation directory entries precede publication.
+            fsync_directory(stage)
+            fsync_directory(generations)
+            os.replace(pointer_temp, root / "current.json")
+            pointer_temp = None
+            committed = True
+            fsync_directory(root)
         return manifest
     finally:
         if pointer_temp is not None:
@@ -184,22 +337,19 @@ def publish(args):
             shutil.rmtree(stage)
 
 
-def verify(args):
+def _verify_generation(args, freshness: dict | None):
     root = args.root.resolve()
-    with regular_reader(root / "current.json") as stream:
-        raw = stream.read(MANIFEST_MAX + 1)
-    if len(raw) > MANIFEST_MAX:
-        raise ValueError("generation manifest exceeds size limit")
-    def unique(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError("duplicate manifest key")
-            result[key] = value
-        return result
-    manifest = json.loads(raw, object_pairs_hook=unique)
-    if set(manifest) != {"schema", "generation", "trust", "files"} or manifest["schema"] != SCHEMA:
-        raise ValueError("invalid generation manifest schema")
+    manifest = read_generation_manifest(root)
+    if freshness is not None:
+        from portable_freshness import load_state, verify_manifest
+        state = load_state(freshness["state"])
+        freshness_result = verify_manifest(
+            manifest, freshness["anchors"], now=freshness["now"],
+            min_sequence=freshness["min_sequence"],
+            expected_state_digest=freshness["expected_state_digest"],
+            state=state)
+    else:
+        freshness_result = None
     generation = manifest["generation"]
     if not isinstance(generation, str) or not generation.startswith("generation-") or \
             Path(generation).name != generation or generation in (".", ".."):
@@ -235,10 +385,25 @@ def verify(args):
                  {k: manifest["files"]["attestation"][k] for k in ("sha256", "bytes")})
     if args.contract:
         verify_contract(paths["object"], args.contract, args.source, args.contract_target, paths["contract_result"])
+    policy_result = policy_admission(args, paths["object"])
     # A manifest's trust label cannot grant authority; the caller supplies a key.
-    return {"schema": SCHEMA, "generation": generation, "status": "verified",
-            "trust": "external-key-verified" if args.trusted_key else "integrity-only",
-            "contract_status": "VERIFIED_WITHIN_MODEL" if args.contract else "not-requested"}
+    result = {"schema": SCHEMA, "generation": generation, "status": "verified",
+              "trust": "external-key-verified" if args.trusted_key else "integrity-only",
+              "contract_status": "VERIFIED_WITHIN_MODEL" if args.contract else "not-requested"}
+    if policy_result is not None:
+        result["policy_decision"] = policy_result
+    if freshness_result is not None:
+        result["freshness"] = freshness_result
+    return result
+
+
+def verify(args):
+    freshness = freshness_config(args, False)
+    if freshness is None:
+        return _verify_generation(args, None)
+    from portable_freshness import state_lock
+    with state_lock(freshness["state"]):
+        return _verify_generation(args, freshness)
 
 
 def main():
@@ -251,11 +416,27 @@ def main():
         parser.add_argument("--trusted-key")
         parser.add_argument("--contract", type=Path, help="Require the independent bounded ABI contract before admission")
         parser.add_argument("--contract-target", type=Path, help="Consumer-declared CPU/OS configuration for --contract")
+        parser.add_argument("--policy", type=Path, help="Optional external admission policy")
+        parser.add_argument("--anchors", type=Path, help="External anchors for --policy")
+        parser.add_argument("--portable-package", type=Path,
+                            help="Portable package whose object must match the generation")
+        parser.add_argument("--freshness-anchors", type=Path,
+                            help="External anchors authorizing freshness state")
+        parser.add_argument("--freshness-state", type=Path,
+                            help="External monotonic freshness state")
+        parser.add_argument("--freshness-now", type=int,
+                            help="Explicit time for freshness key validity")
+        parser.add_argument("--freshness-min-sequence", type=int,
+                            help="Minimum acceptable external state sequence")
+        parser.add_argument("--freshness-state-digest",
+                            help="Expected current state digest for CAS/rollback detection")
         parser.add_argument("--source", type=Path, required=name == "publish",
                             help="Source input; also required when verifying a source-bound contract")
         if name == "publish":
             parser.add_argument("--target-profile", choices=("public", "beyond"), default="public")
             parser.add_argument("--sign", type=Path)
+            parser.add_argument("--freshness-signing-key", type=Path,
+                                help="Seed authorized for the freshness role")
             parser.add_argument("--include", action="append", default=[])
             parser.add_argument("--define", action="append", default=[])
     args = ap.parse_args()
@@ -263,6 +444,18 @@ def main():
         ap.error("signed publication requires both --sign and an external --trusted-key")
     if args.contract_target and not args.contract:
         ap.error("--contract-target requires --contract")
+    if any((args.policy, args.anchors, args.portable_package)) and not all(
+            (args.policy, args.anchors, args.portable_package)):
+        ap.error("--policy, --anchors and --portable-package must be supplied together")
+    if freshness_requested(args):
+        if not args.freshness_anchors or not args.freshness_state:
+            ap.error("freshness requires --freshness-anchors and --freshness-state")
+        if args.operation == "publish" and not args.freshness_signing_key:
+            ap.error("freshness publication requires --freshness-signing-key")
+        if args.freshness_min_sequence is not None and args.freshness_min_sequence < 1:
+            ap.error("--freshness-min-sequence must be at least 1")
+        if args.freshness_now is not None and args.freshness_now < 0:
+            ap.error("--freshness-now cannot be negative")
     try:
         result = publish(args) if args.operation == "publish" else verify(args)
         print(json.dumps(result, sort_keys=True))

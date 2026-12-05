@@ -1,0 +1,24 @@
+{
+  "gate": "tests/campaign and check_standalone.py",
+  "kind": "design-contract-and-regression",
+  "note": "Evidence is the referenced design contract plus the regression suites that exercise it.",
+  "references": [
+    {
+      "bytes": 2109,
+      "path": "docs/waves/w13/admission-policy.md",
+      "sha256": "563a89d9b569f3f91de5c08d098d28bab1fe594a3422dc937f19dce0705d67d5"
+    },
+    {
+      "bytes": 722,
+      "path": "docs/waves/w13/ACCEPTANCE.md",
+      "sha256": "3121cd1f5f998e3e0454f7c1a0aebb2e3ef01149848a26a696653b82dd7b7aaa"
+    },
+    {
+      "bytes": 6521,
+      "path": "tests/campaign/test_portable_policy.py",
+      "sha256": "361a215d0959ecbd9aa4e508d9f1ef133e8280dd85d141e6ea11720f7feb25c4"
+    }
+  ],
+  "schema": "basm-wave-evidence-reference-v1",
+  "wave": "W13"
+}

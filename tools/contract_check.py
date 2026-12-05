@@ -648,6 +648,9 @@ class Parser(argparse.ArgumentParser):
 def main(argv=None):
     parser = Parser(description=__doc__)
     parser.add_argument("--object")
+    parser.add_argument("--image")
+    parser.add_argument("--post-link-result")
+    parser.add_argument("--expect-object-receipt")
     parser.add_argument("--contract")
     parser.add_argument("--target")
     parser.add_argument("--source")
@@ -657,15 +660,28 @@ def main(argv=None):
                         help="Compare validated declarations; never grants verification or publication authority")
     try:
         args = parser.parse_args(argv)
-        if args.compare_contracts:
-            if args.describe or any((args.object, args.contract, args.target, args.source, args.expect)):
+        if args.image:
+            if args.describe or args.compare_contracts or args.object:
+                refuse("ARGUMENTS", "--image is mutually exclusive with --object/--describe/--compare-contracts")
+            if not args.contract or not args.post_link_result:
+                refuse("ARGUMENTS", "--image requires --contract and --post-link-result")
+            from final_contract import check_final_image
+            result = check_final_image(args.image, args.post_link_result,
+                                       args.contract, args.target, args.source,
+                                       args.expect_object_receipt, args.expect)
+        elif args.compare_contracts:
+            if args.describe or any((args.object, args.contract, args.target, args.source, args.expect,
+                                     args.post_link_result, args.expect_object_receipt)):
                 refuse("ARGUMENTS", "Contract comparison does not take artifact or inventory inputs")
             result = compare_contracts(*args.compare_contracts)
         elif args.describe:
-            if any((args.object, args.contract, args.target, args.source, args.expect)):
+            if any((args.object, args.contract, args.target, args.source, args.expect,
+                    args.post_link_result, args.expect_object_receipt)):
                 refuse("ARGUMENTS", "--describe does not take artifact inputs")
             result = {"schema": "bearbasm-contract-model-v1", "model": MODEL, "forms": FORMS, "limits": LIMITS}
         else:
+            if args.post_link_result or args.expect_object_receipt:
+                refuse("ARGUMENTS", "post-link options require --image")
             if not args.object or not args.contract:
                 refuse("ARGUMENTS", "--object and --contract are required")
             result = check(args.object, args.contract, args.target, args.source, args.expect)

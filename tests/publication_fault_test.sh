@@ -255,7 +255,7 @@ try:
     require(diagnostic in ("0", "1"), "BASM_PUBLICATION_DIAGNOSTIC must be 0 or 1")
     staged = work / "source"
     staged.mkdir()
-    source_files = ["basm.c", "sign.c", "sign.h", "sha256_ni.h", "tests/publication_fault_test.c"]
+    source_files = ["basm.c", "sign.c", "sign.h", "sha256_ni.h", "version.h", "tests/publication_fault_test.c"]
     source_files += [str(p.relative_to(root)) for folder, pattern in
                      (("modules", "*.inc"), ("intent", "*.inc"), ("isa", "*.h"))
                      for p in sorted((root / folder).glob(pattern))]

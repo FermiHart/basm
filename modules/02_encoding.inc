@@ -1716,6 +1716,7 @@ static void enc_adc_rotate(InsnKind kind, const char *op) {
 }
 
 static void enc_mov_dispatch(void) {
+    if (g_ntok < 3) die("mov requires two operands");
     const Reg *plain_dst=reg_find(g_tok[1]);
     const Reg *plain_src=(g_ntok==3 && isalpha((unsigned char)g_tok[2][0]))?reg_find(g_tok[2]):NULL;
     if(plain_dst && plain_src){ enc_mov_rr(plain_dst,plain_src); return; }

@@ -1,0 +1,81 @@
+{
+  "schema": "basm-chain-contract-v1",
+  "version": 1,
+  "stages": [
+    {
+      "id": "assembly",
+      "lane": "basm-host",
+      "inputs": ["source", "include", "incbin", "configuration", "assembler"],
+      "outputs": ["object", "attestation"],
+      "output_formats": ["elf64-relocatable", "basm-attestation-v4"],
+      "executes_payload": false
+    },
+    {
+      "id": "link",
+      "lane": "host-ld",
+      "inputs": ["object", "library-member", "linker-script", "configuration", "linker"],
+      "outputs": ["executable", "link-closure"],
+      "output_formats": ["elf64-executable", "basm-link-closure-v1"],
+      "executes_payload": false
+    },
+    {
+      "id": "capsule",
+      "lane": "basm-capsule-v1",
+      "inputs": ["executable", "resource", "configuration", "chain-evidence"],
+      "outputs": ["capsule", "capsule-manifest"],
+      "output_formats": ["basm-capsule-v1", "basm-capsule-manifest-v1"],
+      "executes_payload": false
+    }
+  ],
+  "relations": [
+    {
+      "id": "toolchain-custody",
+      "kind": "existing-elftool-attestation",
+      "rule": "proof[i].output_sha256 == proof[i+1].tool_sha256",
+      "scope": "toolchain artifact custody only"
+    },
+    {
+      "id": "artifact-derivation",
+      "kind": "derives-from",
+      "rule": "executable evidence names input object evidence digests and final image digest",
+      "scope": "artifact transformation only"
+    },
+    {
+      "id": "final-analysis",
+      "kind": "checked-by",
+      "rule": "final-image contract result binds image, function bytes, contract, target and checker",
+      "scope": "declared local properties only"
+    },
+    {
+      "id": "capsule-content",
+      "kind": "contains",
+      "rule": "capsule manifest names every executable, resource and configuration member",
+      "scope": "declared content only"
+    }
+  ],
+  "evidence": {
+    "object": "basm-attestation-v4",
+    "link_closure": "basm-link-closure-v1",
+    "executable": "basm-executable-evidence-v1",
+    "final_analysis": "bearbasm-final-image-contract-result-v1",
+    "capsule": "basm-capsule-manifest-v1"
+  },
+  "trust": {
+    "authority": "external anchors",
+    "artifact_identity": "sha256 and size",
+    "evidence_identity": "canonical json digest with domain separation",
+    "analysis_implied": false,
+    "execution_implied": false,
+    "confinement_implied": false,
+    "unknown_fields": "reject",
+    "downgrade": "reject"
+  },
+  "capsule": {
+    "required": ["executable", "manifest"],
+    "optional": ["resource", "configuration", "chain-evidence"],
+    "consumer": "external admission before any loader",
+    "loader_guarantees": [],
+    "runtime_isolation_guarantees": []
+  },
+  "unavailable": ["BearLinker", "sovereign-link", "Beyond-guest", "capsule-loader"]
+}

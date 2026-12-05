@@ -4,9 +4,9 @@
   "repository": "https://github.com/FermiHart/basm",
   "version_baseline": "0.1.0-dev.1",
   "planned_waves": 40,
-  "accepted_waves": 0,
-  "next_wave": "W01",
-  "status": "NOT_STARTED",
+  "accepted_waves": 40,
+  "next_wave": "W40",
+  "status": "COMPLETE",
   "scope": "Future assembly, analysis and evidence capabilities. Planned items are not claims about the current implementation.",
   "compatibility": [
     "Preserve existing assembler functions, CLI contracts and toolchain consumers.",
@@ -56,7 +56,7 @@
     {
       "id": "W01",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Contrato de evolução e consumidores",
       "observable_delivery": "Inventário da CLI, funções, formatos, toolchains e consumidores atuais, com contrato de compatibilidade e baseline identificada.",
       "acceptance_criteria": [
@@ -68,7 +68,7 @@
     {
       "id": "W02",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Modelo de portabilidade e escopo da evidência",
       "observable_delivery": "Decisão de projeto sobre identidade de conteúdo, localização dos arquivos e significado de uma verificação portátil.",
       "acceptance_criteria": [
@@ -82,7 +82,7 @@
     {
       "id": "W03",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Contrato versionado da evidência portátil",
       "observable_delivery": "Especificação revisável da representação, bytes assinados, versionamento e compatibilidade, antes de implementar o novo formato.",
       "acceptance_criteria": [
@@ -97,7 +97,7 @@
     {
       "id": "W04",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Identidades e resolução de caminhos portáveis",
       "observable_delivery": "Resolução explícita entre identidades autenticadas e arquivos fornecidos pelo consumidor.",
       "acceptance_criteria": [
@@ -111,7 +111,7 @@
     {
       "id": "W05",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Fechamento das entradas realmente consumidas",
       "observable_delivery": "Inventário portátil de fonte, includes, incbin e configuração, apoiado nos snapshots já usados pela atestação v4.",
       "acceptance_criteria": [
@@ -126,7 +126,7 @@
     {
       "id": "W06",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Verificador portátil independente e offline",
       "observable_delivery": "Caminho de verificação externa do contrato portátil, com resultado limitado ao que foi efetivamente conferido.",
       "acceptance_criteria": [
@@ -141,7 +141,7 @@
     {
       "id": "W07",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Transporte e publicação consistentes da evidência",
       "observable_delivery": "Fluxo opcional para entregar um conjunto completo de artefatos e provas, com regras explícitas de publicação local.",
       "acceptance_criteria": [
@@ -156,7 +156,7 @@
     {
       "id": "W08",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Migração e reprodutibilidade da portabilidade",
       "observable_delivery": "Matriz de compatibilidade entre consumidores antigos e novos, com fixtures reproduzíveis em raízes distintas.",
       "acceptance_criteria": [
@@ -172,7 +172,7 @@
     {
       "id": "W09",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Negativos da atestação portátil",
       "observable_delivery": "Corpus adversarial e relatórios retidos para parsers, resolução e fechamento de dependências.",
       "acceptance_criteria": [
@@ -188,7 +188,7 @@
     {
       "id": "W10",
       "block": "B1",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Checkpoint local de atestação portátil",
       "observable_delivery": "Checkpoint local com especificação, artefatos identificados e evidência consolidada das waves 01–09.",
       "acceptance_criteria": [
@@ -202,7 +202,7 @@
     {
       "id": "W11",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Modelo de confiança e responsabilidades",
       "observable_delivery": "Contrato que separa integridade criptográfica, identidade aprovada, política e propriedades verificadas.",
       "acceptance_criteria": [
@@ -216,7 +216,7 @@
     {
       "id": "W12",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Âncoras externas e identidades permitidas",
       "observable_delivery": "Mecanismo opcional de seleção de confiança pelo consumidor, definido antes de fixar interface ou armazenamento.",
       "acceptance_criteria": [
@@ -230,7 +230,7 @@
     {
       "id": "W13",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Contrato da política de admissão",
       "observable_delivery": "Projeto de política declarativa e limitada para requisitos de evidência, perfil, target e análises opcionais.",
       "acceptance_criteria": [
@@ -245,7 +245,7 @@
     {
       "id": "W14",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Identidade da política e ciclo de vida das chaves",
       "observable_delivery": "Regras para fixar política e verificadores e tratar rotação ou revogação de identidades.",
       "acceptance_criteria": [
@@ -260,7 +260,7 @@
     {
       "id": "W15",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Avaliador e decisões determinísticas",
       "observable_delivery": "Avaliador opcional com resultado humano e estruturado, razões causais e semântica de saída definida pelo projeto.",
       "acceptance_criteria": [
@@ -275,7 +275,7 @@
     {
       "id": "W16",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Admissão no publicador existente",
       "observable_delivery": "Integração opcional ao publicador de gerações, sem substituir o assembler nem retirar interfaces existentes.",
       "acceptance_criteria": [
@@ -290,7 +290,7 @@
     {
       "id": "W17",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Recibos auditáveis de decisão",
       "observable_delivery": "Registro verificável das identidades e razões usadas na decisão de admissão.",
       "acceptance_criteria": [
@@ -305,7 +305,7 @@
     {
       "id": "W18",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Frescor, rollback e concorrência da admissão",
       "observable_delivery": "Política opcional de atualização com estado externo confiável e regras de concorrência e recuperação.",
       "acceptance_criteria": [
@@ -321,7 +321,7 @@
     {
       "id": "W19",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Negativos de confiança e política",
       "observable_delivery": "Campanha adversarial de signatário, política, recibos e seleção de gerações.",
       "acceptance_criteria": [
@@ -338,7 +338,7 @@
     {
       "id": "W20",
       "block": "B2",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Marco local: primeiro produto útil",
       "observable_delivery": "Fluxo documentado de evidência portátil e admissão opcional por confiança e política, pronto para revisão local.",
       "acceptance_criteria": [
@@ -353,7 +353,7 @@
     {
       "id": "W21",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Contrato de estágios e derivação",
       "observable_delivery": "Projeto da cadeia objeto→executável→cápsula, com consumidores e responsabilidades de cada etapa.",
       "acceptance_criteria": [
@@ -367,7 +367,7 @@
     {
       "id": "W22",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Fechamento das entradas da ligação",
       "observable_delivery": "Captura das entradas realmente usadas pelo linker dentro do recorte de integração aprovado.",
       "acceptance_criteria": [
@@ -381,7 +381,7 @@
     {
       "id": "W23",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Evidência do executável final",
       "observable_delivery": "Registro que vincula os objetos admitidos, a transformação de link e os bytes finais produzidos.",
       "acceptance_criteria": [
@@ -396,7 +396,7 @@
     {
       "id": "W24",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Verificação independente pós-link",
       "observable_delivery": "Verificador da imagem final e de sua ligação às entradas, no subconjunto ELF declarado.",
       "acceptance_criteria": [
@@ -411,7 +411,7 @@
     {
       "id": "W25",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Contratos sobre os bytes finais",
       "observable_delivery": "Regra explícita de revalidação das propriedades locais do checker após a ligação.",
       "acceptance_criteria": [
@@ -425,7 +425,7 @@
     {
       "id": "W26",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Contrato e fechamento da cápsula",
       "observable_delivery": "Especificação do conteúdo, configuração, consumidor e identidade da cápsula antes de escolher seu formato.",
       "acceptance_criteria": [
@@ -441,7 +441,7 @@
     {
       "id": "W27",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Empacotamento e evidência da cápsula",
       "observable_delivery": "Empacotamento opcional do conteúdo declarado e vínculo autenticado com o executável verificado.",
       "acceptance_criteria": [
@@ -456,7 +456,7 @@
     {
       "id": "W28",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Verificação da cadeia completa",
       "observable_delivery": "Verificador dos vínculos e papéis de confiança de objeto, executável e cápsula.",
       "acceptance_criteria": [
@@ -473,7 +473,7 @@
     {
       "id": "W29",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Consumo local e controlado da cápsula",
       "observable_delivery": "Integração demonstrável com o consumidor escolhido no contrato, usando fixture benigna revisada.",
       "acceptance_criteria": [
@@ -487,7 +487,7 @@
     {
       "id": "W30",
       "block": "B3",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Checkpoint local da cadeia de artefatos",
       "observable_delivery": "Checkpoint com cadeia completa, evidência de cada transformação e limitações por consumidor.",
       "acceptance_criteria": [
@@ -502,7 +502,7 @@
     {
       "id": "W31",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Integração de interfaces e toolchains",
       "observable_delivery": "Matriz integrada dos fluxos antigos e opcionais novos entre assembler, verificadores e consumidores.",
       "acceptance_criteria": [
@@ -517,7 +517,7 @@
     {
       "id": "W32",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Entradas hostis e fronteiras de leitura",
       "observable_delivery": "Corpus integrado para parsers, política, ELF, caminhos e pacotes de evidência.",
       "acceptance_criteria": [
@@ -531,7 +531,7 @@
     {
       "id": "W33",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Limites de recursos e custo observado",
       "observable_delivery": "Orçamentos explícitos dos caminhos novos e medições comparáveis de custo e regressão.",
       "acceptance_criteria": [
@@ -546,7 +546,7 @@
     {
       "id": "W34",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Falhas de I/O e recuperação transacional",
       "observable_delivery": "Evidência de recuperação dos fluxos de publicação, admissão, transporte e instalação afetados.",
       "acceptance_criteria": [
@@ -563,7 +563,7 @@
     {
       "id": "W35",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Segredos e privacidade da proveniência",
       "observable_delivery": "Revisão verificável dos conteúdos exportados, recibos e diagnósticos.",
       "acceptance_criteria": [
@@ -579,7 +579,7 @@
     {
       "id": "W36",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "UX de inspeção e decisão",
       "observable_delivery": "Ajuda e receitas pequenas para montagem, evidência e admissão, com detalhes avançados opcionais.",
       "acceptance_criteria": [
@@ -595,7 +595,7 @@
     {
       "id": "W37",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Empacotamento e reprodução por terceiros",
       "observable_delivery": "Pacotes fonte e binários com identidades, dependências opcionais e instalação/removal verificáveis.",
       "acceptance_criteria": [
@@ -612,7 +612,7 @@
     {
       "id": "W38",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Qualificação integrada do candidato",
       "observable_delivery": "Relatório consolidado dos gates aplicáveis sobre snapshots exatos dos binários e fontes candidatos.",
       "acceptance_criteria": [
@@ -632,7 +632,7 @@
     {
       "id": "W39",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Revisão independente e prontidão operacional",
       "observable_delivery": "Revisão independente do candidato, seus contratos, evidências e procedimentos de falha ou atualização.",
       "acceptance_criteria": [
@@ -646,7 +646,7 @@
     {
       "id": "W40",
       "block": "B4",
-      "status": "PENDING",
+      "status": "ACCEPTED",
       "name": "Marco local: candidato integrado",
       "observable_delivery": "Checkpoint final do candidato integrado, com artefatos, contratos, relatórios e continuidade registrados.",
       "acceptance_criteria": [

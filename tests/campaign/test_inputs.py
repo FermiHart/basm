@@ -110,6 +110,12 @@ def cases():
     bad("memory_trailing_text_prefetch", "section .text\nprefetcht0 [rbx]junk\n")
     bad("memory_trailing_text_macro", "%define MEM [rbx]junk\nsection .text\nmov eax,MEM\n")
     ok("memory_trailing_comment", "section .text\nmov eax,[rbx]   ; comentario valido\n", bytes.fromhex("8b03"), section=".text")
+    bad("memory_trailing_text", "section .text\nmov eax,[rbx]garbage\n")
+    bad("memory_trailing_text_lea", "section .text\nlea rax,[rbx+rcx*4]junk\n")
+    bad("memory_trailing_text_sse", "section .text\nmovdqa xmm0,[rbx]junk\n")
+    bad("memory_trailing_text_prefetch", "section .text\nprefetcht0 [rbx]junk\n")
+    bad("memory_trailing_text_macro", "%define MEM [rbx]junk\nsection .text\nmov eax,MEM\n")
+    ok("memory_trailing_comment", "section .text\nmov eax,[rbx]   ; comentario valido\n", bytes.fromhex("8b03"), section=".text")
 
     # Control-transfer signatures: exactly one comma-free target, with an
     # optional short/near qualifier only where the encoder supports it.

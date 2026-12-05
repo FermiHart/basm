@@ -98,6 +98,14 @@ def source_entries(root: Path) -> tuple[dict, dict]:
             read_regular(root / name)
             excluded.append(name)
             continue
+        if (len(path.parts) >= 4 and path.parts[0] == "docs"
+                and path.parts[1] == "waves" and path.parts[3] == "evidence"):
+            # Raw wave logs and captured corpora can contain local paths and
+            # large fixtures.  Keep the wave contracts, omit raw evidence from
+            # the source distribution, and record the exclusion explicitly.
+            read_regular(root / name)
+            excluded.append(name)
+            continue
         allow = (name in ALLOWED_ROOT_FILES or name in PUBLIC_ASSET_FILES or
                  path.parts[0] in ALLOWED_DIRECTORIES and
                  (path.suffix in SOURCE_SUFFIXES or path.name in ("Makefile", "LICENSE", "NOTICE")))
@@ -117,9 +125,14 @@ def source_entries(root: Path) -> tuple[dict, dict]:
         raise ValueError("source distribution requires explicitly Git-staged files: " + ", ".join(absent))
     commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True, timeout=20).strip()
     dirty = bool(subprocess.check_output(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"], timeout=20))
+    excluded_evidence = sorted(name for name in excluded
+                               if "/evidence/" in name)
+    excluded_published = sorted(name for name in excluded
+                                if "/evidence/" not in name)
     return entries, {"source_commit": commit, "tracked_worktree_modified": dirty,
                      "selection": "allowlisted Git-tracked worktree files; no untracked files or declared published packages",
-                     "excluded_published_artifacts": sorted(excluded)}
+                     "excluded_published_artifacts": excluded_published,
+                     "excluded_wave_evidence": excluded_evidence}
 
 
 def documentation_entries(root: Path) -> dict:
