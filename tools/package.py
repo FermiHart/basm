@@ -5,6 +5,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import errno
+import fcntl
 import gzip
 import hashlib
 import io
@@ -17,6 +20,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_ROOT_FILES = {
@@ -181,14 +185,41 @@ def complete_entries(entries: dict, metadata: dict) -> dict:
     return result
 
 
-def write_archive(destination: Path, prefix: str, entries: dict, epoch: int) -> None:
+def path_identity(path: Path):
+    """Identity of the directory entry itself; never follow a final symlink."""
+    try:
+        info = os.stat(path, follow_symlinks=False)
+    except FileNotFoundError:
+        return None
+    return (info.st_dev, info.st_ino)
+
+
+def stage_bytes(destination: Path, data: bytes, mode: int = 0o644) -> Path:
+    """Complete one output in an exclusively created sibling temporary."""
+    descriptor, name = tempfile.mkstemp(prefix=".bear-basm-", dir=destination.parent)
+    temporary = Path(name)
+    try:
+        with os.fdopen(descriptor, "wb") as output:
+            output.write(data)
+            output.flush()
+            os.fsync(output.fileno())
+        temporary.chmod(mode)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+    return temporary
+
+
+def stage_archive(destination: Path, prefix: str, entries: dict, epoch: int) -> tuple[Path, str]:
+    """Write the deterministic archive to a sibling temporary and hash its bytes."""
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", prefix):
         raise ValueError("unsafe archive prefix")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    fd, name = tempfile.mkstemp(prefix=".bear-basm-", dir=destination.parent)
+    descriptor, name = tempfile.mkstemp(prefix=".bear-basm-", dir=destination.parent)
     temporary = Path(name)
     try:
-        with os.fdopen(fd, "wb") as output:
+        digest = hashlib.sha256()
+        with os.fdopen(descriptor, "w+b") as output:
             with gzip.GzipFile(filename="", mode="wb", fileobj=output, mtime=epoch, compresslevel=9) as compressed:
                 with tarfile.open(fileobj=compressed, mode="w", format=tarfile.USTAR_FORMAT) as archive:
                     for relative, (content, mode) in sorted(entries.items()):
@@ -201,10 +232,121 @@ def write_archive(destination: Path, prefix: str, entries: dict, epoch: int) -> 
                         archive.addfile(member, io.BytesIO(content))
             output.flush()
             os.fsync(output.fileno())
+            output.seek(0)
+            while True:
+                block = output.read(1024 * 1024)
+                if not block:
+                    break
+                digest.update(block)
         temporary.chmod(0o644)
+        return temporary, digest.hexdigest()
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
+def write_archive(destination: Path, prefix: str, entries: dict, epoch: int) -> None:
+    temporary, _ = stage_archive(destination, prefix, entries, epoch)
+    try:
         os.replace(temporary, destination)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def create_backup(destination: Path) -> Path:
+    """Hard-link the old directory entry (including a symlink) beside itself."""
+    for _ in range(32):
+        backup = destination.with_name(".bear-basm-backup-" + uuid.uuid4().hex)
+        try:
+            os.link(destination, backup, follow_symlinks=False)
+            return backup
+        except FileExistsError:
+            continue
+    raise OSError(errno.EEXIST, "could not allocate a package backup")
+
+
+def restore_previous(destination: Path, backup: Path | None, temporary_identity) -> None:
+    """Restore one prior entry after a failed pair publication.
+
+    A failed rename may leave its destination untouched, so avoid rewriting an
+    entry whose identity still matches the backup. This also lets rollback
+    succeed when the injected failure is specific to the checksum path.
+    """
+    current = path_identity(destination)
+    if backup is not None:
+        if path_identity(backup) is None:
+            raise OSError("package backup disappeared: " + str(backup))
+        if current != path_identity(backup):
+            os.replace(backup, destination)
+    elif current is not None and current == temporary_identity:
+        destination.unlink()
+
+
+def publish_pair(archive: Path, checksum: Path, archive_temporary: Path,
+                 checksum_temporary: Path) -> None:
+    """Publish archive + checksum as one recoverable same-directory pair."""
+    backups = {}
+    records = []
+    restore_failed = False
+    try:
+        for destination in (archive, checksum):
+            if os.path.lexists(destination):
+                backups[destination] = create_backup(destination)
+        for temporary, destination in ((archive_temporary, archive),
+                                       (checksum_temporary, checksum)):
+            identity = path_identity(temporary)
+            if identity is None:
+                raise OSError("package temporary disappeared: " + str(temporary))
+            records.append((destination, backups.get(destination), identity))
+            os.replace(temporary, destination)
+    except BaseException:
+        # Roll back every entry that may have changed, not just the one whose
+        # rename raised. Both prior entries (or their prior absence) return.
+        for destination, backup, identity in records:
+            try:
+                restore_previous(destination, backup, identity)
+            except BaseException:
+                restore_failed = True
+        raise
+    finally:
+        for temporary in (archive_temporary, checksum_temporary):
+            temporary.unlink(missing_ok=True)
+        if not restore_failed:
+            for backup in backups.values():
+                backup.unlink(missing_ok=True)
+
+
+@contextlib.contextmanager
+def output_directory_lock(directory: Path):
+    """Serialize cooperating publishers on the output directory inode."""
+    descriptor = os.open(directory, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
+        opened = os.fstat(descriptor)
+        current = os.stat(directory)
+        if (opened.st_dev, opened.st_ino) != (current.st_dev, current.st_ino):
+            raise OSError("package output directory changed while locking it")
+        yield
+    finally:
+        os.close(descriptor)
+
+
+def publish_archive(destination: Path, prefix: str, entries: dict, epoch: int) -> Path:
+    """Complete both outputs, then publish them under the directory lock."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    archive_temporary, archive_sha256 = stage_archive(destination, prefix, entries, epoch)
+    checksum_temporary = None
+    try:
+        checksum = destination.with_name(destination.name + ".sha256")
+        checksum_data = (archive_sha256 + "  " + destination.name + "\n").encode("utf-8")
+        checksum_temporary = stage_bytes(checksum, checksum_data)
+        with output_directory_lock(destination.parent):
+            publish_pair(destination, checksum, archive_temporary, checksum_temporary)
+        return checksum
+    finally:
+        archive_temporary.unlink(missing_ok=True)
+        if checksum_temporary is not None:
+            checksum_temporary.unlink(missing_ok=True)
 
 
 def main() -> int:
@@ -232,10 +374,7 @@ def main() -> int:
                          "source_date_epoch": epoch, "integrity": "SHA-256 file inventory; unsigned development package"})
         payload = complete_entries(entries, metadata)
         archive = args.out_dir.resolve() / (name + ".tar.gz")
-        write_archive(archive, name, payload, epoch)
-        checksum = sha256(archive.read_bytes()) + "  " + archive.name + "\n"
-        checksum_path = archive.with_name(archive.name + ".sha256")
-        checksum_path.write_text(checksum, encoding="utf-8")
+        checksum_path = publish_archive(archive, name, payload, epoch)
         print(archive)
         print(checksum_path)
         return 0
