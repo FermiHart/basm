@@ -1,0 +1,3 @@
+section .rodata
+db "%include missing", "%define X incbin", "%if 0"
+; %include "does-not-exist"

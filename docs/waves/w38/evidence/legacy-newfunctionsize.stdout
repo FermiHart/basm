@@ -1,0 +1,5 @@
+FAIL function size: wrong diagnostic wrt target wrt ..sym, (elf64)
+<stdin>:5: error: empty data operand
+FAIL function size: wrong diagnostic wrt target wrt ..sym, (bin)
+<stdin>:5: error: empty data operand
+function size/wrt gate: 12 parity cases, 118 rejection checks, fail=1

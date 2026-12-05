@@ -1,0 +1,30 @@
+{
+  "binary": {
+    "bytes": 3378584,
+    "bytes_verified": true,
+    "files": 42,
+    "manifest_sha256": "9402b068bb86818395977e9b06edbbd2ac33dacfec59b0fd2f3adc6412d8f029",
+    "sha256": "8029d4273d455bc010de562b316dc8cd6484e193627f647d9f391b4bee18fe10",
+    "sums_sha256": "8a9ecbe6aedf2665c585e96d19f7a929abf0b9fbc1c7d8aaa9867375ac514b19"
+  },
+  "install_tests": "PASS",
+  "isolated_gate": {
+    "build_receipt_sha256": "f79e2a80fcdb060133383d0daa160aa65e0672101e75c61f9c85f2770c3defdb",
+    "failed": 0,
+    "passed": 60,
+    "source_inputs": 28,
+    "status": "PASS"
+  },
+  "platform": "linux-x86_64",
+  "remote_publication": false,
+  "schema": "basm-package-reproduction-v1",
+  "source": {
+    "bytes": 4189635,
+    "files": 431,
+    "manifest_sha256": "d96456af9bf0a02155512526753784af74e19e26d40f95d1ae90cdfcf6429b92",
+    "sha256": "cd4dd911b47659f97814279103a5f054fe568fbee9f940fd65fc308bb271579f",
+    "sums_sha256": "b5a72a3048cd660d3c570892f24136122346cf7fc64a495ff774c5c610fba551"
+  },
+  "sovereign_install": "UNAVAILABLE",
+  "status": "PASS"
+}

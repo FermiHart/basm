@@ -1,0 +1,4367 @@
+{
+  "schema": "BASM-CAMPAIGN-TRUST-v1",
+  "basm_sha256": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+  "elftool_sha256": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467",
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": null,
+    "UBSAN_OPTIONS": null,
+    "LSAN_OPTIONS": null
+  },
+  "checks": [
+    {
+      "name": "signed-v2",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.o",
+        "--emit-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--sign",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "v2-valid",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "v2-valid-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (integrity only)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "trusted-correct-key",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "trusted-correct-key-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "trusted-wrong-key",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/wrong.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: attestation signature invalid '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\n"
+    },
+    {
+      "name": "trusted-wrong-key-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/wrong.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: signature invalid or signer untrusted\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "duplicate-signature",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-signature.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-signature.proof'\n"
+    },
+    {
+      "name": "duplicate-signature-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-signature.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-signature.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "duplicate-pub",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-pub.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-pub.proof'\n"
+    },
+    {
+      "name": "duplicate-pub-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-pub.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-pub.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "duplicate-algorithm",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-algorithm.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-algorithm.proof'\n"
+    },
+    {
+      "name": "duplicate-algorithm-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-algorithm.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/duplicate-algorithm.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "missing-algorithm",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/missing-algorithm.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/missing-algorithm.proof'\n"
+    },
+    {
+      "name": "missing-algorithm-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/missing-algorithm.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/missing-algorithm.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "missing-public-key",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/missing-public-key.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/missing-public-key.proof'\n"
+    },
+    {
+      "name": "missing-public-key-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/missing-public-key.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/missing-public-key.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "unknown-algorithm",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unknown-algorithm.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unknown-algorithm.proof'\n"
+    },
+    {
+      "name": "unknown-algorithm-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unknown-algorithm.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unknown-algorithm.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "metadata-after-signature",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/metadata-after-signature.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/metadata-after-signature.proof'\n"
+    },
+    {
+      "name": "metadata-after-signature-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/metadata-after-signature.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/metadata-after-signature.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "signature-extra-hex",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/signature-extra-hex.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/signature-extra-hex.proof'\n"
+    },
+    {
+      "name": "signature-extra-hex-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/signature-extra-hex.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/signature-extra-hex.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "unknown-trailer",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unknown-trailer.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unknown-trailer.proof'\n"
+    },
+    {
+      "name": "unknown-trailer-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unknown-trailer.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unknown-trailer.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "embedded-nul",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/embedded-nul.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/embedded-nul.proof'\n"
+    },
+    {
+      "name": "embedded-nul-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/embedded-nul.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/embedded-nul.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "unterminated-trailer",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unterminated-trailer.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unterminated-trailer.proof'\n"
+    },
+    {
+      "name": "unterminated-trailer-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unterminated-trailer.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unterminated-trailer.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v2-explicit-unsigned",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "v2-explicit-unsigned-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof: unsigned proof\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "trusted-key-implies-signature",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: unsigned attestation rejected '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof'\n"
+    },
+    {
+      "name": "trusted-key-implies-signature-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof: unsigned proof rejected\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "unsigned-metadata-after-trailer",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-metadata-after-trailer.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-metadata-after-trailer.proof'\n"
+    },
+    {
+      "name": "unsigned-metadata-after-trailer-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-metadata-after-trailer.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-metadata-after-trailer.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "unsigned-duplicate-trailer",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-duplicate-trailer.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-duplicate-trailer.proof'\n"
+    },
+    {
+      "name": "unsigned-duplicate-trailer-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-duplicate-trailer.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-duplicate-trailer.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "proof-fifo-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/proof.fifo"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: cannot read attestation '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/proof.fifo'\n"
+    },
+    {
+      "name": "proof-fifo-rejected-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/proof.fifo"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/proof.fifo: cannot read\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "trusted-key-fifo-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/proof.fifo"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: cannot load trusted public key\n"
+    },
+    {
+      "name": "trusted-key-fifo-rejected-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/proof.fifo",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "elftool: cannot load trusted public key\n"
+    },
+    {
+      "name": "trusted-key-device-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--trusted-key",
+        "/dev/zero"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: cannot load trusted public key\n"
+    },
+    {
+      "name": "trusted-key-device-rejected-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/dev/zero",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463695037242,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "elftool: cannot load trusted public key\n"
+    },
+    {
+      "name": "source-fifo-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 4516,
+        "device": 66305,
+        "inode": 4228809,
+        "bytes": 0,
+        "mtime_ns": 1796480463817375705
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 4516,
+        "device": 66305,
+        "inode": 4228809,
+        "bytes": 0,
+        "mtime_ns": 1796480463817375705
+      },
+      "stdout": "",
+      "stderr": "basm: cannot hash source '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm'\nbasm: source hash mismatch in '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\nbasm: merkle hash mismatch in '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\n"
+    },
+    {
+      "name": "source-fifo-rejected-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 4516,
+        "device": 66305,
+        "inode": 4228809,
+        "bytes": 0,
+        "mtime_ns": 1796480463817375705
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 4516,
+        "device": 66305,
+        "inode": 4228809,
+        "bytes": 0,
+        "mtime_ns": 1796480463817375705
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: tool binary matches\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: source missing (/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm)\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "source-device-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 41471,
+        "device": 66305,
+        "inode": 4228810,
+        "bytes": 9,
+        "mtime_ns": 1796480463830146573,
+        "symlink_target": "/dev/zero",
+        "referent_mode": 8630,
+        "referent_device": 6,
+        "referent_inode": 3
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 41471,
+        "device": 66305,
+        "inode": 4228810,
+        "bytes": 9,
+        "mtime_ns": 1796480463830146573,
+        "symlink_target": "/dev/zero",
+        "referent_mode": 8630,
+        "referent_device": 6,
+        "referent_inode": 3
+      },
+      "stdout": "",
+      "stderr": "basm: cannot hash source '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm'\nbasm: source hash mismatch in '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\nbasm: merkle hash mismatch in '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\n"
+    },
+    {
+      "name": "source-device-rejected-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 41471,
+        "device": 66305,
+        "inode": 4228810,
+        "bytes": 9,
+        "mtime_ns": 1796480463830146573,
+        "symlink_target": "/dev/zero",
+        "referent_mode": 8630,
+        "referent_device": 6,
+        "referent_inode": 3
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 41471,
+        "device": 66305,
+        "inode": 4228810,
+        "bytes": 9,
+        "mtime_ns": 1796480463830146573,
+        "symlink_target": "/dev/zero",
+        "referent_mode": 8630,
+        "referent_device": 6,
+        "referent_inode": 3
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: tool binary matches\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: source missing (/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm)\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "source-over-budget-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 16777217,
+        "mtime_ns": 1796480463842872044
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 16777217,
+        "mtime_ns": 1796480463842872044
+      },
+      "stdout": "",
+      "stderr": "basm: cannot hash source '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm'\nbasm: source hash mismatch in '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\nbasm: merkle hash mismatch in '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\n"
+    },
+    {
+      "name": "source-over-budget-rejected-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 16777217,
+        "mtime_ns": 1796480463842872044
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 16777217,
+        "mtime_ns": 1796480463842872044
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: tool binary matches\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: source missing (/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm)\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "output-over-budget-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 38,
+        "mtime_ns": 1796480463855570327,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 38,
+        "mtime_ns": 1796480463855570327,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: cannot hash output '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.o'\nbasm: output hash mismatch in '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\nbasm: merkle hash mismatch in '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof'\n"
+    },
+    {
+      "name": "output-over-budget-rejected-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 38,
+        "mtime_ns": 1796480463855570327,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 38,
+        "mtime_ns": 1796480463855570327,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: tool binary matches\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: output missing (/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.o)\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "elftool-tool-anchor-device-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/dev/zero",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 38,
+        "mtime_ns": 1796480463855570327,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 38,
+        "mtime_ns": 1796480463855570327,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "elftool: cannot hash --tool regular file within 1 GiB limit\n"
+    },
+    {
+      "name": "elftool-tool-anchor-mismatch",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 38,
+        "mtime_ns": 1796480463855570327,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228811,
+        "bytes": 38,
+        "mtime_ns": 1796480463855570327,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (integrity only)\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: --tool hash mismatch\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "elftool-default-missing-source",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "exists": false
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "exists": false
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (integrity only)\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: source missing (/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm)\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "elftool-default-missing-output",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (integrity only)\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.proof: output missing (/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.o)\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "oversized-proof-refused",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/oversized.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: cannot read attestation '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/oversized.proof'\n"
+    },
+    {
+      "name": "oversized-proof-refused-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/oversized.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/oversized.proof: cannot read\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "bad-seed-before-publication",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/preserved.o",
+        "--emit-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/preserved.proof",
+        "--sign",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trailing-data.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "<stdin>:0: error: cannot load signing key\n"
+    },
+    {
+      "name": "old-object-preserved",
+      "passed": true
+    },
+    {
+      "name": "old-proof-preserved",
+      "passed": true
+    },
+    {
+      "name": "proof-symlink-replaced-atomically",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/symlink.o",
+        "--emit-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/symlink.proof",
+        "--sign",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "symlink-victim-not-truncated",
+      "passed": true
+    },
+    {
+      "name": "proof-is-regular-new-generation",
+      "passed": true
+    },
+    {
+      "name": "published-symlink-replacement-valid",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/symlink.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "published-symlink-replacement-valid-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/symlink.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/symlink.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (integrity only)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/symlink.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/symlink.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "plain-cold",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/plain-cold.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-a",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "request-proof-after-plain",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/request-proof-after-plain.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-a",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-exec-proof",
+        "--sign-exec-proof",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "proof-mode-separates-cache-key",
+      "passed": true
+    },
+    {
+      "name": "requested-proof-present",
+      "passed": true
+    },
+    {
+      "name": "plain-has-no-proof",
+      "passed": true
+    },
+    {
+      "name": "signer-a-cold",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/signer-a-cold.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-b",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-exec-proof",
+        "--sign-exec-proof",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "signer-b-after-a",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/signer-b-after-a.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-b",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-exec-proof",
+        "--sign-exec-proof",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/b.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "signer-separates-cache-key",
+      "passed": true
+    },
+    {
+      "name": "signer-b-cold",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/signer-b-cold.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-c",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-exec-proof",
+        "--sign-exec-proof",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/b.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "signer-b-warm",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/signer-b-warm.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-b",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-exec-proof",
+        "--sign-exec-proof",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/b.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: rel8 escrow hit bb4627d453bdf8878ebfe9537c1dc75c6bb4a3c7e4d903538a9aa659cfa29d9d\n"
+    },
+    {
+      "name": "same-contract-is-cache-hit",
+      "passed": true
+    },
+    {
+      "name": "signer-a-differs",
+      "passed": true
+    },
+    {
+      "name": "signer-b-cold-warm-identical",
+      "passed": true
+    },
+    {
+      "name": "no-persistent-tool-metadata-memo",
+      "passed": true
+    },
+    {
+      "name": "cache-unknown-algorithm-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-b",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-exec-proof",
+        "--sign-exec-proof",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/b.seed",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/bad-receipt.o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 38,
+        "mtime_ns": 1796480463882731551,
+        "sha256": "f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674"
+      },
+      "stdout": "",
+      "stderr": "basm: rel8 escrow receipt rejected\n"
+    },
+    {
+      "name": "bad-cache-receipt-does-not-publish",
+      "passed": true
+    },
+    {
+      "name": "signed-v4",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.o",
+        "--target-profile",
+        "public",
+        "--emit-attestation-v4",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof",
+        "--sign",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "v4-valid",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "v4-valid-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-header",
+      "passed": true
+    },
+    {
+      "name": "v4-three-inputs",
+      "passed": true
+    },
+    {
+      "name": "v4-no-mock-pqc",
+      "passed": true
+    },
+    {
+      "name": "v4-explicit-unsigned",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-v4.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "v4-explicit-unsigned-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-v4.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-v4.proof: unsigned proof\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-v4.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/unsigned-v4.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-detects-include-change",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof'\n"
+    },
+    {
+      "name": "v4-detects-include-change-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-detects-incbin-change",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof'\n"
+    },
+    {
+      "name": "v4-detects-incbin-change-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-restored-inputs-valid",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "v4-restored-inputs-valid-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/closure.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-duplicate-record",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-duplicate-record.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-duplicate-record.proof'\n"
+    },
+    {
+      "name": "v4-duplicate-record-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-duplicate-record.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-duplicate-record.proof: unsigned proof\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-duplicate-record.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-wrong-count",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-wrong-count.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-wrong-count.proof'\n"
+    },
+    {
+      "name": "v4-wrong-count-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-wrong-count.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-wrong-count.proof: unsigned proof\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-wrong-count.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-noncanonical-count",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-noncanonical-count.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-noncanonical-count.proof'\n"
+    },
+    {
+      "name": "v4-noncanonical-count-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-noncanonical-count.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-noncanonical-count.proof: unsigned proof\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-noncanonical-count.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-missing-config",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-missing-config.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-missing-config.proof'\n"
+    },
+    {
+      "name": "v4-missing-config-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-missing-config.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-missing-config.proof: unsigned proof\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-missing-config.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-unknown-field",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-field.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-field.proof'\n"
+    },
+    {
+      "name": "v4-unknown-field-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-field.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-field.proof: unsigned proof\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-field.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-unknown-kind",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-kind.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-kind.proof'\n"
+    },
+    {
+      "name": "v4-unknown-kind-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-kind.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-kind.proof: unsigned proof\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-kind.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-source-path-mismatch",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-source-path-mismatch.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-source-path-mismatch.proof'\n"
+    },
+    {
+      "name": "v4-source-path-mismatch-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-source-path-mismatch.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-source-path-mismatch.proof: unsigned proof\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-source-path-mismatch.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-nul-dependency-path",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-nul-dependency-path.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-nul-dependency-path.proof'\n"
+    },
+    {
+      "name": "v4-nul-dependency-path-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-nul-dependency-path.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST NOTE /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-nul-dependency-path.proof: unsigned proof\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-nul-dependency-path.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "v4-placeholder-pqc-rejected",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-placeholder-pqc-rejected.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: bad attestation header '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-placeholder-pqc-rejected.proof'\n"
+    },
+    {
+      "name": "v4-placeholder-pqc-rejected-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-placeholder-pqc-rejected.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/v4-placeholder-pqc-rejected.proof: bad header\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "deferred-include-uncached",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.o",
+        "--target-profile",
+        "public",
+        "--emit-attestation-v4",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof",
+        "--sign",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "deferred-include-v4-valid",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "deferred-include-v4-valid-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "deferred-include-cache-refused-cold",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/deferred-cold",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/deferred-cold.o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm:4: error: rel8 escrow: deferred preprocessor directive after expansion\n"
+    },
+    {
+      "name": "deferred-include-diagnostic-cold",
+      "passed": true
+    },
+    {
+      "name": "deferred-include-no-publication-cold",
+      "passed": true
+    },
+    {
+      "name": "deferred-include-cache-refused-existing-directory",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-a",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/deferred-existing-directory.o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm:4: error: rel8 escrow: deferred preprocessor directive after expansion\n"
+    },
+    {
+      "name": "deferred-include-diagnostic-existing-directory",
+      "passed": true
+    },
+    {
+      "name": "deferred-include-no-publication-existing-directory",
+      "passed": true
+    },
+    {
+      "name": "deferred-include-v4-detects-change",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: invalid attestation fields '/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof'\n"
+    },
+    {
+      "name": "deferred-include-v4-detects-change-elftool",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST FAIL /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.proof: invalid attestation fields\nATTEST RESULT: FAIL\n",
+      "stderr": ""
+    },
+    {
+      "name": "deferred-define-uncached",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late-define.o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "deferred-define-cache-refused",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-a",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late-define-cache.o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm:4: error: rel8 escrow: deferred preprocessor directive after expansion\n"
+    },
+    {
+      "name": "deferred-define-diagnostic",
+      "passed": true
+    },
+    {
+      "name": "deferred-conditional-uncached",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late-conditional.o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "deferred-conditional-cache-refused",
+      "returncode": 1,
+      "expected": 1,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/cache-a",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late-conditional-cache.o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late.basm:3: error: rel8 escrow: deferred preprocessor directive after expansion\n"
+    },
+    {
+      "name": "deferred-conditional-diagnostic",
+      "passed": true
+    },
+    {
+      "name": "lex-space-first",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space-first.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-space-cold-miss",
+      "passed": true
+    },
+    {
+      "name": "lex-space-changed",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space-changed.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-space-fresh",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space-fresh.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space-fresh-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-space.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-space-actual-input-invalidates",
+      "passed": true
+    },
+    {
+      "name": "lex-space-cold-warm-parity",
+      "passed": true
+    },
+    {
+      "name": "lex-backtick-first",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-first.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-backtick-cold-miss",
+      "passed": true
+    },
+    {
+      "name": "lex-backtick-changed",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-changed.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-backtick-fresh",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-fresh.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-fresh-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-backtick.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-backtick-actual-input-invalidates",
+      "passed": true
+    },
+    {
+      "name": "lex-backtick-cold-warm-parity",
+      "passed": true
+    },
+    {
+      "name": "lex-comment-first",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment-first.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-comment-cold-miss",
+      "passed": true
+    },
+    {
+      "name": "lex-comment-changed",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment-changed.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-comment-fresh",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment-fresh.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment-fresh-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/lex-comment.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "lex-comment-actual-input-invalidates",
+      "passed": true
+    },
+    {
+      "name": "lex-comment-cold-warm-parity",
+      "passed": true
+    },
+    {
+      "name": "literal-directives",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/literal-directives.o",
+        "--target-profile",
+        "public",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/literal-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/literal-directives.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "combined-cold",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.o",
+        "--target-profile",
+        "public",
+        "--profile",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-exec-proof",
+        "--sign-exec-proof",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-attestation-v4",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof",
+        "--sign",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "BASM_PROFILE source_ns=1680173 preprocess_ns=37165 layout_ns=82108 emit_ns=5714 write_ns=8531277 layout_passes=2 final_pass=1 source_bytes=351 output_bytes=38 cache_hit=0 total_ns=16241530 cache_ns=2323669 attestation_ns=3515786 explain_ns=0 cleanup_ns=11273 expanded_bytes=253 scan_bytes=1012 file_bytes=3267 hash_tool_calls=1 hash_tool_reuses=2 hash_dependency_calls=3 hash_dependency_reuses=9\n"
+    },
+    {
+      "name": "combined-cold-valid",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "combined-cold-valid-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "combined-cold-cache-state",
+      "passed": true
+    },
+    {
+      "name": "combined-cold-tool-hashed-once",
+      "passed": true
+    },
+    {
+      "name": "combined-cold-tool-reused",
+      "passed": true
+    },
+    {
+      "name": "combined-cold-dependencies-hashed-once",
+      "passed": true
+    },
+    {
+      "name": "combined-cold-dependency-reuse",
+      "passed": true
+    },
+    {
+      "name": "combined-warm",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.o",
+        "--target-profile",
+        "public",
+        "--profile",
+        "--rel8-escrow",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined-cache",
+        "--rel8-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-exec-proof",
+        "--sign-exec-proof",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "--emit-attestation-v4",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof",
+        "--sign",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/a.seed",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.basm"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": "basm: rel8 escrow hit 563944e8856dead62096fbc456426e859501405f922a44ae38dc5a3363aa1482\nBASM_PROFILE source_ns=1611531 preprocess_ns=43304 layout_ns=0 emit_ns=0 write_ns=0 layout_passes=0 final_pass=0 source_bytes=351 output_bytes=0 cache_hit=1 total_ns=7100203 cache_ns=2019168 attestation_ns=3356115 explain_ns=0 cleanup_ns=10994 expanded_bytes=253 scan_bytes=0 file_bytes=3267 hash_tool_calls=1 hash_tool_reuses=1 hash_dependency_calls=3 hash_dependency_reuses=9\n"
+    },
+    {
+      "name": "combined-warm-valid",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--verify-attestation-strict",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "combined-warm-valid-elftool",
+      "returncode": 0,
+      "expected": 0,
+      "argv": [
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "attest",
+        "--strict",
+        "--tool",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--trusted-key",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/trusted.pub",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof"
+      ],
+      "source_before": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "source_after": {
+        "path": "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm",
+        "mode": 33188,
+        "device": 66305,
+        "inode": 4228019,
+        "bytes": 251,
+        "mtime_ns": 1796480464008906405,
+        "sha256": "b2f3567f76ca08cda04ca3bc675eb5180c80c01cd19e960c4683982ed276e772"
+      },
+      "stdout": "ATTEST SIGNER /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof: ed25519 pub 03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8 (external anchor)\nATTEST ANCHOR /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof: tool binary matches\nATTEST OK /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/combined.proof\nATTEST RESULT: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "combined-warm-cache-state",
+      "passed": true
+    },
+    {
+      "name": "combined-warm-tool-hashed-once",
+      "passed": true
+    },
+    {
+      "name": "combined-warm-tool-reused",
+      "passed": true
+    },
+    {
+      "name": "combined-warm-dependencies-hashed-once",
+      "passed": true
+    },
+    {
+      "name": "combined-warm-dependency-reuse",
+      "passed": true
+    }
+  ],
+  "status": "PASS",
+  "object_execution": false
+}

@@ -1,0 +1,4091 @@
+{
+  "schema": "BASM-W04-W05-INPUT-TEST-v1",
+  "binary": "/home/ec2-user/work/basm/build/host/basm-compat",
+  "executed_generated_code": false,
+  "nasmdifferential": false,
+  "cases": 510,
+  "passed": 510,
+  "failed": 0,
+  "results": [
+    {
+      "name": "u64_decimal_hex",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001957
+    },
+    {
+      "name": "u64_high_bit",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002191
+    },
+    {
+      "name": "signed_min",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.003274
+    },
+    {
+      "name": "modular_sum",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.004977
+    },
+    {
+      "name": "modular_product_negation",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.005733
+    },
+    {
+      "name": "logical_right_shift",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.010056
+    },
+    {
+      "name": "shift_boundaries",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.004943
+    },
+    {
+      "name": "operator_precedence",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002502
+    },
+    {
+      "name": "unary_plus",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002161
+    },
+    {
+      "name": "character_expression",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002169
+    },
+    {
+      "name": "comma_unary_values",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002107
+    },
+    {
+      "name": "quoted_data",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002008
+    },
+    {
+      "name": "parenthesis_valid",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00207
+    },
+    {
+      "name": "checked_count_small",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002056
+    },
+    {
+      "name": "checked_align_valid",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002022
+    },
+    {
+      "name": "checked_zero_reserve",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002012
+    },
+    {
+      "name": "incbin_snapshot_slice",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.003905
+    },
+    {
+      "name": "incbin_quoted_comma",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.007179
+    },
+    {
+      "name": "incbin_empty_past_end",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.004731
+    },
+    {
+      "name": "deferred_include_nested",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.008877
+    },
+    {
+      "name": "deferred_include_dead",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.009805
+    },
+    {
+      "name": "relative_field_cross_section",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00991
+    },
+    {
+      "name": "relative_field_same_section",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002783
+    },
+    {
+      "name": "expression_cache_capacity",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002134
+    },
+    {
+      "name": "data_and_size_cache_domains",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001483
+    },
+    {
+      "name": "arity_first_extern",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.004942
+    },
+    {
+      "name": "arity_after_section_extern",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.000924
+    },
+    {
+      "name": "arity_first_weak",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.004503
+    },
+    {
+      "name": "arity_after_section_weak",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.00201
+    },
+    {
+      "name": "arity_first_align",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.001962
+    },
+    {
+      "name": "arity_after_section_align",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.001973
+    },
+    {
+      "name": "arity_first_alignb",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.005611
+    },
+    {
+      "name": "arity_after_section_alignb",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.010925
+    },
+    {
+      "name": "arity_first_incbin",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.009725
+    },
+    {
+      "name": "arity_after_section_incbin",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.009901
+    },
+    {
+      "name": "arity_first_default",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.009818
+    },
+    {
+      "name": "arity_after_section_default",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.001091
+    },
+    {
+      "name": "arity_first_org",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: org requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.006879
+    },
+    {
+      "name": "arity_after_section_org",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: org requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.003577
+    },
+    {
+      "name": "arity_first_db",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.002829
+    },
+    {
+      "name": "arity_after_section_db",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.004352
+    },
+    {
+      "name": "arity_first_dw",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.009891
+    },
+    {
+      "name": "arity_after_section_dw",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.002027
+    },
+    {
+      "name": "arity_first_dd",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001995
+    },
+    {
+      "name": "arity_after_section_dd",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001991
+    },
+    {
+      "name": "arity_first_dq",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001973
+    },
+    {
+      "name": "arity_after_section_dq",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001982
+    },
+    {
+      "name": "arity_first_resb",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: reserve directive requires a count\n",
+      "status": "PASS",
+      "seconds": 0.001945
+    },
+    {
+      "name": "arity_after_section_resb",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: reserve directive requires a count\n",
+      "status": "PASS",
+      "seconds": 0.007436
+    },
+    {
+      "name": "arity_extra_extern",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.00312
+    },
+    {
+      "name": "arity_extra_weak",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.002071
+    },
+    {
+      "name": "arity_extra_default",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.002506
+    },
+    {
+      "name": "literal_reject_18446744073709551616",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.001979
+    },
+    {
+      "name": "literal_reject_0x10000000000000000",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.001989
+    },
+    {
+      "name": "literal_reject_999999999999999999999999999999999",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.001957
+    },
+    {
+      "name": "literal_reject_0x",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal requires digits\n",
+      "status": "PASS",
+      "seconds": 0.001952
+    },
+    {
+      "name": "shift_reject_1LL64",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.001995
+    },
+    {
+      "name": "shift_reject_1LL-1",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.002815
+    },
+    {
+      "name": "shift_reject_1RR64",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.002008
+    },
+    {
+      "name": "shift_reject_1RR-1",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.001987
+    },
+    {
+      "name": "checked_align_narrowing",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: align out of range '4294967297'\n",
+      "status": "PASS",
+      "seconds": 0.002006
+    },
+    {
+      "name": "checked_reserve_wrapped_sum",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.00204
+    },
+    {
+      "name": "checked_reserve_wrapped_product",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.004384
+    },
+    {
+      "name": "checked_reserve_unsigned_literal",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.001068
+    },
+    {
+      "name": "checked_reserve_shift_overflow",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.003002
+    },
+    {
+      "name": "checked_negative_reserve",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: res* count out of range '-1'\n",
+      "status": "PASS",
+      "seconds": 0.001821
+    },
+    {
+      "name": "checked_times_product",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: times reserve size too large '4294967296'\n",
+      "status": "PASS",
+      "seconds": 0.001997
+    },
+    {
+      "name": "size_cache_does_not_hide_wrap",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.002044
+    },
+    {
+      "name": "unmatched_paren",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: missing closing parenthesis in expression\n",
+      "status": "PASS",
+      "seconds": 0.001987
+    },
+    {
+      "name": "extra_paren",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text in expression\n",
+      "status": "PASS",
+      "seconds": 0.002009
+    },
+    {
+      "name": "unclosed_quote",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated quoted value\n",
+      "status": "PASS",
+      "seconds": 0.001983
+    },
+    {
+      "name": "unclosed_backtick_escape",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated quoted escape\n",
+      "status": "PASS",
+      "seconds": 0.001974
+    },
+    {
+      "name": "unclosed_memory",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated memory operand\n",
+      "status": "PASS",
+      "seconds": 0.001167
+    },
+    {
+      "name": "extra_memory_close",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unmatched closing bracket\n",
+      "status": "PASS",
+      "seconds": 0.002033
+    },
+    {
+      "name": "memory_trailing_text",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]garbage'\n",
+      "status": "PASS",
+      "seconds": 0.00199
+    },
+    {
+      "name": "memory_trailing_text_lea",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx+rcx*4]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001992
+    },
+    {
+      "name": "memory_trailing_text_sse",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.00201
+    },
+    {
+      "name": "memory_trailing_text_prefetch",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001989
+    },
+    {
+      "name": "memory_trailing_text_macro",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001988
+    },
+    {
+      "name": "memory_trailing_comment",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002469
+    },
+    {
+      "name": "memory_trailing_text",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]garbage'\n",
+      "status": "PASS",
+      "seconds": 0.001985
+    },
+    {
+      "name": "memory_trailing_text_lea",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx+rcx*4]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001989
+    },
+    {
+      "name": "memory_trailing_text_sse",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.002002
+    },
+    {
+      "name": "memory_trailing_text_prefetch",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.00203
+    },
+    {
+      "name": "memory_trailing_text_macro",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.002027
+    },
+    {
+      "name": "memory_trailing_comment",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000982
+    },
+    {
+      "name": "control_missing_call",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001983
+    },
+    {
+      "name": "control_missing_jmp",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch requires a target\n",
+      "status": "PASS",
+      "seconds": 0.001983
+    },
+    {
+      "name": "control_missing_jz",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch requires a target\n",
+      "status": "PASS",
+      "seconds": 0.00197
+    },
+    {
+      "name": "control_missing_loop",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001981
+    },
+    {
+      "name": "control_call_extra",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001984
+    },
+    {
+      "name": "control_call_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001992
+    },
+    {
+      "name": "control_call_macro_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.002135
+    },
+    {
+      "name": "control_call_macro_space",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.002053
+    },
+    {
+      "name": "control_jmp_extra",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.002029
+    },
+    {
+      "name": "control_jmp_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001984
+    },
+    {
+      "name": "control_jmp_macro_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.002044
+    },
+    {
+      "name": "control_jmp_macro_space",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001964
+    },
+    {
+      "name": "control_jmp_memory_trailing",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.002015
+    },
+    {
+      "name": "control_jmp_memory_trailing_token",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rax]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001933
+    },
+    {
+      "name": "control_jmp_memory_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001922
+    },
+    {
+      "name": "control_jcc_extra",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001885
+    },
+    {
+      "name": "control_jcc_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001916
+    },
+    {
+      "name": "control_jcc_macro_space",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.002051
+    },
+    {
+      "name": "control_loop_extra",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001988
+    },
+    {
+      "name": "control_loop_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001932
+    },
+    {
+      "name": "control_loop_macro_space",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001943
+    },
+    {
+      "name": "control_jmp_short",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000968
+    },
+    {
+      "name": "control_jmp_near",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.0009
+    },
+    {
+      "name": "control_jcc_short_near",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000901
+    },
+    {
+      "name": "control_call_register",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000867
+    },
+    {
+      "name": "control_jmp_register_memory",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000849
+    },
+    {
+      "name": "control_loop",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000889
+    },
+    {
+      "name": "scalar_imul_byte",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul destination must be r16/r32/r64\n",
+      "status": "PASS",
+      "seconds": 0.001945
+    },
+    {
+      "name": "scalar_imul_mixed_word",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul operand widths must match\n",
+      "status": "PASS",
+      "seconds": 0.001913
+    },
+    {
+      "name": "scalar_imul_mixed_dword",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul operand widths must match\n",
+      "status": "PASS",
+      "seconds": 0.001877
+    },
+    {
+      "name": "scalar_lea_byte",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unsupported lea form\n",
+      "status": "PASS",
+      "seconds": 0.001985
+    },
+    {
+      "name": "scalar_lea_extra",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: lea needs two comma-separated operands\n",
+      "status": "PASS",
+      "seconds": 0.001901
+    },
+    {
+      "name": "scalar_movsxd_dest32",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd destination must be r64\n",
+      "status": "PASS",
+      "seconds": 0.001921
+    },
+    {
+      "name": "scalar_movsxd_source16",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd source must be r/m32\n",
+      "status": "PASS",
+      "seconds": 0.001918
+    },
+    {
+      "name": "scalar_movsxd_source64",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd source must be r/m32\n",
+      "status": "PASS",
+      "seconds": 0.001896
+    },
+    {
+      "name": "scalar_inc_extra",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: inc/dec memory form requires a size and one operand\n",
+      "status": "PASS",
+      "seconds": 0.002003
+    },
+    {
+      "name": "scalar_group3_extra",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: instruction requires one comma-free register operand 'group-three operation'\n",
+      "status": "PASS",
+      "seconds": 0.001903
+    },
+    {
+      "name": "scalar_inc_ax",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00091
+    },
+    {
+      "name": "scalar_dec_r8w",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000854
+    },
+    {
+      "name": "scalar_inc_spl",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00095
+    },
+    {
+      "name": "scalar_mul_al",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000913
+    },
+    {
+      "name": "scalar_div_bx",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000886
+    },
+    {
+      "name": "scalar_neg_dl",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000858
+    },
+    {
+      "name": "scalar_imul_ax_bx",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000981
+    },
+    {
+      "name": "scalar_imul_eax_ebx",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000855
+    },
+    {
+      "name": "scalar_imul_rax_rbx",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00088
+    },
+    {
+      "name": "scalar_imul_r8w_r9w",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00093
+    },
+    {
+      "name": "scalar_imul_ax_imm",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000893
+    },
+    {
+      "name": "scalar_lea_ax",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000852
+    },
+    {
+      "name": "scalar_lea_r8d",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000851
+    },
+    {
+      "name": "scalar_movsxd_rax_ecx",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000841
+    },
+    {
+      "name": "scalar_movsxd_r8_r9d",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000834
+    },
+    {
+      "name": "disp_absolute_over",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001931
+    },
+    {
+      "name": "disp_absolute_u32",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001968
+    },
+    {
+      "name": "disp_base_over",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001965
+    },
+    {
+      "name": "disp_base_u32",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001926
+    },
+    {
+      "name": "disp_base_below",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001897
+    },
+    {
+      "name": "disp_addr32_over",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 32-bit memory displacement out of canonical range\n",
+      "status": "PASS",
+      "seconds": 0.001998
+    },
+    {
+      "name": "disp_addr32_below",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 32-bit memory displacement out of canonical range\n",
+      "status": "PASS",
+      "seconds": 0.001945
+    },
+    {
+      "name": "disp_rip_over",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: RIP-relative displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001987
+    },
+    {
+      "name": "disp_rip_below",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: RIP-relative displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.00192
+    },
+    {
+      "name": "disp_rip_host_overflow",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: memory address arithmetic overflow\n",
+      "status": "PASS",
+      "seconds": 0.001964
+    },
+    {
+      "name": "disp_base_max",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00094
+    },
+    {
+      "name": "disp_base_min",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00092
+    },
+    {
+      "name": "disp_addr32_u32",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000858
+    },
+    {
+      "name": "disp_addr32_u31",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000848
+    },
+    {
+      "name": "disp_absolute_max",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000877
+    },
+    {
+      "name": "disp_rip_max",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000981
+    },
+    {
+      "name": "disp_rip_min",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000929
+    },
+    {
+      "name": "recursive_unary_budget",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: expression nesting too deep\n",
+      "status": "PASS",
+      "seconds": 0.001926
+    },
+    {
+      "name": "separate_numeric_terms",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text in expression\n",
+      "status": "PASS",
+      "seconds": 0.0019
+    },
+    {
+      "name": "data_missing_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: missing comma between data operands\n",
+      "status": "PASS",
+      "seconds": 0.001945
+    },
+    {
+      "name": "data_trailing_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty data operand\n",
+      "status": "PASS",
+      "seconds": 0.001675
+    },
+    {
+      "name": "data_empty_item",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty comma-separated operand\n",
+      "status": "PASS",
+      "seconds": 0.000911
+    },
+    {
+      "name": "data_operator_before_comma",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incomplete expression before comma\n",
+      "status": "PASS",
+      "seconds": 0.001921
+    },
+    {
+      "name": "incbin_missing_skip",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty comma-separated operand\n",
+      "status": "PASS",
+      "seconds": 0.001904
+    },
+    {
+      "name": "incbin_negative_count",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin count out of range '-1'\n",
+      "status": "PASS",
+      "seconds": 0.001896
+    },
+    {
+      "name": "incbin_extra_argument",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.000986
+    },
+    {
+      "name": "incbin_count_overflow",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.000799
+    },
+    {
+      "name": "bss_symbol_narrowing",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: bss offset exceeds supported symbol range\n",
+      "status": "PASS",
+      "seconds": 0.001972
+    },
+    {
+      "name": "section_name_truncation",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: section name too long\n",
+      "status": "PASS",
+      "seconds": 0.000877
+    },
+    {
+      "name": "source_nul",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "/tmp/basm-inputs-w04-hc9xy_lb/case-167.basm:0: error: NUL in source\n",
+      "status": "PASS",
+      "seconds": 0.000758
+    },
+    {
+      "name": "include_nul",
+      "profile": "public",
+      "rc": 1,
+      "stderr": "/tmp/basm-inputs-w04-hc9xy_lb/case-168.basm:1: error: NUL in source\n",
+      "status": "PASS",
+      "seconds": 0.00079
+    },
+    {
+      "name": "deterministic_u64_properties",
+      "profile": "public",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001338
+    },
+    {
+      "name": "u64_decimal_hex",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002902
+    },
+    {
+      "name": "u64_high_bit",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000987
+    },
+    {
+      "name": "signed_min",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000953
+    },
+    {
+      "name": "modular_sum",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000918
+    },
+    {
+      "name": "modular_product_negation",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000957
+    },
+    {
+      "name": "logical_right_shift",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00094
+    },
+    {
+      "name": "shift_boundaries",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000934
+    },
+    {
+      "name": "operator_precedence",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00095
+    },
+    {
+      "name": "unary_plus",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001071
+    },
+    {
+      "name": "character_expression",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000938
+    },
+    {
+      "name": "comma_unary_values",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000939
+    },
+    {
+      "name": "quoted_data",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000927
+    },
+    {
+      "name": "parenthesis_valid",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001006
+    },
+    {
+      "name": "checked_count_small",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000941
+    },
+    {
+      "name": "checked_align_valid",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000936
+    },
+    {
+      "name": "checked_zero_reserve",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000905
+    },
+    {
+      "name": "incbin_snapshot_slice",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000914
+    },
+    {
+      "name": "incbin_quoted_comma",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000928
+    },
+    {
+      "name": "incbin_empty_past_end",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002145
+    },
+    {
+      "name": "deferred_include_nested",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002802
+    },
+    {
+      "name": "deferred_include_dead",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00097
+    },
+    {
+      "name": "relative_field_cross_section",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000964
+    },
+    {
+      "name": "relative_field_same_section",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000976
+    },
+    {
+      "name": "expression_cache_capacity",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002323
+    },
+    {
+      "name": "data_and_size_cache_domains",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001113
+    },
+    {
+      "name": "arity_first_extern",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.000842
+    },
+    {
+      "name": "arity_after_section_extern",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.000844
+    },
+    {
+      "name": "arity_first_weak",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.000821
+    },
+    {
+      "name": "arity_after_section_weak",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.000859
+    },
+    {
+      "name": "arity_first_align",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.00086
+    },
+    {
+      "name": "arity_after_section_align",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.00084
+    },
+    {
+      "name": "arity_first_alignb",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.00091
+    },
+    {
+      "name": "arity_after_section_alignb",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.000811
+    },
+    {
+      "name": "arity_first_incbin",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.000753
+    },
+    {
+      "name": "arity_after_section_incbin",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.000802
+    },
+    {
+      "name": "arity_first_default",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.000735
+    },
+    {
+      "name": "arity_after_section_default",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.000712
+    },
+    {
+      "name": "arity_first_org",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: org requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.000733
+    },
+    {
+      "name": "arity_after_section_org",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: org requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.000711
+    },
+    {
+      "name": "arity_first_db",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001895
+    },
+    {
+      "name": "arity_after_section_db",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.000767
+    },
+    {
+      "name": "arity_first_dw",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.00074
+    },
+    {
+      "name": "arity_after_section_dw",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.000726
+    },
+    {
+      "name": "arity_first_dd",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.000707
+    },
+    {
+      "name": "arity_after_section_dd",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.000703
+    },
+    {
+      "name": "arity_first_dq",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.000729
+    },
+    {
+      "name": "arity_after_section_dq",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001954
+    },
+    {
+      "name": "arity_first_resb",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: reserve directive requires a count\n",
+      "status": "PASS",
+      "seconds": 0.001969
+    },
+    {
+      "name": "arity_after_section_resb",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: reserve directive requires a count\n",
+      "status": "PASS",
+      "seconds": 0.002031
+    },
+    {
+      "name": "arity_extra_extern",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.001975
+    },
+    {
+      "name": "arity_extra_weak",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.001996
+    },
+    {
+      "name": "arity_extra_default",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.001989
+    },
+    {
+      "name": "literal_reject_18446744073709551616",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.002
+    },
+    {
+      "name": "literal_reject_0x10000000000000000",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.001969
+    },
+    {
+      "name": "literal_reject_999999999999999999999999999999999",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.001914
+    },
+    {
+      "name": "literal_reject_0x",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal requires digits\n",
+      "status": "PASS",
+      "seconds": 0.001897
+    },
+    {
+      "name": "shift_reject_1LL64",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.001955
+    },
+    {
+      "name": "shift_reject_1LL-1",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.001986
+    },
+    {
+      "name": "shift_reject_1RR64",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.002008
+    },
+    {
+      "name": "shift_reject_1RR-1",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.002017
+    },
+    {
+      "name": "checked_align_narrowing",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: align out of range '4294967297'\n",
+      "status": "PASS",
+      "seconds": 0.002011
+    },
+    {
+      "name": "checked_reserve_wrapped_sum",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.00195
+    },
+    {
+      "name": "checked_reserve_wrapped_product",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.001978
+    },
+    {
+      "name": "checked_reserve_unsigned_literal",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.001978
+    },
+    {
+      "name": "checked_reserve_shift_overflow",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.001994
+    },
+    {
+      "name": "checked_negative_reserve",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: res* count out of range '-1'\n",
+      "status": "PASS",
+      "seconds": 0.001985
+    },
+    {
+      "name": "checked_times_product",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: times reserve size too large '4294967296'\n",
+      "status": "PASS",
+      "seconds": 0.001989
+    },
+    {
+      "name": "size_cache_does_not_hide_wrap",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.001988
+    },
+    {
+      "name": "unmatched_paren",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: missing closing parenthesis in expression\n",
+      "status": "PASS",
+      "seconds": 0.00201
+    },
+    {
+      "name": "extra_paren",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text in expression\n",
+      "status": "PASS",
+      "seconds": 0.002007
+    },
+    {
+      "name": "unclosed_quote",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated quoted value\n",
+      "status": "PASS",
+      "seconds": 0.001959
+    },
+    {
+      "name": "unclosed_backtick_escape",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated quoted escape\n",
+      "status": "PASS",
+      "seconds": 0.001687
+    },
+    {
+      "name": "unclosed_memory",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated memory operand\n",
+      "status": "PASS",
+      "seconds": 0.000886
+    },
+    {
+      "name": "extra_memory_close",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unmatched closing bracket\n",
+      "status": "PASS",
+      "seconds": 0.00204
+    },
+    {
+      "name": "memory_trailing_text",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]garbage'\n",
+      "status": "PASS",
+      "seconds": 0.002018
+    },
+    {
+      "name": "memory_trailing_text_lea",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx+rcx*4]junk'\n",
+      "status": "PASS",
+      "seconds": 0.002086
+    },
+    {
+      "name": "memory_trailing_text_sse",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001978
+    },
+    {
+      "name": "memory_trailing_text_prefetch",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001983
+    },
+    {
+      "name": "memory_trailing_text_macro",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001989
+    },
+    {
+      "name": "memory_trailing_comment",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000988
+    },
+    {
+      "name": "memory_trailing_text",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]garbage'\n",
+      "status": "PASS",
+      "seconds": 0.002028
+    },
+    {
+      "name": "memory_trailing_text_lea",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx+rcx*4]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001982
+    },
+    {
+      "name": "memory_trailing_text_sse",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001874
+    },
+    {
+      "name": "memory_trailing_text_prefetch",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001854
+    },
+    {
+      "name": "memory_trailing_text_macro",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001911
+    },
+    {
+      "name": "memory_trailing_comment",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000852
+    },
+    {
+      "name": "control_missing_call",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.00075
+    },
+    {
+      "name": "control_missing_jmp",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch requires a target\n",
+      "status": "PASS",
+      "seconds": 0.000723
+    },
+    {
+      "name": "control_missing_jz",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch requires a target\n",
+      "status": "PASS",
+      "seconds": 0.000913
+    },
+    {
+      "name": "control_missing_loop",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001925
+    },
+    {
+      "name": "control_call_extra",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001979
+    },
+    {
+      "name": "control_call_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.002
+    },
+    {
+      "name": "control_call_macro_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.002027
+    },
+    {
+      "name": "control_call_macro_space",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.000964
+    },
+    {
+      "name": "control_jmp_extra",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001982
+    },
+    {
+      "name": "control_jmp_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.000881
+    },
+    {
+      "name": "control_jmp_macro_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001993
+    },
+    {
+      "name": "control_jmp_macro_space",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001992
+    },
+    {
+      "name": "control_jmp_memory_trailing",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001908
+    },
+    {
+      "name": "control_jmp_memory_trailing_token",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rax]junk'\n",
+      "status": "PASS",
+      "seconds": 0.000966
+    },
+    {
+      "name": "control_jmp_memory_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001874
+    },
+    {
+      "name": "control_jcc_extra",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001919
+    },
+    {
+      "name": "control_jcc_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001896
+    },
+    {
+      "name": "control_jcc_macro_space",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.00094
+    },
+    {
+      "name": "control_loop_extra",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001969
+    },
+    {
+      "name": "control_loop_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.002112
+    },
+    {
+      "name": "control_loop_macro_space",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.002053
+    },
+    {
+      "name": "control_jmp_short",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002108
+    },
+    {
+      "name": "control_jmp_near",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001033
+    },
+    {
+      "name": "control_jcc_short_near",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001024
+    },
+    {
+      "name": "control_call_register",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000946
+    },
+    {
+      "name": "control_jmp_register_memory",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000934
+    },
+    {
+      "name": "control_loop",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001037
+    },
+    {
+      "name": "scalar_imul_byte",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul destination must be r16/r32/r64\n",
+      "status": "PASS",
+      "seconds": 0.001957
+    },
+    {
+      "name": "scalar_imul_mixed_word",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul operand widths must match\n",
+      "status": "PASS",
+      "seconds": 0.001987
+    },
+    {
+      "name": "scalar_imul_mixed_dword",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul operand widths must match\n",
+      "status": "PASS",
+      "seconds": 0.001977
+    },
+    {
+      "name": "scalar_lea_byte",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unsupported lea form\n",
+      "status": "PASS",
+      "seconds": 0.001976
+    },
+    {
+      "name": "scalar_lea_extra",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: lea needs two comma-separated operands\n",
+      "status": "PASS",
+      "seconds": 0.001521
+    },
+    {
+      "name": "scalar_movsxd_dest32",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd destination must be r64\n",
+      "status": "PASS",
+      "seconds": 0.001985
+    },
+    {
+      "name": "scalar_movsxd_source16",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd source must be r/m32\n",
+      "status": "PASS",
+      "seconds": 0.002002
+    },
+    {
+      "name": "scalar_movsxd_source64",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd source must be r/m32\n",
+      "status": "PASS",
+      "seconds": 0.001991
+    },
+    {
+      "name": "scalar_inc_extra",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: inc/dec memory form requires a size and one operand\n",
+      "status": "PASS",
+      "seconds": 0.001998
+    },
+    {
+      "name": "scalar_group3_extra",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: instruction requires one comma-free register operand 'group-three operation'\n",
+      "status": "PASS",
+      "seconds": 0.001967
+    },
+    {
+      "name": "scalar_inc_ax",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002088
+    },
+    {
+      "name": "scalar_dec_r8w",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000995
+    },
+    {
+      "name": "scalar_inc_spl",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000942
+    },
+    {
+      "name": "scalar_mul_al",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000925
+    },
+    {
+      "name": "scalar_div_bx",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000933
+    },
+    {
+      "name": "scalar_neg_dl",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000953
+    },
+    {
+      "name": "scalar_imul_ax_bx",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000919
+    },
+    {
+      "name": "scalar_imul_eax_ebx",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000995
+    },
+    {
+      "name": "scalar_imul_rax_rbx",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000939
+    },
+    {
+      "name": "scalar_imul_r8w_r9w",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000934
+    },
+    {
+      "name": "scalar_imul_ax_imm",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002003
+    },
+    {
+      "name": "scalar_lea_ax",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001095
+    },
+    {
+      "name": "scalar_lea_r8d",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000968
+    },
+    {
+      "name": "scalar_movsxd_rax_ecx",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000935
+    },
+    {
+      "name": "scalar_movsxd_r8_r9d",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000943
+    },
+    {
+      "name": "disp_absolute_over",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001956
+    },
+    {
+      "name": "disp_absolute_u32",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.002006
+    },
+    {
+      "name": "disp_base_over",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001995
+    },
+    {
+      "name": "disp_base_u32",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001991
+    },
+    {
+      "name": "disp_base_below",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.002004
+    },
+    {
+      "name": "disp_addr32_over",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 32-bit memory displacement out of canonical range\n",
+      "status": "PASS",
+      "seconds": 0.001985
+    },
+    {
+      "name": "disp_addr32_below",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 32-bit memory displacement out of canonical range\n",
+      "status": "PASS",
+      "seconds": 0.001727
+    },
+    {
+      "name": "disp_rip_over",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: RIP-relative displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.000973
+    },
+    {
+      "name": "disp_rip_below",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: RIP-relative displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001919
+    },
+    {
+      "name": "disp_rip_host_overflow",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: memory address arithmetic overflow\n",
+      "status": "PASS",
+      "seconds": 0.001973
+    },
+    {
+      "name": "disp_base_max",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001017
+    },
+    {
+      "name": "disp_base_min",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000982
+    },
+    {
+      "name": "disp_addr32_u32",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001108
+    },
+    {
+      "name": "disp_addr32_u31",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000927
+    },
+    {
+      "name": "disp_absolute_max",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000944
+    },
+    {
+      "name": "disp_rip_max",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001001
+    },
+    {
+      "name": "disp_rip_min",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000985
+    },
+    {
+      "name": "recursive_unary_budget",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: expression nesting too deep\n",
+      "status": "PASS",
+      "seconds": 0.00201
+    },
+    {
+      "name": "separate_numeric_terms",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text in expression\n",
+      "status": "PASS",
+      "seconds": 0.001997
+    },
+    {
+      "name": "data_missing_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: missing comma between data operands\n",
+      "status": "PASS",
+      "seconds": 0.002034
+    },
+    {
+      "name": "data_trailing_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty data operand\n",
+      "status": "PASS",
+      "seconds": 0.002007
+    },
+    {
+      "name": "data_empty_item",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty comma-separated operand\n",
+      "status": "PASS",
+      "seconds": 0.001992
+    },
+    {
+      "name": "data_operator_before_comma",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incomplete expression before comma\n",
+      "status": "PASS",
+      "seconds": 0.002003
+    },
+    {
+      "name": "incbin_missing_skip",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty comma-separated operand\n",
+      "status": "PASS",
+      "seconds": 0.001982
+    },
+    {
+      "name": "incbin_negative_count",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin count out of range '-1'\n",
+      "status": "PASS",
+      "seconds": 0.002078
+    },
+    {
+      "name": "incbin_extra_argument",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.00201
+    },
+    {
+      "name": "incbin_count_overflow",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.002017
+    },
+    {
+      "name": "bss_symbol_narrowing",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: bss offset exceeds supported symbol range\n",
+      "status": "PASS",
+      "seconds": 0.002016
+    },
+    {
+      "name": "section_name_truncation",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: section name too long\n",
+      "status": "PASS",
+      "seconds": 0.001915
+    },
+    {
+      "name": "source_nul",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "/tmp/basm-inputs-w04-hc9xy_lb/case-167.basm:0: error: NUL in source\n",
+      "status": "PASS",
+      "seconds": 0.001905
+    },
+    {
+      "name": "include_nul",
+      "profile": "beyond",
+      "rc": 1,
+      "stderr": "/tmp/basm-inputs-w04-hc9xy_lb/case-168.basm:1: error: NUL in source\n",
+      "status": "PASS",
+      "seconds": 0.002002
+    },
+    {
+      "name": "deterministic_u64_properties",
+      "profile": "beyond",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001411
+    },
+    {
+      "name": "u64_decimal_hex",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002089
+    },
+    {
+      "name": "u64_high_bit",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001202
+    },
+    {
+      "name": "signed_min",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000959
+    },
+    {
+      "name": "modular_sum",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000934
+    },
+    {
+      "name": "modular_product_negation",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000943
+    },
+    {
+      "name": "logical_right_shift",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000951
+    },
+    {
+      "name": "shift_boundaries",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000942
+    },
+    {
+      "name": "operator_precedence",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00096
+    },
+    {
+      "name": "unary_plus",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000953
+    },
+    {
+      "name": "character_expression",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000967
+    },
+    {
+      "name": "comma_unary_values",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000911
+    },
+    {
+      "name": "quoted_data",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000987
+    },
+    {
+      "name": "parenthesis_valid",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000997
+    },
+    {
+      "name": "checked_count_small",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000968
+    },
+    {
+      "name": "checked_align_valid",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000963
+    },
+    {
+      "name": "checked_zero_reserve",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000949
+    },
+    {
+      "name": "incbin_snapshot_slice",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000957
+    },
+    {
+      "name": "incbin_quoted_comma",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000957
+    },
+    {
+      "name": "incbin_empty_past_end",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000952
+    },
+    {
+      "name": "deferred_include_nested",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000988
+    },
+    {
+      "name": "deferred_include_dead",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000965
+    },
+    {
+      "name": "relative_field_cross_section",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00105
+    },
+    {
+      "name": "relative_field_same_section",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000979
+    },
+    {
+      "name": "expression_cache_capacity",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.002077
+    },
+    {
+      "name": "data_and_size_cache_domains",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000948
+    },
+    {
+      "name": "arity_first_extern",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.001892
+    },
+    {
+      "name": "arity_after_section_extern",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.001886
+    },
+    {
+      "name": "arity_first_weak",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.001971
+    },
+    {
+      "name": "arity_after_section_weak",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.001868
+    },
+    {
+      "name": "arity_first_align",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.002078
+    },
+    {
+      "name": "arity_after_section_align",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.001423
+    },
+    {
+      "name": "arity_first_alignb",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.001993
+    },
+    {
+      "name": "arity_after_section_alignb",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: align requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.00195
+    },
+    {
+      "name": "arity_first_incbin",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.001971
+    },
+    {
+      "name": "arity_after_section_incbin",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.001978
+    },
+    {
+      "name": "arity_first_default",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.001997
+    },
+    {
+      "name": "arity_after_section_default",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.001982
+    },
+    {
+      "name": "arity_first_org",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: org requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.001966
+    },
+    {
+      "name": "arity_after_section_org",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: org requires one expression\n",
+      "status": "PASS",
+      "seconds": 0.001985
+    },
+    {
+      "name": "arity_first_db",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.002007
+    },
+    {
+      "name": "arity_after_section_db",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.002008
+    },
+    {
+      "name": "arity_first_dw",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.002006
+    },
+    {
+      "name": "arity_after_section_dw",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.002083
+    },
+    {
+      "name": "arity_first_dd",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001972
+    },
+    {
+      "name": "arity_after_section_dd",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.002018
+    },
+    {
+      "name": "arity_first_dq",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001994
+    },
+    {
+      "name": "arity_after_section_dq",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: data directive requires a value\n",
+      "status": "PASS",
+      "seconds": 0.001987
+    },
+    {
+      "name": "arity_first_resb",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: reserve directive requires a count\n",
+      "status": "PASS",
+      "seconds": 0.001817
+    },
+    {
+      "name": "arity_after_section_resb",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: reserve directive requires a count\n",
+      "status": "PASS",
+      "seconds": 0.000877
+    },
+    {
+      "name": "arity_extra_extern",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'extern'\n",
+      "status": "PASS",
+      "seconds": 0.000927
+    },
+    {
+      "name": "arity_extra_weak",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'weak'\n",
+      "status": "PASS",
+      "seconds": 0.001971
+    },
+    {
+      "name": "arity_extra_default",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: invalid directive operand count 'default'\n",
+      "status": "PASS",
+      "seconds": 0.002016
+    },
+    {
+      "name": "literal_reject_18446744073709551616",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.002
+    },
+    {
+      "name": "literal_reject_0x10000000000000000",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.002171
+    },
+    {
+      "name": "literal_reject_999999999999999999999999999999999",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal exceeds 64 bits\n",
+      "status": "PASS",
+      "seconds": 0.00199
+    },
+    {
+      "name": "literal_reject_0x",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: integer literal requires digits\n",
+      "status": "PASS",
+      "seconds": 0.001989
+    },
+    {
+      "name": "shift_reject_1LL64",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.002013
+    },
+    {
+      "name": "shift_reject_1LL-1",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.00206
+    },
+    {
+      "name": "shift_reject_1RR64",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.001956
+    },
+    {
+      "name": "shift_reject_1RR-1",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: shift out of range\n",
+      "status": "PASS",
+      "seconds": 0.001938
+    },
+    {
+      "name": "checked_align_narrowing",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: align out of range '4294967297'\n",
+      "status": "PASS",
+      "seconds": 0.001921
+    },
+    {
+      "name": "checked_reserve_wrapped_sum",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.001975
+    },
+    {
+      "name": "checked_reserve_wrapped_product",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.002017
+    },
+    {
+      "name": "checked_reserve_unsigned_literal",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.00199
+    },
+    {
+      "name": "checked_reserve_shift_overflow",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size expression overflow\n",
+      "status": "PASS",
+      "seconds": 0.001994
+    },
+    {
+      "name": "checked_negative_reserve",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: res* count out of range '-1'\n",
+      "status": "PASS",
+      "seconds": 0.001888
+    },
+    {
+      "name": "checked_times_product",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: times reserve size too large '4294967296'\n",
+      "status": "PASS",
+      "seconds": 0.001898
+    },
+    {
+      "name": "size_cache_does_not_hide_wrap",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.001978
+    },
+    {
+      "name": "unmatched_paren",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: missing closing parenthesis in expression\n",
+      "status": "PASS",
+      "seconds": 0.001757
+    },
+    {
+      "name": "extra_paren",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text in expression\n",
+      "status": "PASS",
+      "seconds": 0.001998
+    },
+    {
+      "name": "unclosed_quote",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated quoted value\n",
+      "status": "PASS",
+      "seconds": 0.001875
+    },
+    {
+      "name": "unclosed_backtick_escape",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated quoted escape\n",
+      "status": "PASS",
+      "seconds": 0.001904
+    },
+    {
+      "name": "unclosed_memory",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unterminated memory operand\n",
+      "status": "PASS",
+      "seconds": 0.00192
+    },
+    {
+      "name": "extra_memory_close",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unmatched closing bracket\n",
+      "status": "PASS",
+      "seconds": 0.00194
+    },
+    {
+      "name": "memory_trailing_text",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]garbage'\n",
+      "status": "PASS",
+      "seconds": 0.001909
+    },
+    {
+      "name": "memory_trailing_text_lea",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx+rcx*4]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001906
+    },
+    {
+      "name": "memory_trailing_text_sse",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001927
+    },
+    {
+      "name": "memory_trailing_text_prefetch",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001944
+    },
+    {
+      "name": "memory_trailing_text_macro",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.002004
+    },
+    {
+      "name": "memory_trailing_comment",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000951
+    },
+    {
+      "name": "memory_trailing_text",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]garbage'\n",
+      "status": "PASS",
+      "seconds": 0.00188
+    },
+    {
+      "name": "memory_trailing_text_lea",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx+rcx*4]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001974
+    },
+    {
+      "name": "memory_trailing_text_sse",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001932
+    },
+    {
+      "name": "memory_trailing_text_prefetch",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.001924
+    },
+    {
+      "name": "memory_trailing_text_macro",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rbx]junk'\n",
+      "status": "PASS",
+      "seconds": 0.002102
+    },
+    {
+      "name": "memory_trailing_comment",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000951
+    },
+    {
+      "name": "control_missing_call",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001896
+    },
+    {
+      "name": "control_missing_jmp",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch requires a target\n",
+      "status": "PASS",
+      "seconds": 0.001989
+    },
+    {
+      "name": "control_missing_jz",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch requires a target\n",
+      "status": "PASS",
+      "seconds": 0.001974
+    },
+    {
+      "name": "control_missing_loop",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.000912
+    },
+    {
+      "name": "control_call_extra",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001991
+    },
+    {
+      "name": "control_call_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.002012
+    },
+    {
+      "name": "control_call_macro_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001973
+    },
+    {
+      "name": "control_call_macro_space",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: call requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001938
+    },
+    {
+      "name": "control_jmp_extra",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001903
+    },
+    {
+      "name": "control_jmp_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001925
+    },
+    {
+      "name": "control_jmp_macro_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001966
+    },
+    {
+      "name": "control_jmp_macro_space",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001971
+    },
+    {
+      "name": "control_jmp_memory_trailing",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001881
+    },
+    {
+      "name": "control_jmp_memory_trailing_token",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text after memory operand '[rax]junk'\n",
+      "status": "PASS",
+      "seconds": 0.00197
+    },
+    {
+      "name": "control_jmp_memory_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001898
+    },
+    {
+      "name": "control_jcc_extra",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001907
+    },
+    {
+      "name": "control_jcc_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.00199
+    },
+    {
+      "name": "control_jcc_macro_space",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: branch takes one target with optional short/near\n",
+      "status": "PASS",
+      "seconds": 0.001927
+    },
+    {
+      "name": "control_loop_extra",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001985
+    },
+    {
+      "name": "control_loop_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001931
+    },
+    {
+      "name": "control_loop_macro_space",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: loop requires one comma-free target\n",
+      "status": "PASS",
+      "seconds": 0.001913
+    },
+    {
+      "name": "control_jmp_short",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000954
+    },
+    {
+      "name": "control_jmp_near",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000925
+    },
+    {
+      "name": "control_jcc_short_near",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00088
+    },
+    {
+      "name": "control_call_register",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000877
+    },
+    {
+      "name": "control_jmp_register_memory",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000851
+    },
+    {
+      "name": "control_loop",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000881
+    },
+    {
+      "name": "scalar_imul_byte",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul destination must be r16/r32/r64\n",
+      "status": "PASS",
+      "seconds": 0.001893
+    },
+    {
+      "name": "scalar_imul_mixed_word",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul operand widths must match\n",
+      "status": "PASS",
+      "seconds": 0.001916
+    },
+    {
+      "name": "scalar_imul_mixed_dword",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: imul operand widths must match\n",
+      "status": "PASS",
+      "seconds": 0.002011
+    },
+    {
+      "name": "scalar_lea_byte",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: unsupported lea form\n",
+      "status": "PASS",
+      "seconds": 0.001931
+    },
+    {
+      "name": "scalar_lea_extra",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: lea needs two comma-separated operands\n",
+      "status": "PASS",
+      "seconds": 0.001901
+    },
+    {
+      "name": "scalar_movsxd_dest32",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd destination must be r64\n",
+      "status": "PASS",
+      "seconds": 0.001915
+    },
+    {
+      "name": "scalar_movsxd_source16",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd source must be r/m32\n",
+      "status": "PASS",
+      "seconds": 0.000942
+    },
+    {
+      "name": "scalar_movsxd_source64",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: movsxd source must be r/m32\n",
+      "status": "PASS",
+      "seconds": 0.000868
+    },
+    {
+      "name": "scalar_inc_extra",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: inc/dec memory form requires a size and one operand\n",
+      "status": "PASS",
+      "seconds": 0.000847
+    },
+    {
+      "name": "scalar_group3_extra",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: instruction requires one comma-free register operand 'group-three operation'\n",
+      "status": "PASS",
+      "seconds": 0.000857
+    },
+    {
+      "name": "scalar_inc_ax",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000928
+    },
+    {
+      "name": "scalar_dec_r8w",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000966
+    },
+    {
+      "name": "scalar_inc_spl",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000922
+    },
+    {
+      "name": "scalar_mul_al",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000922
+    },
+    {
+      "name": "scalar_div_bx",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000935
+    },
+    {
+      "name": "scalar_neg_dl",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000934
+    },
+    {
+      "name": "scalar_imul_ax_bx",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000927
+    },
+    {
+      "name": "scalar_imul_eax_ebx",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000916
+    },
+    {
+      "name": "scalar_imul_rax_rbx",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000914
+    },
+    {
+      "name": "scalar_imul_r8w_r9w",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000927
+    },
+    {
+      "name": "scalar_imul_ax_imm",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000933
+    },
+    {
+      "name": "scalar_lea_ax",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000915
+    },
+    {
+      "name": "scalar_lea_r8d",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000944
+    },
+    {
+      "name": "scalar_movsxd_rax_ecx",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000978
+    },
+    {
+      "name": "scalar_movsxd_r8_r9d",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000939
+    },
+    {
+      "name": "disp_absolute_over",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.002011
+    },
+    {
+      "name": "disp_absolute_u32",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.002013
+    },
+    {
+      "name": "disp_base_over",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.002017
+    },
+    {
+      "name": "disp_base_u32",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001998
+    },
+    {
+      "name": "disp_base_below",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 64-bit memory displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.001629
+    },
+    {
+      "name": "disp_addr32_over",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 32-bit memory displacement out of canonical range\n",
+      "status": "PASS",
+      "seconds": 0.008257
+    },
+    {
+      "name": "disp_addr32_below",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: 32-bit memory displacement out of canonical range\n",
+      "status": "PASS",
+      "seconds": 0.00208
+    },
+    {
+      "name": "disp_rip_over",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: RIP-relative displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.002095
+    },
+    {
+      "name": "disp_rip_below",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: RIP-relative displacement out of signed 32-bit range\n",
+      "status": "PASS",
+      "seconds": 0.00208
+    },
+    {
+      "name": "disp_rip_host_overflow",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: memory address arithmetic overflow\n",
+      "status": "PASS",
+      "seconds": 0.000893
+    },
+    {
+      "name": "disp_base_max",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00086
+    },
+    {
+      "name": "disp_base_min",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000975
+    },
+    {
+      "name": "disp_addr32_u32",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000838
+    },
+    {
+      "name": "disp_addr32_u31",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.00082
+    },
+    {
+      "name": "disp_absolute_max",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000794
+    },
+    {
+      "name": "disp_rip_max",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000875
+    },
+    {
+      "name": "disp_rip_min",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.000848
+    },
+    {
+      "name": "recursive_unary_budget",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: expression nesting too deep\n",
+      "status": "PASS",
+      "seconds": 0.001907
+    },
+    {
+      "name": "separate_numeric_terms",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: trailing text in expression\n",
+      "status": "PASS",
+      "seconds": 0.002015
+    },
+    {
+      "name": "data_missing_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: missing comma between data operands\n",
+      "status": "PASS",
+      "seconds": 0.00079
+    },
+    {
+      "name": "data_trailing_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty data operand\n",
+      "status": "PASS",
+      "seconds": 0.001963
+    },
+    {
+      "name": "data_empty_item",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty comma-separated operand\n",
+      "status": "PASS",
+      "seconds": 0.002017
+    },
+    {
+      "name": "data_operator_before_comma",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incomplete expression before comma\n",
+      "status": "PASS",
+      "seconds": 0.002008
+    },
+    {
+      "name": "incbin_missing_skip",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: empty comma-separated operand\n",
+      "status": "PASS",
+      "seconds": 0.001889
+    },
+    {
+      "name": "incbin_negative_count",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin count out of range '-1'\n",
+      "status": "PASS",
+      "seconds": 0.001964
+    },
+    {
+      "name": "incbin_extra_argument",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: incbin requires FILE[,SKIP[,COUNT]]\n",
+      "status": "PASS",
+      "seconds": 0.001651
+    },
+    {
+      "name": "incbin_count_overflow",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:2: error: size integer out of range\n",
+      "status": "PASS",
+      "seconds": 0.000972
+    },
+    {
+      "name": "bss_symbol_narrowing",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:3: error: bss offset exceeds supported symbol range\n",
+      "status": "PASS",
+      "seconds": 0.001981
+    },
+    {
+      "name": "section_name_truncation",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "<stdin>:1: error: section name too long\n",
+      "status": "PASS",
+      "seconds": 0.00199
+    },
+    {
+      "name": "source_nul",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "/tmp/basm-inputs-w04-hc9xy_lb/case-167.basm:0: error: NUL in source\n",
+      "status": "PASS",
+      "seconds": 0.001911
+    },
+    {
+      "name": "include_nul",
+      "profile": "compatibility",
+      "rc": 1,
+      "stderr": "/tmp/basm-inputs-w04-hc9xy_lb/case-168.basm:1: error: NUL in source\n",
+      "status": "PASS",
+      "seconds": 0.002018
+    },
+    {
+      "name": "deterministic_u64_properties",
+      "profile": "compatibility",
+      "rc": 0,
+      "stderr": "",
+      "status": "PASS",
+      "seconds": 0.001406
+    }
+  ]
+}

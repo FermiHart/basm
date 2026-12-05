@@ -1,0 +1,14 @@
+test_coherent_manifest_without_authority (__main__.TrustPolicyNegatives.test_coherent_manifest_without_authority) ... ok
+test_freshness_rollback_and_state_substitution (__main__.TrustPolicyNegatives.test_freshness_rollback_and_state_substitution) ... ok
+test_missing_signature_and_downgrade (__main__.TrustPolicyNegatives.test_missing_signature_and_downgrade) ... ok
+test_normal_flow_without_new_policy (__main__.TrustPolicyNegatives.test_normal_flow_without_new_policy) ... ok
+test_policy_swap_invalidates_decision_and_receipt (__main__.TrustPolicyNegatives.test_policy_swap_invalidates_decision_and_receipt) ... ok
+test_receipt_signer_revocation_and_role (__main__.TrustPolicyNegatives.test_receipt_signer_revocation_and_role) ... ok
+test_removed_receipt_does_not_bypass_analysis_requirement (__main__.TrustPolicyNegatives.test_removed_receipt_does_not_bypass_analysis_requirement) ... ok
+test_unauthorized_and_revoked_keys (__main__.TrustPolicyNegatives.test_unauthorized_and_revoked_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.160s
+
+OK
+{"status": "PASS", "tests": 8, "cases": 18}

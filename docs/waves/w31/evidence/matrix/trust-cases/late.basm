@@ -1,0 +1,9 @@
+%macro PICK 0
+%if 1
+incbin "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/late-payload.bin"
+%else
+incbin "does-not-exist"
+%endif
+%endmacro
+section .rodata
+PICK

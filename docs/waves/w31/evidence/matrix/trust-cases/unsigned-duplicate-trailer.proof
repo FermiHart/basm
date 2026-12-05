@@ -1,0 +1,12 @@
+basm attestation v2
+tool: basm
+tool_sha256: 03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de
+source_path: /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/input.basm
+source_sha256: f8d0addabf2ade6684dc51355cfa51035e8df68bce9bfc59cdf5535e4ff35674
+output_path: /home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/legacy.o
+output_sha256: 75aab716d23087610a232c20f14df530ced4e585bfb781ffe011bc0e578d40fd
+output_format: elf64
+merkle_node_id: ed85b75bd27ef7870a021f7115c54e3bd01510a04505d9a18cf258815b11961b
+build_epoch: 0
+signature: unsigned
+signature: unsigned

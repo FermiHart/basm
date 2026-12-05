@@ -1,0 +1,14 @@
+test_failure_is_not_success (__main__.PerformanceInfrastructure.test_failure_is_not_success) ... ok
+test_native_literal_argv_and_metrics (__main__.PerformanceInfrastructure.test_native_literal_argv_and_metrics) ... ok
+test_native_peak_rss_tracks_child_allocation (__main__.PerformanceInfrastructure.test_native_peak_rss_tracks_child_allocation) ... ok
+test_proof_binds_source_output_tool_and_rejects_duplicates (__main__.PerformanceInfrastructure.test_proof_binds_source_output_tool_and_rejects_duplicates) ... ok
+test_reject_mismatched_crypto (__main__.PerformanceInfrastructure.test_reject_mismatched_crypto) ... ok
+test_reject_mismatched_toolchain (__main__.PerformanceInfrastructure.test_reject_mismatched_toolchain) ... ok
+test_sha_experiment_cannot_hide_source_or_toolchain_changes (__main__.PerformanceInfrastructure.test_sha_experiment_cannot_hide_source_or_toolchain_changes) ... ok
+test_statistics_use_median_and_absolute_mad (__main__.PerformanceInfrastructure.test_statistics_use_median_and_absolute_mad) ... ok
+test_timeout_is_not_sample_success (__main__.PerformanceInfrastructure.test_timeout_is_not_sample_success) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.376s
+
+OK

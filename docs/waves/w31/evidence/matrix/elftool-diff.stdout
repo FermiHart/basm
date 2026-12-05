@@ -1,0 +1,4 @@
+PASS elftool diff
+PASS elftool digest
+PASS elftool audit
+PASS elftool notes

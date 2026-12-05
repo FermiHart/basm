@@ -1,0 +1,299 @@
+{
+  "binaries": {
+    "basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "basm_compat": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+    "elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
+  },
+  "cases": [
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/standalone/test_cli.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/basm",
+        "--compat",
+        "/home/ec2-user/work/basm/build/host/basm-compat"
+      ],
+      "case": "cli",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.877,
+      "status": "PASS",
+      "stderr_bytes": 4917,
+      "stderr_sha256": "20b2549550705773b47aaaf1ac419e028c6b071e063e3591dfb5e7980344e1dd",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_inputs.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--profiles",
+        "public,beyond,compatibility",
+        "--json-out",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/inputs.json"
+      ],
+      "case": "inputs",
+      "required": true,
+      "returncode": 0,
+      "seconds": 1.077,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 73,
+      "stdout_sha256": "b967ebb2bc2cedf91473d0dca8a778a9b5960df9b0defe01897cea3a90e488b9"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_batch.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/basm-compat"
+      ],
+      "case": "batch",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.125,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 68,
+      "stdout_sha256": "f6b0e650dedf64759be070d63478397f037bce5a19cc44b7cd95cbb5e1d55165"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_profile.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/basm-compat"
+      ],
+      "case": "profile",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.104,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 5021,
+      "stdout_sha256": "ad2818f8d10add28bae02fbaf05bfe76b2cece84b0050c7a539f407b1ea130f5"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_generation_version.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/basm-compat"
+      ],
+      "case": "generation-version",
+      "required": true,
+      "returncode": 0,
+      "seconds": 1.065,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1470,
+      "stdout_sha256": "1e4f1c45d2bb23fda66339aeeededa3f97f1812d0908fa1db8d9e2cbe1f748b1"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_review_regressions.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/basm",
+        "--json",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/review.json"
+      ],
+      "case": "review-regressions",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.81,
+      "status": "PASS",
+      "stderr_bytes": 1042,
+      "stderr_sha256": "a5b4b5655f303ffa4cadc883c4a47abf2c725ca0431909522fde877dbdce90d3",
+      "stdout_bytes": 63,
+      "stdout_sha256": "8fb2b006a39d76c5547fdf009f0053d305f07d1f5010ef9466df63bd09ffd9e7"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_contracts.py"
+      ],
+      "case": "contracts",
+      "required": true,
+      "returncode": 0,
+      "seconds": 1.077,
+      "status": "PASS",
+      "stderr_bytes": 4127,
+      "stderr_sha256": "d47cdf871e135380a6316bee2a48e8d168380b694e848b4bf0f6d54b397c846f",
+      "stdout_bytes": 58,
+      "stdout_sha256": "69a492818eb2afa8d57c4bf7c088f7c982275478af5d165307db3c366997c865"
+    },
+    {
+      "argv": [
+        "sh",
+        "tests/rel8_escrow_test.sh"
+      ],
+      "case": "rel8-cache",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.171,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 106,
+      "stdout_sha256": "667731c810f14698038b980945a5bf231c7019b9c719daa46d53b463ac3cd407"
+    },
+    {
+      "argv": [
+        "sh",
+        "tests/elftool_attest_test.sh"
+      ],
+      "case": "elftool-attest",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.541,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 57,
+      "stdout_sha256": "3dea0c282175c34154e3b825f7cd7136021e834c0b7a118bd27a30b1690e324e"
+    },
+    {
+      "argv": [
+        "sh",
+        "tests/elftool_diff_test.sh"
+      ],
+      "case": "elftool-diff",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.128,
+      "status": "PASS",
+      "stderr_bytes": 38,
+      "stderr_sha256": "b8a04f1dfd1f10f12ce603d2ed8e2ab12476c34b8ed52077b03f1151f5bed9e5",
+      "stdout_bytes": 76,
+      "stdout_sha256": "bb695d826a58a348f87243fcc5ddfb9e1a12416508ad4c886a142f4470458a61"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_exec_proof.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/basm-compat"
+      ],
+      "case": "exec-proof",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.061,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 76,
+      "stdout_sha256": "de543d49510b26f6578374c3b7e948b5144339cf3366e818b2b1310f7fc2b741"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_trust.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "--elftool",
+        "/home/ec2-user/work/basm/build/host/elftool",
+        "--json",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust.json",
+        "--work-dir",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases"
+      ],
+      "case": "trust",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.72,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 38,
+      "stdout_sha256": "37d167476b6d6f2b54b76be864826321c166d3d3253b0a9921284418a4f06f14"
+    },
+    {
+      "argv": [
+        "sh",
+        "tests/intent_encoding_test.sh"
+      ],
+      "case": "intent-encoding",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.052,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 80,
+      "stdout_sha256": "89697a68ee95f4353bc0329ab1619037ed1f60a9be79108add743ff7af381dfb"
+    },
+    {
+      "argv": [
+        "sh",
+        "tests/intent_trace_test.sh"
+      ],
+      "case": "intent-trace",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.056,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 91,
+      "stdout_sha256": "b30e6606a34b5dca7d63776c32d8f1492692d9f7c54ef21a8d9fbe268d98a5e2"
+    },
+    {
+      "argv": [
+        "sh",
+        "tests/intent_cfg_test.sh"
+      ],
+      "case": "intent-cfg",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.067,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 71,
+      "stdout_sha256": "866650e13ddfafa876e00999489deb9dce37c781cd77aab2af9d39950bbdf95c"
+    },
+    {
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/nonexistent",
+        "SOURCE_DATE_EPOCH=0",
+        "/home/ec2-user/work/basm/build/host/basm-compat",
+        "-f",
+        "bin",
+        "-o",
+        "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/plain.bin",
+        "/home/ec2-user/work/basm/examples/bytes.basm"
+      ],
+      "bytes_preserved": true,
+      "case": "no-auxiliary-tools",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.001,
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "lanes": {
+    "ap_lab": "UNAVAILABLE",
+    "bear_linker": "UNAVAILABLE",
+    "beyond_guest": "UNAVAILABLE",
+    "host": "PASS",
+    "sovereign": "UNAVAILABLE"
+  },
+  "platform": "Linux-6.18.65-130.183.amzn2023.x86_64-x86_64-with-glibc2.34",
+  "schema": "basm-integration-matrix-v1",
+  "status": "PASS",
+  "unavailable_reason": "Bear, BearLinker, sovereign toolchain, AP and Beyond guest corpus/binaries are absent or not qualified in this workspace"
+}

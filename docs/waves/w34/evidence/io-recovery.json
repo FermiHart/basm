@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "case": "closure-staging-cleanup",
+      "detail": "retry produced 6 members",
+      "status": "PASS"
+    },
+    {
+      "case": "signature-atomic-write",
+      "detail": "existing signatures preserved",
+      "status": "PASS"
+    },
+    {
+      "case": "permission-denied",
+      "detail": "EACCES preserved previous bytes",
+      "status": "PASS"
+    },
+    {
+      "case": "capsule-atomic-write",
+      "detail": "capsule signature write preserved",
+      "status": "PASS"
+    },
+    {
+      "case": "assembler-fault-injection",
+      "detail": "publication faults: 49 passed, 0 failed",
+      "status": "PASS"
+    },
+    {
+      "case": "io-snapshot",
+      "detail": "PASS",
+      "status": "PASS"
+    },
+    {
+      "case": "io-paths",
+      "detail": "PASS",
+      "status": "PASS"
+    },
+    {
+      "case": "portable-transport",
+      "detail": "PASS",
+      "status": "PASS"
+    },
+    {
+      "case": "freshness-recovery",
+      "detail": "PASS",
+      "status": "PASS"
+    },
+    {
+      "case": "publisher-policy",
+      "detail": "PASS",
+      "status": "PASS"
+    },
+    {
+      "case": "atomic-publication",
+      "detail": "PASS",
+      "status": "PASS"
+    },
+    {
+      "case": "install-recovery",
+      "detail": "PASS",
+      "status": "PASS"
+    }
+  ],
+  "payload_execution": false,
+  "schema": "basm-io-recovery-v1",
+  "status": "PASS",
+  "universal_atomicity_claim": false
+}

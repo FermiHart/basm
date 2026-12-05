@@ -1,0 +1,208 @@
+{
+  "binaries": {
+    "basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "basm_compat": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+    "elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
+  },
+  "blocking_defects": [],
+  "cases": [
+    {
+      "case": "review-standalone-gate",
+      "command": "check_standalone.py",
+      "duration_ms": 373017.657,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d31f4bf9ee0158577cdd06be987761b214d6f35cb10b238683bc0536aeb155b8"
+    },
+    {
+      "case": "review-product-flow",
+      "command": "/usr/bin/python3.11 tests/campaign/test_product_flow.py",
+      "duration_ms": 305.174,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "11ae1a357ac4374531c53fb33a69fcaf9a810a51ce7a86ae7b474e2784db7892",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "review-trust-negative",
+      "command": "/usr/bin/python3.11 tests/campaign/test_trust_negative.py",
+      "duration_ms": 985.127,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "47df03bb1f3e7ce48dcb9b8277c47109b251832ef4c90be9f7b056a750f24283",
+      "stdout_sha256": "4c8cc01ba5d20db49fd688763ac86c820855c63b4954d39c6629ecf28dd74f1f"
+    },
+    {
+      "case": "review-portable-negative",
+      "command": "/usr/bin/python3.11 tests/campaign/test_portable_negative.py",
+      "duration_ms": 214.252,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "a803cc505dbfb2682de6c5cb39f65974a2f8773c0ed21c21bd30f95780a89001",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "review-portable-migration",
+      "command": "/usr/bin/python3.11 tests/campaign/test_portable_migration.py",
+      "duration_ms": 80.768,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "427d2781a46a896a9a304a2709d0f102a08bfddc4ab813457940c731c25deb84",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "review-chain-checkpoint",
+      "command": "/usr/bin/python3.11 tests/campaign/test_chain_checkpoint.py",
+      "duration_ms": 1120.688,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "e0c0b0fec935f3fb1d57583f12705ad48432c06a532834c889684f09c6a425bf",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "review-capsule-consume",
+      "command": "/usr/bin/python3.11 tests/campaign/test_capsule_consume.py",
+      "duration_ms": 740.476,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "03d994c30ca33122f47da37c64dc62da92743f7acd48f527e18f9331d512890a",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "review-io-recovery",
+      "command": "/usr/bin/python3.11 tests/campaign/test_io_recovery.py",
+      "duration_ms": 20624.744,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "2680d3c705659682bbd0381cf3a33dfeb67542332f14917068aebe71aa2da34f",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "review-review-regressions",
+      "command": "/usr/bin/python3.11 tests/campaign/test_review_regressions.py --basm /home/ec2-user/work/basm/build/host/basm --json /home/ec2-user/work/recovery-tmp/w39-review/review-regressions.json",
+      "duration_ms": 496.932,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "5edd9dfa91ee37fedc574dda4e590a5b7bfb038ac29773ce82f621de68cd41a9",
+      "stdout_sha256": "8fb2b006a39d76c5547fdf009f0053d305f07d1f5010ef9466df63bd09ffd9e7"
+    },
+    {
+      "case": "review-contracts",
+      "command": "/usr/bin/python3.11 tests/campaign/test_contracts.py",
+      "duration_ms": 413.644,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "64908c5a260bf60e682449d2bc422a3616a3bcc4739c1d85a7919462ff48e420",
+      "stdout_sha256": "69a492818eb2afa8d57c4bf7c088f7c982275478af5d165307db3c366997c865"
+    },
+    {
+      "case": "review-relocation-nasm",
+      "command": "/usr/bin/python3.11 tests/campaign/relocation_nasm_test.py --basm /home/ec2-user/work/basm/build/host/basm --nasm /usr/bin/nasm --wave 4 --output-dir /home/ec2-user/work/recovery-tmp/w39-review/relocations",
+      "duration_ms": 1857.317,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7d76d5339a608e11c6ab7b2643e72c83555cf03f05cf3cfd65f4f640b49ac081"
+    },
+    {
+      "case": "review-cli",
+      "command": "/usr/bin/python3.11 tests/standalone/test_cli.py --basm /home/ec2-user/work/basm/build/host/basm --compat /home/ec2-user/work/basm/build/host/basm-compat",
+      "duration_ms": 193.141,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "c82be41f76b5f8ee841a62113220e440d510d15bbd8f37ea0c0580b510d06234",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "review-batch",
+      "command": "/usr/bin/python3.11 tests/campaign/test_batch.py --basm /home/ec2-user/work/basm/build/host/basm-compat",
+      "duration_ms": 67.048,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f6b0e650dedf64759be070d63478397f037bce5a19cc44b7cd95cbb5e1d55165"
+    },
+    {
+      "case": "review-generation-version",
+      "command": "/usr/bin/python3.11 tests/campaign/test_generation_version.py --basm /home/ec2-user/work/basm/build/host/basm-compat",
+      "duration_ms": 741.369,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1e4f1c45d2bb23fda66339aeeededa3f97f1812d0908fa1db8d9e2cbe1f748b1"
+    },
+    {
+      "case": "review-packaging",
+      "command": "/usr/bin/python3.11 tests/standalone/test_packaging.py",
+      "duration_ms": 336.85,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "f34a2f6ba569855802232ed771094b10375e8488db08793ca21955ba7993fb87",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "review-package-reproduction",
+      "command": "/usr/bin/python3.11 tests/campaign/test_reproduce_package.py",
+      "duration_ms": 81705.452,
+      "required": true,
+      "returncode": 0,
+      "sanitizer_diagnostic": false,
+      "status": "PASS",
+      "stderr_sha256": "a62d9accc202e5e209be258d3858966c7ed258814ccbb80ab8891584ed2b1a52",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nonblocking_limitations": [
+    "N05/N07 legacy parity divergences (12 cases) remain optional and documented in W38",
+    "W01 optional diagnostics: newfunctionsize, notype-extent and related parity gates",
+    "diff_test.sh has a hardcoded /Users/admin path and is not qualified here",
+    "sovereign, BearLinker, Beyond/guest and AP/lab lanes are UNAVAILABLE",
+    "LeakSanitizer was not run (detect_leaks=0)",
+    "host memfd execution is a reviewed fixture only; sandbox:none",
+    "source packages exclude raw wave evidence; wave contracts remain included"
+  ],
+  "payload_execution": "reviewed-host-fixtures-only",
+  "remote_publication": false,
+  "schema": "basm-independent-review-v1",
+  "source": {
+    "commit": "067419a67f3f0597cffa38a9456cf24f09c0fd8c",
+    "source_digest": "d7c4a4f1410d6cba09f47b8f9a584218f8598d2699fced19fc9fa932bc31147a",
+    "source_files": 562,
+    "source_mode": "git",
+    "worktree_dirty": true
+  },
+  "status": "PASS",
+  "verdict": "READY_WITH_LIMITATIONS",
+  "w38_report_status": "PASS"
+}

@@ -1,0 +1,14 @@
+test_bad_paths_are_rejected (__main__.PortablePaths.test_bad_paths_are_rejected) ... ok
+test_duplicate_ids_are_rejected (__main__.PortablePaths.test_duplicate_ids_are_rejected) ... ok
+test_hardlink_alias_is_rejected (__main__.PortablePaths.test_hardlink_alias_is_rejected) ... ok
+test_invalid_ids_and_roots_are_rejected (__main__.PortablePaths.test_invalid_ids_and_roots_are_rejected) ... ok
+test_move_root_preserves_content_identity_and_legacy_bytes (__main__.PortablePaths.test_move_root_preserves_content_identity_and_legacy_bytes) ... ok
+test_same_blob_can_serve_two_logical_ids (__main__.PortablePaths.test_same_blob_can_serve_two_logical_ids) ... ok
+test_size_digest_and_regular_file_are_checked (__main__.PortablePaths.test_size_digest_and_regular_file_are_checked) ... ok
+test_symlink_parent_is_rejected (__main__.PortablePaths.test_symlink_parent_is_rejected) ... ok
+test_symlink_root_and_symlink_blob_are_rejected (__main__.PortablePaths.test_symlink_root_and_symlink_blob_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK

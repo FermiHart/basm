@@ -1,0 +1,116 @@
+{
+  "schema": "basm-trust-policy-negative-campaign-v1",
+  "status": "PASS",
+  "tests": 8,
+  "cases": [
+    {
+      "case": "coherent-manifest-no-authority",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "coherent bytes and signature are not an anchor"
+    },
+    {
+      "case": "rollback-generation-only",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "external state names newer generation"
+    },
+    {
+      "case": "rollback-state-and-generation",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "consumer sequence floor refuses old state"
+    },
+    {
+      "case": "state-substitution-cas",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "state digest differs from pinned digest"
+    },
+    {
+      "case": "missing-signature",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "signature:producer: required trusted signature is missing or invalid"
+    },
+    {
+      "case": "downgrade-v3-closure",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "portable closure requires attestation v4"
+    },
+    {
+      "case": "downgrade-policy-version",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "attestation_version 3 is not accepted"
+    },
+    {
+      "case": "normal-publisher-flow",
+      "expected": "pass",
+      "outcome": "pass",
+      "detail": "ordinary generation still verifies"
+    },
+    {
+      "case": "normal-assembly",
+      "expected": "pass",
+      "outcome": "pass",
+      "detail": "ordinary assembly needs no auxiliary policy"
+    },
+    {
+      "case": "policy-swap-decision",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "policy-digest"
+    },
+    {
+      "case": "policy-swap-receipt",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "receipt policy identity differs from pinned digest"
+    },
+    {
+      "case": "revoked-receipt-signer",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "receipt signer is not currently authorized"
+    },
+    {
+      "case": "wrong-receipt-role",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "receipt role differs from expected role"
+    },
+    {
+      "case": "removed-admission-receipt",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "receipt is external; absence leaves no proof"
+    },
+    {
+      "case": "removed-contract-result",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "policy requirement survives missing generation receipt"
+    },
+    {
+      "case": "unanchored-signer",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "integrity valid; authority absent"
+    },
+    {
+      "case": "unanchored-signer-policy",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "signature:producer: required trusted signature is missing or invalid"
+    },
+    {
+      "case": "revoked-signer",
+      "expected": "reject",
+      "outcome": "reject",
+      "detail": "signature:producer: no active anchor for role"
+    }
+  ],
+  "payload_execution": false
+}

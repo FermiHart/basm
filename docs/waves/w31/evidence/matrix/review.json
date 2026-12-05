@@ -1,0 +1,291 @@
+{
+  "schema": "BASM-REVIEW-REGRESSIONS-v1",
+  "status": "PASS",
+  "test_groups": 7,
+  "command_executions": 38,
+  "command_count_scope": "direct subprocess calls recorded by this harness; excludes publisher descendants",
+  "basm": {
+    "sha256": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "bytes": 292272
+  },
+  "publisher": {
+    "sha256": "053249925e5de700ad08e8ed62bf0cd2c25505ef89665d256dafabdc6818340b",
+    "bytes": 22398
+  },
+  "records": [
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect attestation object same",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect attestation object dot",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect attestation object hardlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect attestation object symlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect attestation proof same",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect attestation proof dot",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect attestation proof hardlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect attestation proof symlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect exec-proof object same",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect exec-proof object dot",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect exec-proof object hardlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect exec-proof object symlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect exec-proof proof same",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect exec-proof proof dot",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect exec-proof proof hardlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect exec-proof proof symlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect cache object same",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect cache object dot",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect cache object hardlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect cache object symlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect cache proof same",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect cache proof dot",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect cache proof hardlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_01_publication_cannot_replace_any_key_input",
+      "case": "protect cache proof symlink",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "<stdin>:0: error: publication would replace a signing or cache key\n"
+    },
+    {
+      "test": "test_02_generation_directory_symlink_is_rejected",
+      "case": "publish complete generation",
+      "returncode": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "test": "test_02_generation_directory_symlink_is_rejected",
+      "case": "verify generation",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "{\"schema\": \"basm-generation-v1\", \"status\": \"rejected\", \"reason\": \"generation directory escaped its publication root\"}\n"
+    },
+    {
+      "test": "test_03_generations_parent_symlink_is_rejected",
+      "case": "publish complete generation",
+      "returncode": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "test": "test_03_generations_parent_symlink_is_rejected",
+      "case": "verify generation",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "{\"schema\": \"basm-generation-v1\", \"status\": \"rejected\", \"reason\": \"generation directory escaped its publication root\"}\n"
+    },
+    {
+      "test": "test_03_generations_parent_symlink_is_rejected",
+      "case": "publish into linked parent",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "{\"schema\": \"basm-generation-v1\", \"status\": \"rejected\", \"reason\": \"generation directory cannot be a symlink\"}\n"
+    },
+    {
+      "test": "test_04_fifo_generation_member_is_rejected_without_opening",
+      "case": "publish complete generation",
+      "returncode": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "test": "test_04_fifo_generation_member_is_rejected_without_opening",
+      "case": "verify generation",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "{\"schema\": \"basm-generation-v1\", \"status\": \"rejected\", \"reason\": \"generation member is not a regular owned path\"}\n"
+    },
+    {
+      "test": "test_05_leaf_symlink_remains_rejected",
+      "case": "publish complete generation",
+      "returncode": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "test": "test_05_leaf_symlink_remains_rejected",
+      "case": "verify generation",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "{\"schema\": \"basm-generation-v1\", \"status\": \"rejected\", \"reason\": \"generation member is not a regular owned path\"}\n"
+    },
+    {
+      "test": "test_06_fifo_manifest_is_rejected_without_opening",
+      "case": "verify generation",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "{\"schema\": \"basm-generation-v1\", \"status\": \"rejected\", \"reason\": \"generation member is not a regular file\"}\n"
+    },
+    {
+      "test": "test_07_signature_and_output_claim_share_one_snapshot",
+      "case": "prepare authentic B",
+      "returncode": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "test": "test_07_signature_and_output_claim_share_one_snapshot",
+      "case": "authentic B accepted",
+      "returncode": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "test": "test_07_signature_and_output_claim_share_one_snapshot",
+      "case": "prepare different A",
+      "returncode": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "test": "test_07_signature_and_output_claim_share_one_snapshot",
+      "case": "forged A rejected without swap",
+      "returncode": 1,
+      "expected": 1,
+      "stderr": "basm: attestation signature invalid '/tmp/basm-review-regressions-gznlwolh/test_07_signature_and_output_claim_share_one_snapshot/mixed-store/generations/generation-interleaving/object.basmproof'\n"
+    },
+    {
+      "test": "test_07_signature_and_output_claim_share_one_snapshot",
+      "case": "deterministic proof-read schedule",
+      "scheduled_swaps": 1,
+      "accepted_wrong_object": false
+    }
+  ],
+  "object_execution": false,
+  "external_differential_oracle": "NOT_TESTED_BY_THIS_SUITE"
+}

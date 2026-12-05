@@ -1,0 +1,976 @@
+{
+  "cases": [
+    {
+      "case": "basm-help",
+      "expected": 0,
+      "payload": null,
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "46d3f14cbbdf0d1048fb855e04478cdf9bf7f1b0d69814aa97ade7fc21578b93"
+    },
+    {
+      "case": "basm-version",
+      "expected": 0,
+      "payload": null,
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "02286be4f1fb8c8de37f61e2971153a15246ab287e06127cdec88af1ef13d89b"
+    },
+    {
+      "case": "basm-capabilities",
+      "expected": 0,
+      "payload": {
+        "build": "bootstrap-capable",
+        "formats": [
+          "elf64",
+          "bin"
+        ],
+        "instruction_model": "partial",
+        "modeled_forms": 109,
+        "modes": "16,32,64",
+        "policy": "basm-profile-v1",
+        "schema": "basm-capabilities-v1",
+        "semantic_verification": "unimplemented",
+        "target_profile": "compatibility"
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "88b19199cf7364d4ab333ff5b00083e4446cacf94cba04f43c5dca5adda5b5c2"
+    },
+    {
+      "case": "basm-explain",
+      "expected": 0,
+      "payload": {
+        "byte_scope": "section bytes before link-time relocation",
+        "cfg": {
+          "boundaries": [
+            {
+              "kind": "return",
+              "node": 1,
+              "terminal": true
+            }
+          ],
+          "complete": false,
+          "edges": [],
+          "node_count": 1,
+          "scope": "instruction-spans",
+          "status": "partial"
+        },
+        "coverage": {
+          "instructions": 1,
+          "modeled": 1,
+          "schema_forms": 109,
+          "unmodeled": 0
+        },
+        "effect_scope": "schema-declared, operand roles not bound to registers",
+        "origins": [
+          {
+            "definition": null,
+            "file": "/home/ec2-user/work/recovery-tmp/w36-ux/explain.basm",
+            "id": 1,
+            "line": 1,
+            "parent": null
+          },
+          {
+            "definition": null,
+            "file": "/home/ec2-user/work/recovery-tmp/w36-ux/explain.basm",
+            "id": 2,
+            "line": 2,
+            "parent": null
+          },
+          {
+            "definition": null,
+            "file": "/home/ec2-user/work/recovery-tmp/w36-ux/explain.basm",
+            "id": 3,
+            "line": 3,
+            "parent": null
+          },
+          {
+            "definition": null,
+            "file": "/home/ec2-user/work/recovery-tmp/w36-ux/explain.basm",
+            "id": 4,
+            "line": 4,
+            "parent": null
+          }
+        ],
+        "profile": "public",
+        "records": [
+          {
+            "bytes": "c3",
+            "control": "return",
+            "effects": {
+              "features": "base",
+              "flags": "none",
+              "operands": "none",
+              "reads": "memory.stack,rsp,system.unknown",
+              "width": 0,
+              "writes": "rip,rsp,system.unknown"
+            },
+            "expanded_line": 4,
+            "form": "ret",
+            "mnemonic": "ret",
+            "offset": 0,
+            "origin": 4,
+            "section": 0,
+            "section_name": ".text",
+            "size": 1,
+            "status": "modeled"
+          }
+        ],
+        "schema": "basm-intent-trace-v1",
+        "semantic_verification": "unimplemented"
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5f937597577d78a121f72ccff100acf37a81d2f860cc0ba2798701a51cddc88c"
+    },
+    {
+      "case": "explain-unimplemented",
+      "expected": 0,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "policy-json",
+      "expected": 0,
+      "payload": {
+        "anchors_digest": "f2b5cb6d7e31176f0162dbe3017f4adc7cb86e14de64e51a1a8ca683d55b1b38",
+        "checks": [
+          {
+            "detail": "",
+            "requirement": "integrity",
+            "status": "PASS"
+          },
+          {
+            "detail": "",
+            "requirement": "signature:producer",
+            "status": "PASS"
+          },
+          {
+            "detail": "",
+            "requirement": "tool:basm",
+            "status": "PASS"
+          },
+          {
+            "detail": "",
+            "requirement": "unlisted-members",
+            "status": "PASS"
+          }
+        ],
+        "decision": "admit",
+        "decision_digest": "660de4420ecd2613bbc8b29b07bcd23b8f6dd6b7ed254af2e7e4716667961a6e",
+        "now": null,
+        "object_sha256": "bc473afa62ed3abc96bd0f75dcce8d885379e81a1e774fe98ec1b542864c683e",
+        "package_digest": "0c3be49a38c7ceb9d4671fe6c210bb9f01178524a9781bd578049897e66f575d",
+        "policy": {
+          "digest": "332a0d8ef880299c21470a6b55673eca020cca3c9ce95d2199d14ec24fc9b209",
+          "name": "consumer-admission",
+          "version": 1
+        },
+        "proof_sha256": "1eb205004af11bd8d6c88ac119f3d68b2110e57115cd7f819ceff8e95799d513",
+        "reasons": [],
+        "schema": "basm-admission-decision-v1",
+        "tool_sha256": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de"
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c1c3404de6c7b3e93828fdb826d3b64f0488ab37892ca1e0d03b8f81e5a154f2"
+    },
+    {
+      "case": "decision-separates-integrity-signer-policy",
+      "expected": 0,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "policy-text",
+      "expected": 0,
+      "payload": null,
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9451171c04eff1882932b816716150330b5e6613b54e40813bbd5ffb0fd1da86"
+    },
+    {
+      "case": "receipt-json",
+      "expected": 0,
+      "payload": {
+        "admission_revalidated": false,
+        "anchors_digest": "f2b5cb6d7e31176f0162dbe3017f4adc7cb86e14de64e51a1a8ca683d55b1b38",
+        "authorized": true,
+        "decision_digest": "660de4420ecd2613bbc8b29b07bcd23b8f6dd6b7ed254af2e7e4716667961a6e",
+        "object_sha256": "bc473afa62ed3abc96bd0f75dcce8d885379e81a1e774fe98ec1b542864c683e",
+        "package_digest": "0c3be49a38c7ceb9d4671fe6c210bb9f01178524a9781bd578049897e66f575d",
+        "policy_digest": "332a0d8ef880299c21470a6b55673eca020cca3c9ce95d2199d14ec24fc9b209",
+        "proof_sha256": "1eb205004af11bd8d6c88ac119f3d68b2110e57115cd7f819ceff8e95799d513",
+        "receipt_valid": true,
+        "schema": "basm-admission-receipt-verification-v1",
+        "scope": [
+          "integrity",
+          "signature",
+          "admission-policy"
+        ],
+        "signature_valid": true,
+        "unverified": [
+          "execution",
+          "runtime-confinement",
+          "expanded_source_rederivation"
+        ]
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4eb1d5cd31f52def94412b5aeef72f2612991f3e4d3ba33812bba10eadfa1644"
+    },
+    {
+      "case": "receipt-scope-is-explicit",
+      "expected": 0,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "product-flow-execution-boundary",
+      "expected": 0,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "contract-object",
+      "expected": 0,
+      "payload": null,
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "contract-json",
+      "expected": 0,
+      "payload": {
+        "analysis": {
+          "max_stack_bytes": 8,
+          "net_clobbers": [
+            "rax",
+            "rflags"
+          ],
+          "required_features": [
+            "base"
+          ],
+          "required_os_state": {},
+          "return_states": 2,
+          "states": 11,
+          "steps": 11
+        },
+        "diagnostics": [],
+        "function": {
+          "code_sha256": "59be443e38b5d57c69cd7eaed85576f5433acbb12bbae38504ba181dff492345",
+          "file_offset": 448,
+          "name": "bb_max_u64",
+          "section": ".text",
+          "section_offset": 0,
+          "size": 17
+        },
+        "inputs": {
+          "contract_sha256": "09ff6cee51e16a3c12cfa4ba61c13e91d037904be1459780827ee4ae1d135cb7",
+          "object_sha256": "56d99df64382e89de3a6dd5ba9e8c1ee861d274cbf1c1dbd5d3f65154996f2b3",
+          "source_sha256": "dccfcc00d63ac5ac0334861e2779ee06a8d4436c0e4078dbaacf2c9a630f8b37",
+          "target_sha256": "94a4aee1ba18eea4ed8897755c503d1366538f24eb0d91ccb3252a24a08d7fb1"
+        },
+        "instructions": [
+          {
+            "bytes": "53",
+            "file_offset": 448,
+            "form": "push_r64",
+            "offset": 0,
+            "operands": [
+              "rbx"
+            ],
+            "operation": "push",
+            "section_offset": 0,
+            "source_line_declared": 7,
+            "width": 64
+          },
+          {
+            "bytes": "4889fb",
+            "file_offset": 449,
+            "form": "mov_rr",
+            "offset": 1,
+            "operands": [
+              "rbx",
+              "rdi"
+            ],
+            "operation": "mov",
+            "section_offset": 1,
+            "source_line_declared": 8,
+            "width": 64
+          },
+          {
+            "bytes": "4839f3",
+            "file_offset": 452,
+            "form": "cmp_rr",
+            "offset": 4,
+            "operands": [
+              "rbx",
+              "rsi"
+            ],
+            "operation": "cmp",
+            "section_offset": 4,
+            "source_line_declared": 9,
+            "width": 64
+          },
+          {
+            "bytes": "7303",
+            "file_offset": 455,
+            "form": "jcc_rel8",
+            "offset": 7,
+            "operands": [
+              {
+                "function_offset": 12
+              }
+            ],
+            "operation": "branch",
+            "section_offset": 7,
+            "source_line_declared": 10,
+            "width": 0
+          },
+          {
+            "bytes": "4889f3",
+            "file_offset": 457,
+            "form": "mov_rr",
+            "offset": 9,
+            "operands": [
+              "rbx",
+              "rsi"
+            ],
+            "operation": "mov",
+            "section_offset": 9,
+            "source_line_declared": 11,
+            "width": 64
+          },
+          {
+            "bytes": "4889d8",
+            "file_offset": 460,
+            "form": "mov_rr",
+            "offset": 12,
+            "operands": [
+              "rax",
+              "rbx"
+            ],
+            "operation": "mov",
+            "section_offset": 12,
+            "source_line_declared": 13,
+            "width": 64
+          },
+          {
+            "bytes": "5b",
+            "file_offset": 463,
+            "form": "pop_r64",
+            "offset": 15,
+            "operands": [
+              "rbx"
+            ],
+            "operation": "pop",
+            "section_offset": 15,
+            "source_line_declared": 14,
+            "width": 64
+          },
+          {
+            "bytes": "c3",
+            "file_offset": 464,
+            "form": "ret",
+            "offset": 16,
+            "operands": [],
+            "operation": "ret",
+            "section_offset": 16,
+            "source_line_declared": 15,
+            "width": 0
+          }
+        ],
+        "limits": {
+          "branch_analysis": "both successors, including infeasible paths; conservative refusal is possible",
+          "checked_region": "one relocation-free acyclic leaf function; all region bytes decoded",
+          "outside_scope": [
+            "functional correctness",
+            "general memory safety",
+            "constant time",
+            "final linked image",
+            "privilege confinement",
+            "signature trust",
+            "fault freedom",
+            "arbitrary x86",
+            "loop invariants"
+          ],
+          "source_mapping": "declared diagnostic hint; source hash checked, source-to-byte correspondence NOT proved"
+        },
+        "model": {
+          "checker_sha256": "3c18c3f963ec3eabb759214e2e93a2707800672daa742ea701831695cc17a4c1",
+          "forms_sha256": "18ffe701546c1bc9233f4c4b6699a1e0b4941eafb61505074a1ec134a246c2b9",
+          "id": "x86-64-sysv-leaf-v1"
+        },
+        "preconditions": [
+          "Entry is exactly the selected STT_FUNC start in long mode and hosted-user SysV AMD64",
+          "Entry RSP is 8 modulo 16, points to a valid trusted return address, and DF is clear",
+          "At least 8 bytes below entry RSP are private readable/writable stack",
+          "Declared target CPU/OS configuration is established by the consumer, not probed by this tool",
+          "No asynchronous modification of code, stack, saved registers, or execution environment",
+          "Linking preserves these relocation-free function bytes and the consumer enters at the checked symbol"
+        ],
+        "properties": {
+          "callee_saved": "VERIFIED_WITHIN_MODEL",
+          "cpu_requirements": "VERIFIED_AGAINST_DECLARED_TARGET",
+          "declared_clobbers": "VERIFIED_WITHIN_MODEL",
+          "direction_flag_at_return": "VERIFIED_WITHIN_MODEL",
+          "functional_result": "NOT_CHECKED",
+          "stack_balance": "VERIFIED_WITHIN_MODEL"
+        },
+        "schema": "bearbasm-contract-result-v1",
+        "source_label": "contracts/examples/max_u64.basm",
+        "status": "VERIFIED_WITHIN_MODEL"
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c60d3445fa59938fdc9b693211fd1e6a8d415ac432a1263d443c6d31a4466459"
+    },
+    {
+      "case": "contract-functional-not-checked",
+      "expected": 0,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "contract-describe",
+      "expected": 0,
+      "payload": {
+        "forms": [
+          {
+            "id": "mov_rr",
+            "opcodes": [
+              "89",
+              "8b"
+            ],
+            "operation": "mov",
+            "shape": "rr",
+            "widths": [
+              32,
+              64
+            ]
+          },
+          {
+            "id": "add_rr",
+            "opcodes": [
+              "01",
+              "03"
+            ],
+            "operation": "add",
+            "shape": "rr",
+            "widths": [
+              32,
+              64
+            ]
+          },
+          {
+            "id": "sub_rr",
+            "opcodes": [
+              "29",
+              "2b"
+            ],
+            "operation": "sub",
+            "shape": "rr",
+            "widths": [
+              32,
+              64
+            ]
+          },
+          {
+            "id": "xor_rr",
+            "opcodes": [
+              "31",
+              "33"
+            ],
+            "operation": "xor",
+            "shape": "rr",
+            "widths": [
+              32,
+              64
+            ]
+          },
+          {
+            "id": "cmp_rr",
+            "opcodes": [
+              "39",
+              "3b"
+            ],
+            "operation": "cmp",
+            "shape": "rr",
+            "widths": [
+              32,
+              64
+            ]
+          },
+          {
+            "id": "test_rr",
+            "opcodes": [
+              "85"
+            ],
+            "operation": "test",
+            "shape": "rr",
+            "widths": [
+              32,
+              64
+            ]
+          },
+          {
+            "id": "push_r64",
+            "opcodes": [
+              "50",
+              "51",
+              "52",
+              "53",
+              "54",
+              "55",
+              "56",
+              "57"
+            ],
+            "operation": "push",
+            "shape": "register",
+            "widths": [
+              64
+            ]
+          },
+          {
+            "id": "pop_r64",
+            "opcodes": [
+              "58",
+              "59",
+              "5a",
+              "5b",
+              "5c",
+              "5d",
+              "5e",
+              "5f"
+            ],
+            "operation": "pop",
+            "shape": "register",
+            "widths": [
+              64
+            ]
+          },
+          {
+            "id": "stack_adjust",
+            "opcodes": [
+              "81",
+              "83"
+            ],
+            "operation": "stack",
+            "shape": "rsp_immediate",
+            "widths": [
+              64
+            ]
+          },
+          {
+            "id": "jmp_rel8",
+            "opcodes": [
+              "eb"
+            ],
+            "operation": "jump",
+            "shape": "relative8",
+            "widths": []
+          },
+          {
+            "id": "jmp_rel32",
+            "opcodes": [
+              "e9"
+            ],
+            "operation": "jump",
+            "shape": "relative32",
+            "widths": []
+          },
+          {
+            "id": "jcc_rel8",
+            "opcodes": [
+              "70",
+              "71",
+              "72",
+              "73",
+              "74",
+              "75",
+              "76",
+              "77",
+              "78",
+              "79",
+              "7a",
+              "7b",
+              "7c",
+              "7d",
+              "7e",
+              "7f"
+            ],
+            "operation": "branch",
+            "shape": "relative8",
+            "widths": []
+          },
+          {
+            "id": "jcc_rel32",
+            "opcodes": [
+              "0f80",
+              "0f81",
+              "0f82",
+              "0f83",
+              "0f84",
+              "0f85",
+              "0f86",
+              "0f87",
+              "0f88",
+              "0f89",
+              "0f8a",
+              "0f8b",
+              "0f8c",
+              "0f8d",
+              "0f8e",
+              "0f8f"
+            ],
+            "operation": "branch",
+            "shape": "relative32",
+            "widths": []
+          },
+          {
+            "id": "nop",
+            "opcodes": [
+              "90"
+            ],
+            "operation": "nop",
+            "shape": "fixed",
+            "widths": []
+          },
+          {
+            "id": "ret",
+            "opcodes": [
+              "c3"
+            ],
+            "operation": "ret",
+            "shape": "fixed",
+            "widths": []
+          },
+          {
+            "id": "cld",
+            "opcodes": [
+              "fc"
+            ],
+            "operation": "cld",
+            "shape": "fixed",
+            "widths": []
+          },
+          {
+            "id": "std",
+            "opcodes": [
+              "fd"
+            ],
+            "operation": "std",
+            "shape": "fixed",
+            "widths": []
+          },
+          {
+            "feature": "cpuid",
+            "id": "cpuid",
+            "opcodes": [
+              "0fa2"
+            ],
+            "operation": "cpuid",
+            "os_requirement": "cpuid_user_enabled",
+            "shape": "fixed",
+            "widths": []
+          }
+        ],
+        "limits": {
+          "contract_bytes": 65536,
+          "function_bytes": 4096,
+          "instructions": 512,
+          "object_bytes": 4194304,
+          "receipt_bytes": 1048576,
+          "relocations": 16384,
+          "sections": 128,
+          "source_bytes": 1048576,
+          "stack_bytes": 512,
+          "states": 512,
+          "steps": 2048,
+          "symbols": 16384,
+          "target_bytes": 16384
+        },
+        "model": "x86-64-sysv-leaf-v1",
+        "schema": "bearbasm-contract-model-v1"
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5b4371ea1636b6d512ad1513e2806767f58ad1223c32bae23f26941b59aed815"
+    },
+    {
+      "case": "hello-assemble",
+      "expected": 0,
+      "payload": null,
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "hello-link",
+      "expected": 0,
+      "payload": null,
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "post-link-json",
+      "expected": 0,
+      "payload": {
+        "decision": "admit",
+        "derivation_verified": false,
+        "entry_verified": true,
+        "execution_verified": false,
+        "functional_result": "NOT_CHECKED",
+        "image": {
+          "bytes": 8912,
+          "dynamic": false,
+          "entry": 4198400,
+          "interpreter": null,
+          "load_segments": 3,
+          "machine": "x86-64",
+          "permissions": [
+            {
+              "flags": "R",
+              "index": 0
+            },
+            {
+              "flags": "RX",
+              "index": 1
+            },
+            {
+              "flags": "R",
+              "index": 2
+            }
+          ],
+          "sections": 6,
+          "segments": 4,
+          "sha256": "497b2a8d1d1b889463865e0349f5c2de28ce41d86d8f73492b6b53ebc90f4763",
+          "symbols": 8,
+          "type": "ET_EXEC"
+        },
+        "mode": "structural-only",
+        "permissions_verified": true,
+        "ranges_verified": true,
+        "schema": "basm-post-link-verification-v1",
+        "sections": [
+          {
+            "addr": 0,
+            "flags": 0,
+            "index": 0,
+            "name": "",
+            "offset": 0,
+            "size": 0,
+            "type": 0
+          },
+          {
+            "addr": 4198400,
+            "flags": 6,
+            "index": 1,
+            "name": ".text",
+            "offset": 4096,
+            "size": 33,
+            "type": 1
+          },
+          {
+            "addr": 4202496,
+            "flags": 2,
+            "index": 2,
+            "name": ".rodata",
+            "offset": 8192,
+            "size": 21,
+            "type": 1
+          },
+          {
+            "addr": 0,
+            "flags": 0,
+            "index": 3,
+            "name": ".symtab",
+            "offset": 8216,
+            "size": 192,
+            "type": 2
+          },
+          {
+            "addr": 0,
+            "flags": 0,
+            "index": 4,
+            "name": ".strtab",
+            "offset": 8408,
+            "size": 73,
+            "type": 3
+          },
+          {
+            "addr": 0,
+            "flags": 0,
+            "index": 5,
+            "name": ".shstrtab",
+            "offset": 8481,
+            "size": 41,
+            "type": 3
+          }
+        ],
+        "segments": [
+          {
+            "align": 4096,
+            "filesz": 288,
+            "flags": 4,
+            "index": 0,
+            "memsz": 288,
+            "offset": 0,
+            "paddr": 4194304,
+            "permissions": "R",
+            "type": 1,
+            "vaddr": 4194304
+          },
+          {
+            "align": 4096,
+            "filesz": 33,
+            "flags": 5,
+            "index": 1,
+            "memsz": 33,
+            "offset": 4096,
+            "paddr": 4198400,
+            "permissions": "RX",
+            "type": 1,
+            "vaddr": 4198400
+          },
+          {
+            "align": 4096,
+            "filesz": 21,
+            "flags": 4,
+            "index": 2,
+            "memsz": 21,
+            "offset": 8192,
+            "paddr": 4202496,
+            "permissions": "R",
+            "type": 1,
+            "vaddr": 4202496
+          },
+          {
+            "align": 16,
+            "filesz": 0,
+            "flags": 6,
+            "index": 3,
+            "memsz": 0,
+            "offset": 0,
+            "paddr": 0,
+            "permissions": "RW",
+            "type": 1685382481,
+            "vaddr": 0
+          }
+        ]
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5dd02af32643ba6c673cbc625ad29cd64f3cc76ad7f39f0223def5c4fdea7595"
+    },
+    {
+      "case": "post-link-execution-boundary",
+      "expected": 0,
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "hyphen-source",
+      "expected": 0,
+      "payload": null,
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "hyphen-policy-paths",
+      "expected": 0,
+      "payload": {
+        "anchors_digest": "f2b5cb6d7e31176f0162dbe3017f4adc7cb86e14de64e51a1a8ca683d55b1b38",
+        "checks": [
+          {
+            "detail": "",
+            "requirement": "integrity",
+            "status": "PASS"
+          },
+          {
+            "detail": "",
+            "requirement": "signature:producer",
+            "status": "PASS"
+          },
+          {
+            "detail": "",
+            "requirement": "tool:basm",
+            "status": "PASS"
+          },
+          {
+            "detail": "",
+            "requirement": "unlisted-members",
+            "status": "PASS"
+          }
+        ],
+        "decision": "admit",
+        "decision_digest": "660de4420ecd2613bbc8b29b07bcd23b8f6dd6b7ed254af2e7e4716667961a6e",
+        "now": null,
+        "object_sha256": "bc473afa62ed3abc96bd0f75dcce8d885379e81a1e774fe98ec1b542864c683e",
+        "package_digest": "0c3be49a38c7ceb9d4671fe6c210bb9f01178524a9781bd578049897e66f575d",
+        "policy": {
+          "digest": "332a0d8ef880299c21470a6b55673eca020cca3c9ce95d2199d14ec24fc9b209",
+          "name": "consumer-admission",
+          "version": 1
+        },
+        "proof_sha256": "1eb205004af11bd8d6c88ac119f3d68b2110e57115cd7f819ceff8e95799d513",
+        "reasons": [],
+        "schema": "basm-admission-decision-v1",
+        "tool_sha256": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de"
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c1c3404de6c7b3e93828fdb826d3b64f0488ab37892ca1e0d03b8f81e5a154f2"
+    },
+    {
+      "case": "bad-elf-error",
+      "expected": 1,
+      "payload": null,
+      "returncode": 1,
+      "status": "PASS",
+      "stderr_sha256": "cf451ee6b3d616603011c3e9426e5ab69c7b48f8d5e0c0bc5c8506a00e405419",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "missing-policy-error",
+      "expected": 2,
+      "payload": null,
+      "returncode": 2,
+      "status": "PASS",
+      "stderr_sha256": "8967c436f663223700e55e5e9ca1401135ad28ffcb1222e7962c0e134bef0dd1",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "missing-receipt-error",
+      "expected": 2,
+      "payload": null,
+      "returncode": 2,
+      "status": "PASS",
+      "stderr_sha256": "f2a2de7873ced40c9af283925a62b6352cdef254126060966e880534a1e401f0",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "payload_execution": false,
+  "schema": "basm-ux-check-v1",
+  "status": "PASS"
+}

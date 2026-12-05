@@ -1,0 +1,23 @@
+test_01_valid_object_all_commands (__main__.ElfTests.test_01_valid_object_all_commands) ... ok
+test_02_header_and_section_table_bounds (__main__.ElfTests.test_02_header_and_section_table_bounds) ... ok
+test_03_file_backed_spans_do_not_wrap (__main__.ElfTests.test_03_file_backed_spans_do_not_wrap) ... ok
+test_04_strings_are_bounded_and_linked (__main__.ElfTests.test_04_strings_are_bounded_and_linked) ... ok
+test_05_symbol_table_shape_and_indices (__main__.ElfTests.test_05_symbol_table_shape_and_indices) ... ok
+test_06_relocation_shape_and_full_width_links (__main__.ElfTests.test_06_relocation_shape_and_full_width_links) ... ok
+test_07_notes_lengths_padding_and_termination (__main__.ElfTests.test_07_notes_lengths_padding_and_termination) ... ok
+test_08_nobits_is_virtual_and_policy_still_applies (__main__.ElfTests.test_08_nobits_is_virtual_and_policy_still_applies) ... ok
+test_09_program_headers_cannot_claim_wrapped_ranges (__main__.ElfTests.test_09_program_headers_cannot_claim_wrapped_ranges) ... ok
+test_10_comparator_binds_flags_bss_and_empty_sizes (__main__.ElfTests.test_10_comparator_binds_flags_bss_and_empty_sizes) ... ok
+test_11_long_names_cannot_collapse_to_one_comparison (__main__.ElfTests.test_11_long_names_cannot_collapse_to_one_comparison) ... ok
+test_12_relocation_target_and_ambiguous_section_names (__main__.ElfTests.test_12_relocation_target_and_ambiguous_section_names) ... ok
+test_13_deterministic_mutation_safety (__main__.ElfTests.test_13_deterministic_mutation_safety) ... ok
+test_14_header_identity_and_referenced_locals_are_bound (__main__.ElfTests.test_14_header_identity_and_referenced_locals_are_bound) ... ok
+test_15_etrel_loader_metadata_rejected_only_by_audit (__main__.ElfTests.test_15_etrel_loader_metadata_rejected_only_by_audit) ... ok
+test_16_loader_relocation_flags_and_links_are_audit_only (__main__.ElfTests.test_16_loader_relocation_flags_and_links_are_audit_only) ... ok
+test_17_file_size_type_and_regular_symlink_controls (__main__.ElfTests.test_17_file_size_type_and_regular_symlink_controls) ... ok
+test_18_cumulative_allocation_budget_covers_both_diff_inputs (__main__.ElfTests.test_18_cumulative_allocation_budget_covers_both_diff_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 34.743s
+
+OK

@@ -1,0 +1,13 @@
+test_cli_refusals_have_no_traceback (__main__.NegativeCorpus.test_cli_refusals_have_no_traceback) ... ok
+test_closure_refusals (__main__.NegativeCorpus.test_closure_refusals) ... ok
+test_manifest_parser_refusals (__main__.NegativeCorpus.test_manifest_parser_refusals) ... ok
+test_manifest_schema_and_member_refusals (__main__.NegativeCorpus.test_manifest_schema_and_member_refusals) ... ok
+test_relation_refusals (__main__.NegativeCorpus.test_relation_refusals) ... ok
+test_resolution_refusals (__main__.NegativeCorpus.test_resolution_refusals) ... ok
+test_signature_refusals (__main__.NegativeCorpus.test_signature_refusals) ... ok
+test_transport_refusals (__main__.NegativeCorpus.test_transport_refusals) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.221s
+
+OK

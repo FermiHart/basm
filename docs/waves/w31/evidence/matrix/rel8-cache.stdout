@@ -1,0 +1,1 @@
+PASS rel8 escrow (authenticated hit + attestation + tamper rejection + incbin invalidation + race + heal)

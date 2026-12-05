@@ -1,0 +1,117 @@
+{
+  "archive_sha256": "389670a0f401c0e4f3a840e60a5bca1262524d1bce820201a69bbf02712d543e",
+  "checks": {
+    "legacy_unchanged": true,
+    "negative_corpus": true,
+    "offline_admit": true,
+    "reproducible_archives": true,
+    "signature_authorized": true
+  },
+  "legacy": {
+    "v2": {
+      "basm_verify": "PASS",
+      "elftool_verify": "PASS",
+      "sha256": "edb34c0b679f0027ceee9cad746612f305d6e41a2e5110ddb514ed6a0df7e3e6",
+      "unchanged": true
+    },
+    "v3": {
+      "basm_verify": "PASS",
+      "elftool_verify": "PASS",
+      "sha256": "3d942007d1019d268cd82ec87ff2d2f73c1aabe92256cc2edea338fc41c1f178",
+      "unchanged": true
+    }
+  },
+  "limitations": [
+    "Sovereign and Beyond lanes remain unavailable in this workspace.",
+    "expanded_sha256 is recorded, not rederived.",
+    "Analysis is not executed by the W06 verifier.",
+    "Optional legacy parity failures from W01 remain triaged, not hidden.",
+    "No push, tag, release, or remote publication was performed."
+  ],
+  "negative": {
+    "cases": [
+      "cli-bad-manifest",
+      "cli-bad-transport",
+      "closure-v2-refused",
+      "closure-truncated",
+      "closure-nul",
+      "closure-duplicate-field",
+      "manifest-truncated",
+      "manifest-invalid-utf8",
+      "manifest-noncanonical-whitespace",
+      "manifest-float",
+      "manifest-duplicate-key",
+      "manifest-deep-json",
+      "manifest-large",
+      "member-unknown-top",
+      "member-version",
+      "member-schema",
+      "member-duplicate-id",
+      "member-unsorted-members",
+      "member-unknown-role",
+      "member-bad-path",
+      "member-bad-digest",
+      "member-bad-size",
+      "member-required-false",
+      "member-missing-source",
+      "member-extra-dependency",
+      "relation-duplicate-relation",
+      "relation-unknown-kind",
+      "relation-role-mismatch",
+      "relation-cycle",
+      "resolve-symlink",
+      "resolve-fifo",
+      "resolve-hardlink",
+      "signature-unknown-field",
+      "signature-bad-algorithm",
+      "signature-bad-key-id",
+      "signature-bad-signature",
+      "signature-duplicate",
+      "transport-truncated",
+      "transport-missing-manifest",
+      "transport-wrong-prefix",
+      "transport-duplicate-member",
+      "transport-traversal",
+      "transport-symlink",
+      "transport-fifo",
+      "transport-extra-member",
+      "transport-checksum-mismatch"
+    ],
+    "errors": 0,
+    "failures": 0,
+    "schema": "basm-portable-negative-v1",
+    "status": "PASS",
+    "tests_run": 8
+  },
+  "package_digest": "5ee2c064bdd726eae882815f9b0641d09c71d05d7bc32e2c9a45b296fd4cc742",
+  "reproducible": true,
+  "schema": "basm-portable-checkpoint-v1",
+  "status": "PASS",
+  "verification": {
+    "analysis": {
+      "reason": "analysis is not executed by W06",
+      "status": "not_checked"
+    },
+    "decision": "admit",
+    "expanded_sha256": {
+      "status": "recorded_not_rederived",
+      "value": "e4f00a9e1b2764d7112571d5d3e3d49d033eda48d762830420097fef3d8a25fb"
+    },
+    "integrity": "valid",
+    "object_sha256": "68fa4d3fdefcf7e7c8b0db3245f69c69a61103e9fa5b4c3ff0b15270eae46663",
+    "package_digest": "5ee2c064bdd726eae882815f9b0641d09c71d05d7bc32e2c9a45b296fd4cc742",
+    "proof_sha256": "f59a957e792acef8c4a0693148077e4829c6bccc8d94131464d17bf511933431",
+    "reasons": [],
+    "schema": "basm-portable-verification-v1",
+    "signatures": [
+      {
+        "authorized": true,
+        "cryptographically_valid": true,
+        "key_id": "56475aa75463474c0285df5dbf2bcab73da651358839e9b77481b2eab107708c",
+        "role": "producer"
+      }
+    ],
+    "tool_sha256": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954"
+  },
+  "wave": "W10"
+}

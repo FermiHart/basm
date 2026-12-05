@@ -1,0 +1,8 @@
+PASS wave01_cli
+PASS wave02_define_zero
+PASS wave02_define_one
+PASS wave03_include
+PASS wave04_sections
+PASS wave05_relocs
+PASS wave06_addressing
+PASS wave07_modes

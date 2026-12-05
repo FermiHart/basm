@@ -1,0 +1,11 @@
+NOTYPE evidence: /tmp/basm-notype-a_yp80ps
+NASM version 2.15.05 compiled on May 22 2024
+FAIL binding-40-elf64-absent: accepted, wrong diagnostic, or partial publication
+FAIL binding-40-elf64-existing: accepted, wrong diagnostic, or partial publication
+FAIL binding-40-bin-absent: accepted, wrong diagnostic, or partial publication
+FAIL binding-40-bin-existing: accepted, wrong diagnostic, or partial publication
+FAIL binding-41-elf64-absent: accepted, wrong diagnostic, or partial publication
+FAIL binding-41-elf64-existing: accepted, wrong diagnostic, or partial publication
+FAIL binding-41-bin-absent: accepted, wrong diagnostic, or partial publication
+FAIL binding-41-bin-existing: accepted, wrong diagnostic, or partial publication
+NOTYPE extent: 12 NASM parity cases, 228/236 refusal checks, 8 failures

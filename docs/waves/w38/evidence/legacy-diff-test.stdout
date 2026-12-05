@@ -1,0 +1,8 @@
+==========================================
+  Basm Differential Test Suite
+==========================================
+BASM: /Users/admin/OS/BearBasm/basm
+NASM: nasm
+TEST_DIR: tests/regression
+
+[0;31mERROR: basm not found at /Users/admin/OS/BearBasm/basm[0m

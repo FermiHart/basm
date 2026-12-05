@@ -1,0 +1,41 @@
+test_diagnostics_lookahead_respects_option_arity_and_terminator (__main__.PublicCLI.test_diagnostics_lookahead_respects_option_arity_and_terminator) ... ok
+test_double_dash_is_not_a_second_options_pass (__main__.PublicCLI.test_double_dash_is_not_a_second_options_pass) ... ok
+test_explain_stdout_failure_preserves_previous_output (__main__.PublicCLI.test_explain_stdout_failure_preserves_previous_output) ... ok
+test_explicit_profiles_remain_available_only_in_their_build (__main__.PublicCLI.test_explicit_profiles_remain_available_only_in_their_build) ... ok
+test_failed_assembly_preserves_previous_output (__main__.PublicCLI.test_failed_assembly_preserves_previous_output) ... ok
+test_help_and_version_do_not_hide_conflicting_work (__main__.PublicCLI.test_help_and_version_do_not_hide_conflicting_work) ... ok
+test_help_is_available_without_source_or_output (__main__.PublicCLI.test_help_is_available_without_source_or_output) ... ok
+test_included_inputs_are_protected (__main__.PublicCLI.test_included_inputs_are_protected) ... ok
+test_information_commands_report_stdout_write_errors (__main__.PublicCLI.test_information_commands_report_stdout_write_errors) ... ok
+test_missing_and_empty_option_values_fail_without_output (__main__.PublicCLI.test_missing_and_empty_option_values_fail_without_output) ... ok
+test_object_cannot_replace_source_or_its_alias (__main__.PublicCLI.test_object_cannot_replace_source_or_its_alias) ... ok
+test_option_values_named_like_flags_remain_data (__main__.PublicCLI.test_option_values_named_like_flags_remain_data) ... ok
+test_output_and_proof_alias_is_rejected_before_publication (__main__.PublicCLI.test_output_and_proof_alias_is_rejected_before_publication) ... ok
+test_proof_cannot_replace_source_or_its_alias (__main__.PublicCLI.test_proof_cannot_replace_source_or_its_alias) ... ok
+test_repeatable_defines_and_include_paths_still_work (__main__.PublicCLI.test_repeatable_defines_and_include_paths_still_work) ... ok
+test_singletons_cannot_silently_override_previous_values (__main__.PublicCLI.test_singletons_cannot_silently_override_previous_values) ... ok
+test_spaces_and_leading_dash_input_names (__main__.PublicCLI.test_spaces_and_leading_dash_input_names) ... ok
+test_version_is_deterministic_and_matches_distribution (__main__.PublicCLI.test_version_is_deterministic_and_matches_distribution) ... ok
+test_diagnostics_lookahead_respects_option_arity_and_terminator (__main__.CompatibilityCLI.test_diagnostics_lookahead_respects_option_arity_and_terminator) ... ok
+test_double_dash_is_not_a_second_options_pass (__main__.CompatibilityCLI.test_double_dash_is_not_a_second_options_pass) ... ok
+test_explain_stdout_failure_preserves_previous_output (__main__.CompatibilityCLI.test_explain_stdout_failure_preserves_previous_output) ... ok
+test_explicit_profiles_remain_available_only_in_their_build (__main__.CompatibilityCLI.test_explicit_profiles_remain_available_only_in_their_build) ... ok
+test_failed_assembly_preserves_previous_output (__main__.CompatibilityCLI.test_failed_assembly_preserves_previous_output) ... ok
+test_help_and_version_do_not_hide_conflicting_work (__main__.CompatibilityCLI.test_help_and_version_do_not_hide_conflicting_work) ... ok
+test_help_is_available_without_source_or_output (__main__.CompatibilityCLI.test_help_is_available_without_source_or_output) ... ok
+test_included_inputs_are_protected (__main__.CompatibilityCLI.test_included_inputs_are_protected) ... ok
+test_information_commands_report_stdout_write_errors (__main__.CompatibilityCLI.test_information_commands_report_stdout_write_errors) ... ok
+test_missing_and_empty_option_values_fail_without_output (__main__.CompatibilityCLI.test_missing_and_empty_option_values_fail_without_output) ... ok
+test_object_cannot_replace_source_or_its_alias (__main__.CompatibilityCLI.test_object_cannot_replace_source_or_its_alias) ... ok
+test_option_values_named_like_flags_remain_data (__main__.CompatibilityCLI.test_option_values_named_like_flags_remain_data) ... ok
+test_output_and_proof_alias_is_rejected_before_publication (__main__.CompatibilityCLI.test_output_and_proof_alias_is_rejected_before_publication) ... ok
+test_proof_cannot_replace_source_or_its_alias (__main__.CompatibilityCLI.test_proof_cannot_replace_source_or_its_alias) ... ok
+test_repeatable_defines_and_include_paths_still_work (__main__.CompatibilityCLI.test_repeatable_defines_and_include_paths_still_work) ... ok
+test_singletons_cannot_silently_override_previous_values (__main__.CompatibilityCLI.test_singletons_cannot_silently_override_previous_values) ... ok
+test_spaces_and_leading_dash_input_names (__main__.CompatibilityCLI.test_spaces_and_leading_dash_input_names) ... ok
+test_version_is_deterministic_and_matches_distribution (__main__.CompatibilityCLI.test_version_is_deterministic_and_matches_distribution) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.778s
+
+OK

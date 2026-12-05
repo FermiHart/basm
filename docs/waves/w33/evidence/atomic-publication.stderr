@@ -1,0 +1,13 @@
+test_cold_and_warm_cache_preserve_byte_identity (__main__.AtomicPublish.test_cold_and_warm_cache_preserve_byte_identity) ... ok
+test_collision_retry_bound_preserves_every_existing_file (__main__.AtomicPublish.test_collision_retry_bound_preserves_every_existing_file) ... ok
+test_concurrent_final_is_complete_and_each_cache_key_restores_itself (__main__.AtomicPublish.test_concurrent_final_is_complete_and_each_cache_key_restores_itself) ... ok
+test_existing_temporary_is_never_truncated_or_unlinked (__main__.AtomicPublish.test_existing_temporary_is_never_truncated_or_unlinked) ... ok
+test_limited_write_preserves_old_or_absent_destination (__main__.AtomicPublish.test_limited_write_preserves_old_or_absent_destination) ... ok
+test_many_incbin_snapshots_close_input_streams (__main__.AtomicPublish.test_many_incbin_snapshots_close_input_streams) ... ok
+test_prewrite_validation_does_not_remove_unowned_temp (__main__.AtomicPublish.test_prewrite_validation_does_not_remove_unowned_temp) ... ok
+test_success_replaces_final_symlink_not_its_target (__main__.AtomicPublish.test_success_replaces_final_symlink_not_its_target) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.262s
+
+OK

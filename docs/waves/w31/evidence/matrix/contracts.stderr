@@ -1,0 +1,37 @@
+test_32_bit_self_copy_does_not_preserve_callee_64_bits (__main__.Contracts.test_32_bit_self_copy_does_not_preserve_callee_64_bits) ... ok
+test_all_paths_and_fallthrough_are_checked (__main__.Contracts.test_all_paths_and_fallthrough_are_checked) ... ok
+test_all_short_and_near_condition_forms (__main__.Contracts.test_all_short_and_near_condition_forms) ... ok
+test_basm_object_is_checked_then_linked_to_real_c_consumer (__main__.Contracts.test_basm_object_is_checked_then_linked_to_real_c_consumer) ... ok
+test_branch_into_middle_outside_or_cycle (__main__.Contracts.test_branch_into_middle_outside_or_cycle) ... ok
+test_callee_save_violation_has_causal_path_and_source_hint (__main__.Contracts.test_callee_save_violation_has_causal_path_and_source_hint) ... ok
+test_cli_errors_are_structured_and_inventory_is_read_only (__main__.Contracts.test_cli_errors_are_structured_and_inventory_is_read_only) ... ok
+test_contract_cannot_disable_policy_or_expand_model (__main__.Contracts.test_contract_cannot_disable_policy_or_expand_model) ... ok
+test_contract_difference_reports_obligations_without_authorizing (__main__.Contracts.test_contract_difference_reports_obligations_without_authorizing) ... ok
+test_contract_stack_limit_is_enforced (__main__.Contracts.test_contract_stack_limit_is_enforced) ... ok
+test_direction_flag_obligation (__main__.Contracts.test_direction_flag_obligation) ... ok
+test_elf_range_overflow_and_section_table_bounds (__main__.Contracts.test_elf_range_overflow_and_section_table_bounds) ... ok
+test_elf_symbols_links_extents_and_names (__main__.Contracts.test_elf_symbols_links_extents_and_names) ... ok
+test_fixed_instruction_and_state_budgets_fail_closed (__main__.Contracts.test_fixed_instruction_and_state_budgets_fail_closed) ... ok
+test_gas_oracle_binds_all_gpr_pairs_and_widths (__main__.Contracts.test_gas_oracle_binds_all_gpr_pairs_and_widths) ... ok
+test_gas_oracle_covers_every_declared_form (__main__.Contracts.test_gas_oracle_covers_every_declared_form) ... ok
+test_high_register_operand_binding_and_stack_restore (__main__.Contracts.test_high_register_operand_binding_and_stack_restore) ... ok
+test_inventory_is_generated_from_closed_checker_model (__main__.Contracts.test_inventory_is_generated_from_closed_checker_model) ... ok
+test_json_duplicate_unknown_and_nonfinite (__main__.Contracts.test_json_duplicate_unknown_and_nonfinite) ... ok
+test_maximum_fixture_abi_and_concrete_operands (__main__.Contracts.test_maximum_fixture_abi_and_concrete_operands) ... ok
+test_mutated_elf_and_code_do_not_escape_with_python_errors (__main__.Contracts.test_mutated_elf_and_code_do_not_escape_with_python_errors) ... ok
+test_nonregular_and_oversize_input_refuse (__main__.Contracts.test_nonregular_and_oversize_input_refuse) ... ok
+test_receipt_is_invalidated_by_abi_equivalent_byte_change (__main__.Contracts.test_receipt_is_invalidated_by_abi_equivalent_byte_change) ... ok
+test_receipt_pins_contract_and_target_and_does_not_grant_trust (__main__.Contracts.test_receipt_pins_contract_and_target_and_does_not_grant_trust) ... ok
+test_relocations_are_checked_before_semantic_admission (__main__.Contracts.test_relocations_are_checked_before_semantic_admission) ... ok
+test_required_cpu_and_os_state_are_independently_derived (__main__.Contracts.test_required_cpu_and_os_state_are_independently_derived) ... ok
+test_source_identity_and_hints_are_bounded (__main__.Contracts.test_source_identity_and_hints_are_bounded) ... ok
+test_stack_adjustment_and_uninitialized_slot (__main__.Contracts.test_stack_adjustment_and_uninitialized_slot) ... ok
+test_truncation_is_not_silent_success (__main__.Contracts.test_truncation_is_not_silent_success) ... ok
+test_unbalanced_stack_and_read_above_entry (__main__.Contracts.test_unbalanced_stack_and_read_above_entry) ... ok
+test_undeclared_clobber_is_rejected (__main__.Contracts.test_undeclared_clobber_is_rejected) ... ok
+test_unknown_memory_rsp_call_and_privileged_instructions (__main__.Contracts.test_unknown_memory_rsp_call_and_privileged_instructions) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.958s
+
+OK

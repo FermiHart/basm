@@ -1,0 +1,55 @@
+{
+  "basm_sha256": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+  "cases": [
+    {
+      "generation": "accepted",
+      "signed": false,
+      "version": 4
+    },
+    {
+      "basm_compatibility": "accepted",
+      "contract_check": "accepted",
+      "generation": "rejected",
+      "manifest_digests": "updated",
+      "reason": "generation requires attestation v4",
+      "signed": false,
+      "version": 2
+    },
+    {
+      "basm_compatibility": "accepted",
+      "contract_check": "accepted",
+      "generation": "rejected",
+      "manifest_digests": "updated",
+      "reason": "generation requires attestation v4",
+      "signed": false,
+      "version": 3
+    },
+    {
+      "generation": "accepted",
+      "signed": true,
+      "version": 4
+    },
+    {
+      "basm_compatibility": "accepted",
+      "contract_check": "accepted",
+      "generation": "rejected",
+      "manifest_digests": "updated",
+      "reason": "generation requires attestation v4",
+      "signed": true,
+      "version": 2
+    },
+    {
+      "basm_compatibility": "accepted",
+      "contract_check": "accepted",
+      "generation": "rejected",
+      "manifest_digests": "updated",
+      "reason": "generation requires attestation v4",
+      "signed": true,
+      "version": 3
+    }
+  ],
+  "object_code_executed": false,
+  "passed": 6,
+  "publisher_sha256": "053249925e5de700ad08e8ed62bf0cd2c25505ef89665d256dafabdc6818340b",
+  "suite": "generation-version-policy"
+}

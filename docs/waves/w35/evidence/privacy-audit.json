@@ -1,0 +1,62 @@
+{
+  "archive_leaks": [],
+  "cases": [
+    {
+      "case": "seed-not-exported",
+      "status": "PASS"
+    },
+    {
+      "case": "unconsumed-secret-excluded",
+      "status": "PASS"
+    },
+    {
+      "case": "private-paths-not-in-new-metadata",
+      "status": "PASS"
+    },
+    {
+      "case": "archive-member-names-clean",
+      "status": "PASS"
+    },
+    {
+      "case": "receipts-have-no-private-paths",
+      "status": "PASS"
+    },
+    {
+      "case": "legacy-opaque-bytes-preserved",
+      "status": "PASS"
+    },
+    {
+      "case": "synthetic-keys-labeled",
+      "status": "PASS"
+    }
+  ],
+  "key_material": "synthetic-test-only",
+  "leaks": [],
+  "legacy_suites": [
+    {
+      "case": "portable-verify",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "portable-transport",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "demo",
+      "returncode": 0,
+      "status": "PASS",
+      "synthetic_seed_removed": true
+    }
+  ],
+  "opaque_members": {
+    "configuration": "declared-configuration-preserved",
+    "object": "legacy-object-symbol-paths-preserved",
+    "proof": "legacy-attestation-paths-preserved"
+  },
+  "payload_execution": false,
+  "release_identity": false,
+  "schema": "basm-privacy-audit-v1",
+  "status": "PASS"
+}
