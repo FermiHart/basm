@@ -71,7 +71,8 @@ static void intent_cfg_write(FILE *out) {
     for (int i = 0; i < g_nrelocs; i++) {
         Reloc *r = &g_relocs[i];
         if (r->section < 0 || r->section >= SEC_MAX || r->offset < 0 ||
-            (r->reltype != 1 && r->reltype != 2 && r->reltype != 10 && r->reltype != 11))
+            (r->reltype != 1 && r->reltype != 2 && r->reltype != 10 &&
+             r->reltype != 11 && r->reltype != 12 && r->reltype != 14))
             die("intent cfg invalid relocation");
     }
     for (int s = 0; s < SEC_MAX; s++) { base[s+1] += base[s]; cursor[s] = base[s]; }
@@ -85,7 +86,10 @@ static void intent_cfg_write(FILE *out) {
         Reloc *rel = &g_relocs[i];
         int lo = base[rel->section], hi = base[rel->section+1];
         int p = intent_cfg_find(index, lo, hi, rel->offset);
-        int64_t end = (int64_t)rel->offset + (rel->reltype == 1 ? 8 : 4);
+        int64_t end = (int64_t)rel->offset +
+                  (rel->reltype == 1 ? 8 :
+                   rel->reltype == 2 || rel->reltype == 10 || rel->reltype == 11 ? 4 :
+                   rel->reltype == 12 ? 2 : 1);
         if (p > lo) p--;
         while (p < hi) {
             IntentRecord *r = &g_intent_records[index[p] & (INTENT_TRACE_MAX - 1)];

@@ -685,8 +685,9 @@ static int run_batch(const char *self,const char *manifest,int concurrency) {
                 fclose(object); die("rel8 escrow publication failed");
             }
             if(fclose(object)!=0)die("write error");
-            if(rename(tmp_out,out)!=0)die("cannot publish output");
-            g_out_tmp[0]=0; g_out_tmp_len=0;
+            /* Keep the owned temporary armed until attestation and the
+             * optional explanation both complete. Publication is the final
+             * step, so a late failure preserves the prior destination. */
         }
     }
     if(profile){
@@ -696,7 +697,10 @@ static int run_batch(const char *self,const char *manifest,int concurrency) {
 
     /* INV-C11: evidence is completed and signed in an owned sibling temporary.
      * Publication of a pair for concurrent consumers uses publish_generation.py. */
-    if(attest && publish_basm_attestation(attest,in,out,fmt)!=0)return 1;
+    if(attest && publish_basm_attestation(attest,in,out,fmt)!=0){
+        remove_out_tmp();
+        return 1;
+    }
     if(profile){
         unsigned long long now=profile_now_ns();
         attestation_ns=attest?now-tick:0; tick=now;
@@ -709,6 +713,12 @@ static int run_batch(const char *self,const char *manifest,int concurrency) {
     if(profile){
         unsigned long long now=profile_now_ns();
         explain_ns=explain_requested?now-tick:0; tick=now;
+    }
+    /* The object temporary survived every fallible output step. Publish it
+     * now; die() removes the temporary if the rename itself fails. */
+    if(g_out_tmp_len>0){
+        if(rename(g_out_tmp,out)!=0)die("cannot publish output");
+        g_out_tmp[0]=0; g_out_tmp_len=0;
     }
     int output_payload_bytes=g_textlen+g_datalen+g_rodatalen;
     intent_trace_free();

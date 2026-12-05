@@ -103,6 +103,18 @@ int main(int argc, char **argv) {
         intent_cfg_write(stdout);
         intent_trace_free(); free(g_text); free(g_data); return 0;
     }
+    if (!strcmp(argv[1], "reloc-widths")) {
+        const IntentForm *nop = NULL;
+        for (int i = 0; i < INTENT_FORM_COUNT; i++)
+            if (!strcmp(g_intent_forms[i].id, "nop")) nop = &g_intent_forms[i];
+        assert(nop);
+        g_cur = SEC_TEXT;
+        for (int i = 0; i < 4; i++) span("\x90", 1, nop);
+        add_reloc(0, SEC_TEXT, 12, SEC_DATA, NULL, 0); /* two bytes: nodes 1-2 */
+        add_reloc(2, SEC_TEXT, 14, SEC_DATA, NULL, 0); /* one byte: node 3 */
+        intent_cfg_write(stdout);
+        intent_trace_free(); free(g_text); free(g_data); return 0;
+    }
     span("\xeb\xff", 2, NULL);                   /* node 1: middle of self */
     span("\xe9\xff\xff\xff\x7f", 5, NULL);      /* node 2: above INT_MAX */
     span("\xe9\x00\x00\x00\x80", 5, NULL);      /* node 3: negative target */
@@ -128,7 +140,7 @@ C
     system($ENV{CC} // 'cc', '-std=c99', '-O1', @flags, '-I', $root, @opts, "$tmp/unit.c") == 0
         or die "CFG host compile failed\n";
     if ($ENV{INTENT_CFG_SYNTAX_ONLY}) { print "PASS CFG host syntax only; behavior not tested\n"; exit 0; }
-    for my $mode (qw(raw limit off count section overlap relocation)) {
+    for my $mode (qw(raw limit off reloc-widths count section overlap relocation)) {
         my $pid = fork(); defined $pid or die $!;
         if (!$pid) {
             open STDOUT, '>:raw', "$tmp/unit.json" or die $!;
@@ -162,6 +174,15 @@ C
             boundary($v, 65536, 'relocation', 0);
         } elsif ($mode eq 'off') {
             check($rc == 0 && get("$tmp/unit.json") eq '', 'no CFG side effects without explain');
+        } elsif ($mode eq 'reloc-widths') {
+            check($rc == 0, '16-bit and 8-bit relocation widths accepted');
+            my $v = { cfg => decode_json(get("$tmp/unit.json")) };
+            check($v->{cfg}{node_count} == 4, 'relocation-width fixture record count');
+            boundary($v, 1, 'relocation', 0);
+            boundary($v, 2, 'relocation', 0);
+            boundary($v, 3, 'relocation', 0);
+            check(!grep({ $_->{node} == 4 } @{$v->{cfg}{boundaries}}),
+                  'relocation extents stop before the following byte');
         } else {
             check($rc == 256 && get("$tmp/unit.json") eq '' && get("$tmp/unit.err") =~ /intent cfg/,
                   "bounded unit refusal: $mode");
