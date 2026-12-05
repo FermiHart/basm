@@ -1,0 +1,319 @@
+{
+  "binaries": {
+    "basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "basm_compat": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+    "elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
+  },
+  "chain": {
+    "analysis_code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "capsule_digest": "22d099b328880bee277e73146aa21c5ef8329fff199f5910cdd44e1ccfd61b6b",
+    "decision_digest": "98c0da63ed8f199ff67aaf7ec9bbe37c0ebeaa775d96a76faf0637b07cf6f4c5",
+    "executable_sha256": "c67019bc5cab378ed0368fdc683a0649bc12874408db987b20cdf8a41eb52691",
+    "execution": {
+      "beyond_guest": "NOT_RUN",
+      "exit_code": 0,
+      "host": "linux-x86_64",
+      "sandbox": "none",
+      "stdout": ""
+    },
+    "negatives": 7,
+    "replicas_equal": true,
+    "status": "PASS"
+  },
+  "gate": {
+    "failed": 0,
+    "passed": 60,
+    "sha256": "efadfed0f1274f1787f887f5c1c29d13a5751017ef8120d35c7f0776e3ed3a5e",
+    "status": "PASS"
+  },
+  "lanes": {
+    "ap_lab": "UNAVAILABLE",
+    "bear_linker": "UNAVAILABLE",
+    "beyond_guest": "UNAVAILABLE",
+    "host": "PASS",
+    "sovereign": "UNAVAILABLE"
+  },
+  "limitations": [
+    "sovereign, BearLinker, Beyond/guest and AP/lab are unavailable",
+    "LeakSanitizer was not run (detect_leaks=0)",
+    "legacy optional parity failures remain documented in W38",
+    "host memfd execution is a reviewed fixture only; sandbox:none",
+    "source packages exclude raw wave evidence",
+    "remote publication remains paused"
+  ],
+  "ordinary_assembly": {
+    "auxiliary_dependency": false,
+    "bytes_sha256": "dfacc487238a4847144c05fe0295972e07d94352b8bc248297e5ce56fdff2381",
+    "path": "env -i PATH=/nonexistent",
+    "status": "PASS"
+  },
+  "payload_execution": "reviewed-host-fixtures-only",
+  "product": {
+    "archive_sha256": "1ac9e66fa45c70678c1dfc4e1ad1425e824715bd98a45cc915c6094f3b8f9ba1",
+    "decision_digest": "b23063bded1f83de6e0988dbbf346c9fb95e0d7c6758883bc5ef0cd06386cc3d",
+    "package_digest": "52e60b288ac165d2be52821e40dcad0c490b3708beb3255b1c69d7da8db72d67",
+    "receipt_valid": true,
+    "status": "PASS"
+  },
+  "qualification": {
+    "legacy_optional": 6,
+    "sanitizer": "PASS",
+    "status": "PASS"
+  },
+  "remote_publication": false,
+  "review": {
+    "blocking": 0,
+    "status": "PASS",
+    "verdict": "READY_WITH_LIMITATIONS"
+  },
+  "revision": {
+    "commit": "8a3a81eca1d093aa59c642b73d7245e1db452987",
+    "source_digest": "f2bbe662121b64dbb04d00a7cca9f11f8186d656b304601988a3e6b1512fb185",
+    "source_files": 701,
+    "source_mode": "git",
+    "worktree_dirty": false
+  },
+  "schema": "basm-integrated-candidate-v1",
+  "status": "PASS",
+  "waves": {
+    "accepted": 39,
+    "evidence_mode": "full",
+    "gaps": [],
+    "waves": [
+      {
+        "acceptance": true,
+        "evidence_files": 9,
+        "status": "ACCEPTED",
+        "wave": "W01"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 1,
+        "status": "ACCEPTED",
+        "wave": "W02"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 1,
+        "status": "ACCEPTED",
+        "wave": "W03"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W04"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W05"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W06"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W07"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W08"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 4,
+        "status": "ACCEPTED",
+        "wave": "W09"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 4,
+        "status": "ACCEPTED",
+        "wave": "W10"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 1,
+        "status": "ACCEPTED",
+        "wave": "W11"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W12"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 1,
+        "status": "ACCEPTED",
+        "wave": "W13"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W14"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W15"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W16"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W17"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W18"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 5,
+        "status": "ACCEPTED",
+        "wave": "W19"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 6,
+        "status": "ACCEPTED",
+        "wave": "W20"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W21"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W22"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W23"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W24"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 4,
+        "status": "ACCEPTED",
+        "wave": "W25"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W26"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W27"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W28"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 3,
+        "status": "ACCEPTED",
+        "wave": "W29"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 5,
+        "status": "ACCEPTED",
+        "wave": "W30"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 5,
+        "status": "ACCEPTED",
+        "wave": "W31"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 33,
+        "status": "ACCEPTED",
+        "wave": "W32"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 15,
+        "status": "ACCEPTED",
+        "wave": "W33"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 4,
+        "status": "ACCEPTED",
+        "wave": "W34"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 5,
+        "status": "ACCEPTED",
+        "wave": "W35"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 4,
+        "status": "ACCEPTED",
+        "wave": "W36"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 4,
+        "status": "ACCEPTED",
+        "wave": "W37"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 43,
+        "status": "ACCEPTED",
+        "wave": "W38"
+      },
+      {
+        "acceptance": true,
+        "evidence_files": 5,
+        "status": "ACCEPTED",
+        "wave": "W39"
+      }
+    ]
+  }
+}
