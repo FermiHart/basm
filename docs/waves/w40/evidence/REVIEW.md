@@ -1,15 +1,15 @@
 # W39 — Revisão independente do candidato
 
 **Resultado:** PASS — READY_WITH_LIMITATIONS
-**Commit:** `8a3a81eca1d093aa59c642b73d7245e1db452987`
-**Digest da fonte:** `f2bbe662121b64dbb04d00a7cca9f11f8186d656b304601988a3e6b1512fb185`
+**Commit:** `5d1db70631f80f36e7e82550cafc4b2ad3433148`
+**Digest da fonte:** `381406a5a0c3952ceb2be7154aff86e11768fdb063a0390ad7a54b98b8973a08`
 
 ## Identidades
 
 | Item | SHA-256 |
 |---|---|
 | `basm` | `9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954` |
-| `basm_compat` | `03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de` |
+| `basm_compat` | `993f596a255849c8a487743893cbe9d99b205fff6db7cb786ecdc3998fb7e0e6` |
 | `elftool` | `67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467` |
 
 ## Resultados reproduzidos
