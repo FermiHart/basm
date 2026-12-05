@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "final-candidate.json": "288a7e5aa217312aa417a8e2baec2d9e9c6c85930120694893b50fd68224b988",
+    "gate-checks.json": "d142b74dbfab8a49960b4f567680c11b540b0ea5449f35c62bf219d04db5ec36",
+    "qualification.json": "90648c31e284bb7a6d5247babae1bf87f725fe70e317b73e07a32551840e3a81",
+    "review.json": "7a674cee8839ca89ee001f96316e92c4add7abe5f178276a4e051e8d5a4b8b2f"
+  },
+  "binaries": {
+    "basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "basm_compat": "993f596a255849c8a487743893cbe9d99b205fff6db7cb786ecdc3998fb7e0e6",
+    "elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
+  },
+  "candidate_revision": "3a91f186d9ca15d85b1bf21d408403bafb0f66e5",
+  "remote_publication": false,
+  "roadmap": "COMPLETE",
+  "schema": "basm-final-revision-v1",
+  "source": {
+    "commit": "3a91f186d9ca15d85b1bf21d408403bafb0f66e5",
+    "source_files": 725,
+    "worktree_dirty": false
+  }
+}
