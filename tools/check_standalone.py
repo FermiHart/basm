@@ -96,6 +96,8 @@ def main():
                               '--output-dir', evidence / 'name-boundaries'])
     record('input-admission', [py, 'tests/campaign/test_inputs.py', '--basm', basm,
                               '--json-out', evidence / 'inputs.json'])
+    record('encoder-modes', [py, 'tests/campaign/test_encoder_modes.py', '--basm', compat,
+                            '--json-out', evidence / 'encoder-modes.json'])
     # This inherited suite explicitly selects public for most cases and also
     # tests the compatibility parser's diagnostic in selector-free cases.
     record('preprocessor', [py, 'tests/campaign/test_preprocessor.py', '--basm', compat,
