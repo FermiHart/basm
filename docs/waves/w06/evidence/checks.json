@@ -1,0 +1,698 @@
+{
+  "schema": "basm-standalone-checks-v1",
+  "platform": "Linux-6.18.65-130.183.amzn2023.x86_64-x86_64-with-glibc2.34",
+  "version": "0.1.0-dev.1",
+  "scope": "local standalone host qualification; no Beyond guest claim",
+  "binaries": {
+    "/home/ec2-user/work/basm/build/host/basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "/home/ec2-user/work/basm/build/host/basm-compat": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+    "/home/ec2-user/work/basm/build/host/elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
+  },
+  "tested_snapshots": {
+    "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm-compat": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+    "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
+  },
+  "evidence": "/home/ec2-user/work/basm/build/host/checks-4cch5q1x",
+  "suites": [
+    {
+      "name": "isa-generated",
+      "command": [
+        "perl",
+        "isa/generate.pl",
+        "--check"
+      ],
+      "returncode": 0,
+      "seconds": 0.024,
+      "status": "PASS"
+    },
+    {
+      "name": "subset-contract",
+      "command": [
+        "sh",
+        "tests/subset_spec_test.sh"
+      ],
+      "returncode": 0,
+      "seconds": 0.013,
+      "status": "PASS"
+    },
+    {
+      "name": "cli",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/standalone/test_cli.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm",
+        "--compat",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm-compat"
+      ],
+      "returncode": 0,
+      "seconds": 0.203,
+      "status": "PASS"
+    },
+    {
+      "name": "data-sections",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/standalone/test_data_sections.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm",
+        "--nasm",
+        "/usr/bin/nasm",
+        "--output-dir",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/data-sections"
+      ],
+      "returncode": 0,
+      "seconds": 0.18,
+      "status": "PASS"
+    },
+    {
+      "name": "name-boundaries",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/standalone/test_names.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm",
+        "--nasm",
+        "/usr/bin/nasm",
+        "--output-dir",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/name-boundaries"
+      ],
+      "returncode": 0,
+      "seconds": 0.096,
+      "status": "PASS"
+    },
+    {
+      "name": "input-admission",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_inputs.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm",
+        "--json-out",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/inputs.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.176,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-paths",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_paths.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.054,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-closure",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_closure.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.314,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-verify",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.14,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-transport",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_transport.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.697,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-migration",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_migration.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.084,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-negative",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_negative.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.219,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-checkpoint",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_checkpoint.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.494,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-anchors",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_anchors.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.129,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-policy",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_policy.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.165,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-lifecycle",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_lifecycle.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.238,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-evaluator",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_evaluator.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.358,
+      "status": "PASS"
+    },
+    {
+      "name": "publisher-policy",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_publisher_policy.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.549,
+      "status": "PASS"
+    },
+    {
+      "name": "portable-freshness",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_freshness.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.356,
+      "status": "PASS"
+    },
+    {
+      "name": "trust-negative",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_trust_negative.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.959,
+      "status": "PASS"
+    },
+    {
+      "name": "product-flow",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_product_flow.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.391,
+      "status": "PASS"
+    },
+    {
+      "name": "chain-contract",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_chain_contract.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.043,
+      "status": "PASS"
+    },
+    {
+      "name": "link-closure",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_link_closure.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.455,
+      "status": "PASS"
+    },
+    {
+      "name": "executable-evidence",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_executable_evidence.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.882,
+      "status": "PASS"
+    },
+    {
+      "name": "post-link",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_post_link.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.692,
+      "status": "PASS"
+    },
+    {
+      "name": "final-contract",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_final_contract.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.825,
+      "status": "PASS"
+    },
+    {
+      "name": "capsule-contract",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_capsule_contract.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.623,
+      "status": "PASS"
+    },
+    {
+      "name": "capsule-package",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_capsule_package.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.332,
+      "status": "PASS"
+    },
+    {
+      "name": "chain-verify",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_chain_verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.751,
+      "status": "PASS"
+    },
+    {
+      "name": "capsule-consume",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_capsule_consume.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.792,
+      "status": "PASS"
+    },
+    {
+      "name": "chain-checkpoint",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_chain_checkpoint.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.159,
+      "status": "PASS"
+    },
+    {
+      "name": "integration-matrix",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_integration_matrix.py"
+      ],
+      "returncode": 0,
+      "seconds": 4.083,
+      "status": "PASS"
+    },
+    {
+      "name": "hostile-boundaries",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_hostile_boundaries.py"
+      ],
+      "returncode": 0,
+      "seconds": 13.287,
+      "status": "PASS"
+    },
+    {
+      "name": "resource-profile",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_resource_profile.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.309,
+      "status": "PASS"
+    },
+    {
+      "name": "io-recovery",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_io_recovery.py"
+      ],
+      "returncode": 0,
+      "seconds": 20.514,
+      "status": "PASS"
+    },
+    {
+      "name": "privacy-audit",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_privacy_audit.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.089,
+      "status": "PASS"
+    },
+    {
+      "name": "ux-check",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_ux_check.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.705,
+      "status": "PASS"
+    },
+    {
+      "name": "package-reproduction",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_reproduce_package.py"
+      ],
+      "returncode": 0,
+      "seconds": 90.451,
+      "status": "PASS"
+    },
+    {
+      "name": "qualification",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_qualification.py"
+      ],
+      "returncode": 0,
+      "seconds": 58.364,
+      "status": "PASS"
+    },
+    {
+      "name": "independent-review",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_review_candidate.py"
+      ],
+      "returncode": 0,
+      "seconds": 135.794,
+      "status": "PASS"
+    },
+    {
+      "name": "final-checkpoint",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_final_checkpoint.py"
+      ],
+      "returncode": 1,
+      "seconds": 0.089,
+      "status": "FAIL"
+    },
+    {
+      "name": "portable-receipts",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_portable_receipts.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.617,
+      "status": "PASS"
+    },
+    {
+      "name": "encoder-modes",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_encoder_modes.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm-compat",
+        "--json-out",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/encoder-modes.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.15,
+      "status": "PASS"
+    },
+    {
+      "name": "preprocessor",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_preprocessor.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm-compat",
+        "--output-dir",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/preprocessor"
+      ],
+      "returncode": 0,
+      "seconds": 0.285,
+      "status": "PASS"
+    },
+    {
+      "name": "elf-writer",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_writer.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm"
+      ],
+      "returncode": 0,
+      "seconds": 0.118,
+      "status": "PASS"
+    },
+    {
+      "name": "publication",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_main.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm"
+      ],
+      "returncode": 0,
+      "seconds": 0.792,
+      "status": "PASS"
+    },
+    {
+      "name": "atomic-publication",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/atomic_publish_test.py",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm"
+      ],
+      "returncode": 0,
+      "seconds": 0.981,
+      "status": "PASS"
+    },
+    {
+      "name": "attestation-trust",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_trust.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm-compat",
+        "--elftool",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/elftool",
+        "--json",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/trust.json",
+        "--work-dir",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/trust-cases"
+      ],
+      "returncode": 0,
+      "seconds": 0.689,
+      "status": "PASS"
+    },
+    {
+      "name": "exec-proof-commitment",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/campaign/test_exec_proof.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm-compat"
+      ],
+      "returncode": 0,
+      "seconds": 0.059,
+      "status": "PASS"
+    },
+    {
+      "name": "layout-stability",
+      "command": [
+        "sh",
+        "tests/layout_stability_test.sh"
+      ],
+      "returncode": 0,
+      "seconds": 0.027,
+      "status": "PASS"
+    },
+    {
+      "name": "intent-encoding",
+      "command": [
+        "sh",
+        "tests/intent_encoding_test.sh"
+      ],
+      "returncode": 0,
+      "seconds": 0.079,
+      "status": "PASS"
+    },
+    {
+      "name": "intent-trace",
+      "command": [
+        "sh",
+        "tests/intent_trace_test.sh"
+      ],
+      "returncode": 0,
+      "seconds": 0.084,
+      "status": "PASS"
+    },
+    {
+      "name": "intent-cfg",
+      "command": [
+        "sh",
+        "tests/intent_cfg_test.sh"
+      ],
+      "returncode": 0,
+      "seconds": 0.108,
+      "status": "PASS"
+    },
+    {
+      "name": "differential-1",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/standalone/test_differential.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm",
+        "--elftool",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/elftool",
+        "--seed",
+        "1",
+        "--count",
+        "250",
+        "--output-dir",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/fuzz-1"
+      ],
+      "returncode": 0,
+      "seconds": 0.854,
+      "status": "PASS"
+    },
+    {
+      "name": "differential-11",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/standalone/test_differential.py",
+        "--basm",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm",
+        "--elftool",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/elftool",
+        "--seed",
+        "11",
+        "--count",
+        "250",
+        "--output-dir",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/fuzz-11"
+      ],
+      "returncode": 0,
+      "seconds": 0.774,
+      "status": "PASS"
+    },
+    {
+      "name": "flat-example",
+      "command": [
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm",
+        "-f",
+        "bin",
+        "-o",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bytes.bin",
+        "examples/bytes.basm"
+      ],
+      "returncode": 0,
+      "seconds": 0.001,
+      "status": "PASS"
+    },
+    {
+      "name": "hello-assemble",
+      "command": [
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/bin/basm",
+        "-f",
+        "elf64",
+        "-o",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/hello.o",
+        "examples/hello_linux_x86_64.basm"
+      ],
+      "returncode": 0,
+      "seconds": 0.001,
+      "status": "PASS"
+    },
+    {
+      "name": "hello-link",
+      "command": [
+        "ld",
+        "-o",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/hello",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/hello.o"
+      ],
+      "returncode": 0,
+      "seconds": 0.002,
+      "status": "PASS"
+    },
+    {
+      "name": "hello-run",
+      "command": [
+        "/usr/bin/python3.11",
+        "-c",
+        "import subprocess,sys; r=subprocess.run([sys.argv[1]],capture_output=True,timeout=5); assert r.returncode==0 and r.stdout==b\"Hello from BearBasm!\\n\", (r.returncode,r.stdout,r.stderr)",
+        "/home/ec2-user/work/basm/build/host/checks-4cch5q1x/hello"
+      ],
+      "returncode": 0,
+      "seconds": 0.02,
+      "status": "PASS"
+    },
+    {
+      "name": "packaging",
+      "command": [
+        "/usr/bin/python3.11",
+        "tests/standalone/test_packaging.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.338,
+      "status": "PASS"
+    }
+  ],
+  "passed": 59,
+  "failed": 1,
+  "status": "FAIL"
+}
