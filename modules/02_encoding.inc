@@ -53,7 +53,13 @@ static void parse_mem(const char *tok, Mem *out) {
     if (buf[0] != '[') die2("expected memory operand", tok);
     char *p = buf+1; char *end = strchr(p, ']');
     if (!end) die2("unterminated memory operand", tok);
-    if (prefetch && end[1]) die("prefetcht0: trailing memory operand text");
+    /* The complete operand must be consumed: accepting a valid prefix while
+     * silently ignoring a suffix would let reviewed source describe different
+     * bytes from those emitted. Comments remain legal after the bracket. */
+    char *tail = end + 1;
+    while (char_in(*tail, " \t\r\n")) tail++;
+    if (*tail && *tail != ';') die2("trailing text after memory operand", tok);
+    if (prefetch && *tail) die("prefetcht0: trailing memory operand text");
     *end = 0;
     while (*p==' ') p++;
     int force_abs = 0;
