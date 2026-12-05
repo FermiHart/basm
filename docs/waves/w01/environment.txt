@@ -1,0 +1,81 @@
+recorded_at=2026-12-05T14:44:06Z
+71de4b2b7c7cf7700952086976da260fbb4fe396
+## HEAD (no branch)
+D  docs/waves/w31/evidence/matrix/rel8-basm
+D  docs/waves/w31/evidence/matrix/trust-cases/a.seed
+D  docs/waves/w31/evidence/matrix/trust-cases/b.seed
+D  docs/waves/w31/evidence/matrix/trust-cases/cache-a/41d0c208d43d528a7008d44405b5853c671ae3951093ccd5be42964c00517d37.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/cache-a/6cd0db2408405e8644995aca78ec6aa16d63a26a3c20e6edb848a0cf466799bf.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/cache-b/41d0c208d43d528a7008d44405b5853c671ae3951093ccd5be42964c00517d37.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/cache-b/bb4627d453bdf8878ebfe9537c1dc75c6bb4a3c7e4d903538a9aa659cfa29d9d.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/cache-c/bb4627d453bdf8878ebfe9537c1dc75c6bb4a3c7e4d903538a9aa659cfa29d9d.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/closure.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/combined-cache/563944e8856dead62096fbc456426e859501405f922a44ae38dc5a3363aa1482.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/combined.basm
+D  docs/waves/w31/evidence/matrix/trust-cases/combined.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/dependency.inc
+D  docs/waves/w31/evidence/matrix/trust-cases/duplicate-algorithm.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/duplicate-pub.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/duplicate-signature.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/embedded-nul.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/input.basm
+D  docs/waves/w31/evidence/matrix/trust-cases/late-payload.bin
+D  docs/waves/w31/evidence/matrix/trust-cases/late.basm
+D  docs/waves/w31/evidence/matrix/trust-cases/late.inc
+D  docs/waves/w31/evidence/matrix/trust-cases/late.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/legacy.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/lex
+D  "docs/waves/w31/evidence/matrix/trust-cases/lex payload.bin"
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-cache/7a0a7d4dfa3945ebe28c349fa4bc03858b337ac2014f94857dfecd44d31f41d5.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-cache/ca5e799f4aabe71d8052885a87866a083c6c9b8d690225fc35d43faa41f35b96.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-backtick-fresh-cache/7a0a7d4dfa3945ebe28c349fa4bc03858b337ac2014f94857dfecd44d31f41d5.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-backtick.basm
+ D "docs/waves/w31/evidence/matrix/trust-cases/lex-backtick\\"
+ D "docs/waves/w31/evidence/matrix/trust-cases/lex-backtick\\`tail.bin"
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-comment-cache/9abf5a65aec4911152a7e0c6a940f1004d0b814eaff8548c2fb2c0853ad7ab91.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-comment-cache/a37c9551d7173f75ff99091df4d94ad2b019a5e8127252f1b36a4a9adbdcd5b4.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-comment-fresh-cache/a37c9551d7173f75ff99091df4d94ad2b019a5e8127252f1b36a4a9adbdcd5b4.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-comment.basm
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-comment.bin
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-comment.bin;ignored
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-space-cache/1b467c4e681b5138cd6aa5f0e92fcb68d2404f5f57091fb3534442f99495acb9.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-space-cache/f29852d71ff5f743de693f85f84fba6b83c44d97fc2e77cb672f28c608b621fc.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-space-fresh-cache/f29852d71ff5f743de693f85f84fba6b83c44d97fc2e77cb672f28c608b621fc.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/lex-space.basm
+D  docs/waves/w31/evidence/matrix/trust-cases/literal-cache/1fc3b1c2ed15ab8435d41df4e565d767c24b22aa1601363a6bfc80a251774297.receipt
+D  docs/waves/w31/evidence/matrix/trust-cases/literal-directives.basm
+D  docs/waves/w31/evidence/matrix/trust-cases/metadata-after-signature.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/missing-algorithm.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/missing-public-key.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/oversized.proof
+D  "docs/waves/w31/evidence/matrix/trust-cases/payload with space.bin"
+D  docs/waves/w31/evidence/matrix/trust-cases/preserved.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/signature-extra-hex.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/symlink.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/trailing-data.seed
+D  docs/waves/w31/evidence/matrix/trust-cases/trusted.pub
+D  docs/waves/w31/evidence/matrix/trust-cases/unknown-algorithm.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/unknown-trailer.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/unrelated.txt
+D  docs/waves/w31/evidence/matrix/trust-cases/unsigned-duplicate-trailer.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/unsigned-metadata-after-trailer.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/unsigned-v4.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/unsigned.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/unterminated-trailer.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-duplicate-record.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-missing-config.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-noncanonical-count.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-nul-dependency-path.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-placeholder-pqc-rejected.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-source-path-mismatch.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-field.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-unknown-kind.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/v4-wrong-count.proof
+D  docs/waves/w31/evidence/matrix/trust-cases/wrong.pub
+?? docs/waves/w01/environment.txt
+Linux ip-172-31-36-70.us-east-2.compute.internal 6.18.65-130.183.amzn2023.x86_64 #2 SMP PREEMPT_DYNAMIC Tue Dec  1 12:53:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+Python 3.11.18
+NASM version 2.15.05 compiled on May 22 2024
+This is perl 5, version 32, subversion 1 (v5.32.1) built for x86_64-linux-thread-multi
+GNU Make 4.3

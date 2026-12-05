@@ -1,0 +1,2 @@
+nasm: warning: unknown warning name: reloc-rel-dword [-w+unknown-warning]
+nasm: warning: unknown warning name: reloc-abs-qword [-w+unknown-warning]

@@ -1,0 +1,3 @@
+cmp: EOF on /tmp/test_addressing_nasm.bin after byte 39
+cmp: EOF on /tmp/test_basic_nasm.bin after byte 62
+cmp: EOF on /tmp/test_bug08_lea_nasm.bin after byte 35

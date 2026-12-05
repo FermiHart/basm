@@ -1,0 +1,20 @@
++ set -euo pipefail
++++ dirname tests/critical_regression_test.sh
+++ CDPATH=
+++ cd tests/..
+++ pwd
++ ROOT=/home/ec2-user/work/basm
++ BASM=/home/ec2-user/work/basm/build/host/basm
++ NASM=nasm
++ ELFTOOL=/home/ec2-user/work/basm/build/host/elftool
++ command -v nasm
++ '[' -x /home/ec2-user/work/basm/build/host/basm ']'
++ '[' -x /home/ec2-user/work/basm/build/host/elftool ']'
+++ mktemp -d /tmp/basm-critical.XXXXXX
++ TMP=/tmp/basm-critical.4inu4g
++ trap 'rm -rf "$TMP"' EXIT
++ cat
++ nasm -f elf64 -o /tmp/basm-critical.4inu4g/prefixes.n.o /tmp/basm-critical.4inu4g/prefixes.basm
++ /home/ec2-user/work/basm/build/host/basm -f elf64 -o /tmp/basm-critical.4inu4g/prefixes.b.o /tmp/basm-critical.4inu4g/prefixes.basm
++ /home/ec2-user/work/basm/build/host/elftool diff /tmp/basm-critical.4inu4g/prefixes.b.o /tmp/basm-critical.4inu4g/prefixes.n.o
++ rm -rf /tmp/basm-critical.4inu4g

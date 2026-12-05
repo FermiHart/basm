@@ -1,6 +1,0 @@
-basm rel8 escrow v1
-cache_key: 563944e8856dead62096fbc456426e859501405f922a44ae38dc5a3363aa1482
-output_sha256: cddcbeec009706eeb6c07c30aa02da99ed776cbcbf76df81a2cfff2eaf5389c1
-auth_alg: hmac-sha256
-key_id: 1607a85c1c6ad4c8c7f6a8a9471805223cad1cf81ce749d21acf421efe94a0f2
-auth: eeb77df64f9242eb824882cee34bf960af2ce2aa2a15b2f13808d18f617ed018

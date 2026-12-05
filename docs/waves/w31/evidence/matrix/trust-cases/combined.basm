@@ -1,8 +1,0 @@
-bits 64
-%include "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/dependency.inc"
-section .text
-mov eax, VALUE
-ret
-section .rodata
-incbin "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/payload with space.bin"
-incbin "/home/ec2-user/work/basm/docs/waves/w31/evidence/matrix/trust-cases/payload with space.bin"

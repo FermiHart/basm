@@ -1,0 +1,13 @@
+test_01_publication_cannot_replace_any_key_input (__main__.ReviewRegressions.test_01_publication_cannot_replace_any_key_input) ... ok
+test_02_generation_directory_symlink_is_rejected (__main__.ReviewRegressions.test_02_generation_directory_symlink_is_rejected) ... ok
+test_03_generations_parent_symlink_is_rejected (__main__.ReviewRegressions.test_03_generations_parent_symlink_is_rejected) ... ok
+test_04_fifo_generation_member_is_rejected_without_opening (__main__.ReviewRegressions.test_04_fifo_generation_member_is_rejected_without_opening) ... ok
+test_05_leaf_symlink_remains_rejected (__main__.ReviewRegressions.test_05_leaf_symlink_remains_rejected) ... ok
+test_06_fifo_manifest_is_rejected_without_opening (__main__.ReviewRegressions.test_06_fifo_manifest_is_rejected_without_opening) ... ok
+test_07_signature_and_output_claim_share_one_snapshot (__main__.ReviewRegressions.test_07_signature_and_output_claim_share_one_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.430s
+
+OK
+{"status": "PASS", "test_groups": 7, "command_executions": 38}
