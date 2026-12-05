@@ -104,6 +104,102 @@ def cases():
     bad("unclosed_backtick_escape", "section .data\ndb `abc\\\n")
     bad("unclosed_memory", "section .text\nmov rax,[rbx\n")
     bad("extra_memory_close", "section .text\nmov rax,[rbx]]\n")
+    bad("memory_trailing_text", "section .text\nmov eax,[rbx]garbage\n")
+    bad("memory_trailing_text_lea", "section .text\nlea rax,[rbx+rcx*4]junk\n")
+    bad("memory_trailing_text_sse", "section .text\nmovdqa xmm0,[rbx]junk\n")
+    bad("memory_trailing_text_prefetch", "section .text\nprefetcht0 [rbx]junk\n")
+    bad("memory_trailing_text_macro", "%define MEM [rbx]junk\nsection .text\nmov eax,MEM\n")
+    ok("memory_trailing_comment", "section .text\nmov eax,[rbx]   ; comentario valido\n", bytes.fromhex("8b03"), section=".text")
+
+    # Control-transfer signatures: exactly one comma-free target, with an
+    # optional short/near qualifier only where the encoder supports it.
+    for op in ("call", "jmp", "jz", "loop"):
+        bad("control_missing_" + op, "section .text\n" + op + "\n")
+    for name, instruction in (
+        ("call_extra", "foo: ret\ncall foo bar\n"),
+        ("call_comma", "foo: ret\ncall foo, foo\n"),
+        ("call_macro_comma", "%define T foo, bar\nfoo: ret\ncall T\n"),
+        ("call_macro_space", "%define T foo bar\nfoo: ret\ncall T\n"),
+        ("jmp_extra", "foo: ret\njmp foo bar\n"),
+        ("jmp_comma", "foo: ret\njmp foo, foo\n"),
+        ("jmp_macro_comma", "%define T foo, bar\nfoo: ret\njmp T\n"),
+        ("jmp_macro_space", "%define T foo bar\nfoo: ret\njmp T\n"),
+        ("jmp_memory_trailing", "jmp [rax] junk\n"),
+        ("jmp_memory_trailing_token", "jmp [rax]junk\n"),
+        ("jmp_memory_comma", "jmp [rax], rbx\n"),
+        ("jcc_extra", "foo: ret\njz foo bar\n"),
+        ("jcc_comma", "foo: ret\njz foo, foo\n"),
+        ("jcc_macro_space", "%define T foo bar\nfoo: ret\njz T\n"),
+        ("loop_extra", "foo: ret\nloop foo bar\n"),
+        ("loop_comma", "foo: ret\nloop foo, foo\n"),
+        ("loop_macro_space", "%define T foo bar\nfoo: ret\nloop T\n"),
+    ):
+        bad("control_" + name, "section .text\n" + instruction)
+    ok("control_jmp_short", "section .text\nfoo: ret\njmp short foo\n", bytes.fromhex("c3ebfd"), section=".text")
+    ok("control_jmp_near", "section .text\nfoo: ret\njmp near foo\n", bytes.fromhex("c3e9faffffff"), section=".text")
+    ok("control_jcc_short_near", "section .text\nfoo: ret\njz short foo\njz near foo\n", bytes.fromhex("c374fd0f84f7ffffff"), section=".text")
+    ok("control_call_register", "section .text\ncall rax\n", bytes.fromhex("ffd0"), section=".text")
+    ok("control_jmp_register_memory", "section .text\njmp rax\njmp [rax]\n", bytes.fromhex("ffe0ff20"), section=".text")
+    ok("control_loop", "section .text\nfoo: ret\nloop foo\n", bytes.fromhex("c3e2fd"), section=".text")
+
+    # Scalar width enforcement: reject aliases and preserve width-correct bytes.
+    for name, instruction in (
+        ("imul_byte", "imul al,bl\n"),
+        ("imul_mixed_word", "imul eax,ax\n"),
+        ("imul_mixed_dword", "imul rax,eax\n"),
+        ("lea_byte", "lea al,[rbx]\n"),
+        ("lea_extra", "lea rax,[rbx] junk\n"),
+        ("movsxd_dest32", "movsxd eax,ecx\n"),
+        ("movsxd_source16", "movsxd rax,ax\n"),
+        ("movsxd_source64", "movsxd rax,r8\n"),
+        ("inc_extra", "inc byte [rax] junk\n"),
+        ("group3_extra", "mul al,cl\n"),
+    ):
+        bad("scalar_" + name, "section .text\n" + instruction)
+    for name, instruction, expected in (
+        ("inc_ax", "inc ax\n", "66ffc0"),
+        ("dec_r8w", "dec r8w\n", "6641ffc8"),
+        ("inc_spl", "inc spl\n", "40fec4"),
+        ("mul_al", "mul al\n", "f6e0"),
+        ("div_bx", "div bx\n", "66f7f3"),
+        ("neg_dl", "neg dl\n", "f6da"),
+        ("imul_ax_bx", "imul ax,bx\n", "660fafc3"),
+        ("imul_eax_ebx", "imul eax,ebx\n", "0fafc3"),
+        ("imul_rax_rbx", "imul rax,rbx\n", "480fafc3"),
+        ("imul_r8w_r9w", "imul r8w,r9w\n", "66450fafc1"),
+        ("imul_ax_imm", "imul ax,0x1234\n", "6669c03412"),
+        ("lea_ax", "lea ax,[rbx]\n", "668d03"),
+        ("lea_r8d", "lea r8d,[r9+rcx*4+8]\n", "458d448908"),
+        ("movsxd_rax_ecx", "movsxd rax,ecx\n", "4863c1"),
+        ("movsxd_r8_r9d", "movsxd r8,r9d\n", "4d63c1"),
+    ):
+        ok("scalar_" + name, "section .text\n" + instruction, bytes.fromhex(expected), section=".text")
+
+    # Resolved memory displacements must fit the encoded field's address
+    # semantics; out-of-range values must not alias a different address.
+    for name, instruction in (
+        ("absolute_over", "mov eax,[0x100000000]\n"),
+        ("absolute_u32", "mov eax,[0xffffffff]\n"),
+        ("base_over", "mov eax,[rbx+0x100000000]\n"),
+        ("base_u32", "mov eax,[rbx+0xffffffff]\n"),
+        ("base_below", "mov eax,[rbx-0x80000001]\n"),
+        ("addr32_over", "mov eax,[eax+0x100000000]\n"),
+        ("addr32_below", "mov eax,[eax-0x80000001]\n"),
+        ("rip_over", "mov eax,[rel foo+0x100000000]\nfoo: ret\n"),
+        ("rip_below", "mov eax,[rel foo-0x80000001]\nfoo: ret\n"),
+        ("rip_host_overflow", "mov eax,[rel foo+0x7fffffffffffffff]\nfoo: ret\n"),
+    ):
+        bad("disp_" + name, "section .text\n" + instruction)
+    for name, instruction, expected in (
+        ("base_max", "mov eax,[rbx+0x7fffffff]\n", "8b83ffffff7f"),
+        ("base_min", "mov eax,[rbx-0x80000000]\n", "8b8300000080"),
+        ("addr32_u32", "mov eax,[eax+0xffffffff]\n", "678b80ffffffff"),
+        ("addr32_u31", "mov eax,[eax+0x80000000]\n", "678b8000000080"),
+        ("absolute_max", "mov eax,[0x7fffffff]\n", "8b0425ffffff7f"),
+        ("rip_max", "mov eax,[rel foo+0x7fffffff]\nfoo: ret\n", "8b05ffffff7fc3"),
+        ("rip_min", "mov eax,[rel foo-0x80000000]\nfoo: ret\n", "8b0500000080c3"),
+    ):
+        ok("disp_" + name, "section .text\n" + instruction, bytes.fromhex(expected), section=".text")
     bad("recursive_unary_budget", "section .data\ndq " + "-" * 140 + "1\n", "expression nesting too deep")
     bad("separate_numeric_terms", "section .data\nresb 1 2\n")
     bad("data_missing_comma", "section .data\ndb 1 2\n")

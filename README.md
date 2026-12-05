@@ -212,6 +212,13 @@ build/host/basm --target-profile public --explain \
 build/host/elftool audit hello.o
 ```
 
+General ELF inspection accepts regular files only, including symlinks to
+regular files, and rejects artifacts larger than 64 MiB before reading them.
+Each `elftool` process also has one cumulative 512 MiB allocation budget for
+file buffers, section metadata and copies, normalized comparison records and
+pointer growth. `diff` spends that same budget across both operands.
+Attestation verification uses its own artifact limits.
+
 The trace exposes source origins, emitted byte spans and modeling coverage.
 Unmodeled instructions remain explicitly marked. Trace bytes describe the
 object before link-time relocation.

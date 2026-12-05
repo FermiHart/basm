@@ -69,4 +69,68 @@ fi
 rc=0; "$ELFTOOL" attest "$TMP/u.proof" "$TMP/u.proof" >/dev/null || rc=$?
 [ "$rc" -eq 1 ] || fail "broken chain not detected (rc=$rc)"
 
+# 8. recorded source/output must be readable and hashable in every mode.
+cat > "$TMP/artifact.basm" <<'ART'
+bits 64
+section .text
+global _start
+_start:
+    ret
+ART
+for version in v2 v3 v4; do
+    case $version in
+        v2) set -- ; emit=--emit-attestation ;;
+        v3) set -- --target-profile public ; emit=--emit-attestation ;;
+        v4) set -- --target-profile public ; emit=--emit-attestation-v4 ;;
+    esac
+    "$BASM" -f elf64 "$@" "$emit" "$TMP/$version.proof" \
+        --sign "$TMP/key.seed" -o "$TMP/$version.o" "$TMP/artifact.basm" >/dev/null
+    proof=$TMP/$version.proof
+    src=$TMP/artifact.basm
+    out=$TMP/$version.o
+
+    mv "$src" "$src.saved"
+    for mode in default strict; do
+        rc=0
+        if [ "$mode" = strict ]; then
+            "$ELFTOOL" attest --strict "$proof" >"$TMP/missing.log" 2>&1 || rc=$?
+        else
+            "$ELFTOOL" attest "$proof" >"$TMP/missing.log" 2>&1 || rc=$?
+        fi
+        [ "$rc" -eq 1 ] || fail "$version $mode accepted missing source"
+        grep -q 'ATTEST FAIL' "$TMP/missing.log" || fail "$version $mode: no source FAIL"
+        ! grep -q 'ATTEST OK' "$TMP/missing.log" || fail "$version $mode: ATTEST OK with missing source"
+    done
+    mv "$src.saved" "$src"
+
+    mv "$out" "$out.saved"
+    for mode in default strict; do
+        rc=0
+        if [ "$mode" = strict ]; then
+            "$ELFTOOL" attest --strict "$proof" >"$TMP/missing.log" 2>&1 || rc=$?
+        else
+            "$ELFTOOL" attest "$proof" >"$TMP/missing.log" 2>&1 || rc=$?
+        fi
+        [ "$rc" -eq 1 ] || fail "$version $mode accepted missing output"
+        grep -q 'output missing' "$TMP/missing.log" || fail "$version $mode: no output FAIL"
+        ! grep -q 'ATTEST OK' "$TMP/missing.log" || fail "$version $mode: ATTEST OK with missing output"
+    done
+    mv "$out.saved" "$out"
+done
+
+# Non-regular and oversized artifacts fail even without --strict.
+mv "$TMP/artifact.basm" "$TMP/artifact.saved"
+mkdir "$TMP/artifact.basm"
+rc=0; "$ELFTOOL" attest "$TMP/v2.proof" >"$TMP/missing.log" 2>&1 || rc=$?
+[ "$rc" -eq 1 ] || fail "default accepted non-regular source"
+grep -q 'source missing' "$TMP/missing.log" || fail "non-regular source not reported"
+rmdir "$TMP/artifact.basm"
+mv "$TMP/artifact.saved" "$TMP/artifact.basm"
+cp "$TMP/artifact.basm" "$TMP/artifact.small"
+dd if=/dev/zero of="$TMP/artifact.basm" bs=1 count=0 seek=16777217 2>/dev/null
+rc=0; "$ELFTOOL" attest "$TMP/v2.proof" >"$TMP/missing.log" 2>&1 || rc=$?
+[ "$rc" -eq 1 ] || fail "default accepted oversized source"
+grep -q 'source missing' "$TMP/missing.log" || fail "oversized source not reported"
+mv "$TMP/artifact.small" "$TMP/artifact.basm"
+
 echo "PASS elftool attest — cadeia de attestation verificada"

@@ -24,12 +24,13 @@ COMMANDS = ("secs", "sec", "syms", "relocs", "audit", "notes", "digest", "diff")
 
 
 def elf_object(symbol="exported", *, bss_size=64, text_flags=6, text=b"\0" * 8 + b"\xc3",
-               note=None, note_type=7, duplicate=False, rel=False):
+               note=None, note_type=7, duplicate=False, rel=False, extra=(), phdrs=()):
     """Small independent ELF writer; does not import the assembler implementation."""
     if note is None:
         note = struct.pack("<III", 5, 3, 1) + b"BEAR\0\0\0\0" + b"abc\0"
     names = ("", ".text", ".text" if duplicate else ".bss", ".shstrtab", ".strtab",
              ".symtab", ".rel.text" if rel else ".rela.text", ".note.test")
+    names += tuple(item[0] for item in extra)
     name_offsets, shstrings = [], bytearray()
     for name in names:
         name_offsets.append(len(shstrings))
@@ -51,6 +52,7 @@ def elf_object(symbol="exported", *, bss_size=64, text_flags=6, text=b"\0" * 8 +
         (9 if rel else 4, 0, reloc, len(reloc), 5, 1, 8, 16 if rel else 24),
         (note_type, 0, note, len(note), 0, 0, 4, 0),
     ]
+    sections.extend(tuple(item[1:]) for item in extra)
     shoff = 64
     blob = bytearray(64 + 64 * len(sections))
     headers = {}
@@ -66,10 +68,76 @@ def elf_object(symbol="exported", *, bss_size=64, text_flags=6, text=b"\0" * 8 +
         struct.pack_into("<IIQQQQIIQQ", blob, h, name_offsets[i], typ, flags, 0,
                          off, size, link, info, align, entsize)
         headers[names[i]] = (h, off, size)
+    phoff = 0
+    if phdrs:
+        while len(blob) % 8:
+            blob.append(0)
+        phoff = len(blob)
+        for ph in phdrs:
+            blob.extend(struct.pack("<IIQQQQQQ", *ph))
     ident = b"\x7fELF\x02\x01\x01" + bytes(9)
-    struct.pack_into("<16sHHIQQQIHHHHHH", blob, 0, ident, 1, 62, 1, 0, 0, shoff,
-                     0, 64, 0, 0, 64, len(sections), 3)
+    struct.pack_into("<16sHHIQQQIHHHHHH", blob, 0, ident, 1, 62, 1, 0, phoff,
+                     shoff, 0, 64, 56 if phdrs else 0, len(phdrs), 64,
+                     len(sections), 3)
     return blob, headers
+
+
+def elf_amplification(path, name_len=3800, count=4096):
+    """Valid ELF whose escaped section/symbol names amplify a small file.
+
+    The control bytes are legal ELF string-table data and make norm_name()
+    spend four output bytes per input byte. One snapshot fits the cumulative
+    budget; a second snapshot in the same process must not reset it.
+    """
+    nsecs = count + 4
+    shstr = bytearray(b"\0")
+
+    def add_name(name):
+        off = len(shstr)
+        shstr.extend(name + b"\0")
+        return off
+
+    shstr_name = add_name(b".shstrtab")
+    str_name = add_name(b".strtab")
+    sym_name = add_name(b".symtab")
+    name_offsets = [0] * nsecs
+    name_offsets[1] = shstr_name
+    name_offsets[2] = str_name
+    name_offsets[3] = sym_name
+    for i in range(count):
+        prefix = f".n{i:04d}_".encode()
+        name = prefix + b"\x01" * (name_len - len(prefix))
+        name_offsets[4 + i] = add_name(name)
+
+    nsyms = count + 1
+    syms = bytearray(nsyms * 24)
+    for j in range(1, nsyms):
+        struct.pack_into("<IBBHQQ", syms, j * 24, 0, 3, 0, j + 3, 0, 0)
+
+    shoff = 64
+    off_shstr = shoff + 64 * nsecs
+    off_str = off_shstr + len(shstr)
+    off_sym = (off_str + 1 + 7) & ~7
+    blob = bytearray(off_sym + len(syms))
+    blob[off_shstr:off_shstr + len(shstr)] = shstr
+    blob[off_str] = 0
+    blob[off_sym:off_sym + len(syms)] = syms
+
+    def section(index, name, typ, off, size, link=0, info=0, align=1, entsize=0):
+        struct.pack_into("<IIQQQQIIQQ", blob, shoff + index * 64, name, typ, 0,
+                         0, off, size, link, info, align, entsize)
+
+    section(1, name_offsets[1], 3, off_shstr, len(shstr))
+    section(2, name_offsets[2], 3, off_str, 1)
+    section(3, name_offsets[3], 2, off_sym, len(syms), link=2,
+            info=nsyms, align=8, entsize=24)
+    for i in range(count):
+        section(4 + i, name_offsets[4 + i], 8, 0, 0)
+    ident = b"\x7fELF\x02\x01\x01" + bytes(9)
+    struct.pack_into("<16sHHIQQQIHHHHHH", blob, 0, ident, 1, 62, 1, 0, 0,
+                     shoff, 0, 64, 0, 0, 64, nsecs, 1)
+    path.write_bytes(blob)
+    return path
 
 
 class ElfTests(unittest.TestCase):
@@ -298,6 +366,146 @@ class ElfTests(unittest.TestCase):
         a = self.save(raw)
         struct.pack_into("<I", raw, headers[".rel.text"][0] + 44, 2)
         self.assertEqual(self.run_cmd("diff", a, self.save(raw)).returncode, 1)
+
+    def assert_inspection_ok(self, path):
+        for cmd in COMMANDS:
+            if cmd == "audit":
+                continue
+            other = path if cmd == "diff" else None
+            result = self.run_cmd(cmd, path, other)
+            self.assertEqual(result.returncode, 0, (cmd, result.stderr))
+
+    def test_15_etrel_loader_metadata_rejected_only_by_audit(self):
+        fixtures = []
+        # Every program-header table is outside the documented ET_REL policy.
+        for ptype in (1, 2, 3, 4):  # PT_LOAD, PT_DYNAMIC, PT_INTERP, PT_NOTE
+            raw, _ = elf_object(phdrs=[(ptype, 0, 0, 0, 0, 0, 0, 0)])
+            fixtures.append(self.save(raw))
+
+        symbols = (bytes(24) + struct.pack("<IBBHQQ", 0, 3, 0, 1, 0, 0)
+                   + struct.pack("<IBBHQQ", 1, 0x12, 0, 1, 0, 11))
+        dynamic_types = (5, 6, 10, 14, 15, 16, 19,
+                         0x60000001, 0x60000002, 0x6fffff00,
+                         0x6ffffff6, 0x6ffffff7, 0x6ffffff8,
+                         0x6ffffffd, 0x6ffffffe, 0x6fffffff)
+        for typ in dynamic_types:
+            raw, _ = elf_object(extra=((f".loader-{typ:x}", typ, 0, b"", 0, 0, 0, 1, 0),))
+            fixtures.append(self.save(raw))
+        raw, _ = elf_object(extra=((".loader-dynsym", 11, 0, symbols, len(symbols),
+                                    4, 2, 8, 24),))
+        fixtures.append(self.save(raw))
+
+        loader_names = (".plt", ".plt.got", ".plt.sec", ".got", ".got.plt",
+                        ".dynsym", ".dynstr", ".dynamic", ".interp", ".hash",
+                        ".gnu.hash", ".gnu.version", ".gnu.version_r",
+                        ".gnu.version_d", ".rel.dyn", ".rela.dyn", ".rel.plt",
+                        ".rela.plt", ".relr.dyn", ".iplt", ".igot.plt",
+                        ".init_array", ".fini_array", ".preinit_array", ".jcr")
+        for name in loader_names:
+            raw, _ = elf_object(extra=((name, 1, 0, b"", 0, 0, 0, 1, 0),))
+            fixtures.append(self.save(raw))
+
+        for path in fixtures:
+            with self.subTest(fixture=path.name):
+                result = self.run_cmd("audit", path)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn(b"A2", result.stdout)
+                self.assertNotIn(b"AUDIT OK", result.stdout)
+                # Enforcement is audit policy, not an inspection parser change.
+                self.assert_inspection_ok(path)
+
+        # An ordinary unrelated PROGBITS section remains admissible.
+        raw, _ = elf_object(extra=((".ordinary", 1, 0, b"\xc3", 1, 0, 0, 1, 0),))
+        ordinary = self.save(raw)
+        self.assertEqual(self.run_cmd("audit", ordinary).returncode, 0)
+        self.assert_inspection_ok(ordinary)
+
+    def test_16_loader_relocation_flags_and_links_are_audit_only(self):
+        symbols = (bytes(24) + struct.pack("<IBBHQQ", 0, 3, 0, 1, 0, 0)
+                   + struct.pack("<IBBHQQ", 1, 0x12, 0, 1, 0, 11))
+        for rel in (False, True):
+            raw, headers = elf_object(rel=rel)
+            name = ".rel.text" if rel else ".rela.text"
+            struct.pack_into("<Q", raw, headers[name][0] + 8, 2)  # SHF_ALLOC
+            path = self.save(raw)
+            result = self.run_cmd("audit", path)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(b"A2", result.stdout)
+            self.assertEqual(self.run_cmd("relocs", path).returncode, 0)
+
+        raw, headers = elf_object(extra=((".loader-dynsym", 11, 0, symbols,
+                                          len(symbols), 4, 2, 8, 24),))
+        # The extra section is index 8; point .rela.text's sh_link at .dynsym.
+        struct.pack_into("<I", raw, headers[".rela.text"][0] + 40, 8)
+        path = self.save(raw)
+        result = self.run_cmd("audit", path)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b"links to .dynsym", result.stdout)
+        self.assertEqual(self.run_cmd("relocs", path).returncode, 0)
+
+    def test_17_file_size_type_and_regular_symlink_controls(self):
+        link = self.dir / "regular-link.o"
+        link.symlink_to(self.good)
+        for cmd in COMMANDS:
+            with self.subTest(control=cmd):
+                result = self.run_cmd(cmd, link, link if cmd == "diff" else None)
+                self.assertEqual(result.returncode, 0, result.stderr)
+        for cmd in ("sec", "digest", "notes"):
+            self.assertEqual(self.run_cmd(cmd, link).stdout,
+                             self.run_cmd(cmd, self.good).stdout)
+
+        # Non-regular paths are rejected before open/read, including FIFOs.
+        fifo = self.dir / "inspection.fifo"
+        os.mkfifo(fifo)
+        for cmd in COMMANDS:
+            with self.subTest(nonregular=cmd):
+                result = self.run_cmd(cmd, fifo)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, b"")
+        for cmd in COMMANDS:
+            with self.subTest(device=cmd):
+                result = self.run_cmd(cmd, Path("/dev/zero"))
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, b"")
+
+        # 64 MiB is accepted; the first byte beyond it is rejected.
+        exact = self.dir / "exact-64m.o"
+        exact.write_bytes(bytes(self.raw) + bytes(64 * 1024 * 1024 - len(self.raw)))
+        for cmd in ("sec", "audit", "digest", "notes", "diff"):
+            other = self.good if cmd == "diff" else None
+            self.assertEqual(self.run_cmd(cmd, exact, other).returncode, 0)
+        self.assertEqual(self.run_cmd("sec", exact).stdout,
+                         self.run_cmd("sec", self.good).stdout)
+        self.assertEqual(self.run_cmd("digest", exact).stdout,
+                         self.run_cmd("digest", self.good).stdout)
+
+        too_large = self.dir / "too-large.o"
+        with too_large.open("wb") as handle:
+            handle.truncate(64 * 1024 * 1024 + 1)
+        for cmd in COMMANDS:
+            with self.subTest(toolarge=cmd):
+                result = self.run_cmd(cmd, too_large)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, b"")
+
+    def test_18_cumulative_allocation_budget_covers_both_diff_inputs(self):
+        first = elf_amplification(self.dir / "amplify-a.o")
+        second = elf_amplification(self.dir / "amplify-b.o")
+        # One snapshot is within the ceiling...
+        result = subprocess.run([str(self.binary), "digest", str(first)],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                                env=self.env, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:])
+        self.assertNotIn(b"AddressSanitizer", result.stderr)
+        self.assertNotIn(b"runtime error:", result.stderr)
+        # ...but the same budget is shared by the second diff operand.
+        result = subprocess.run([str(self.binary), "diff", str(first), str(second)],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                env=self.env, timeout=60)
+        self.assertEqual(result.returncode, 1, result.stderr[-2000:])
+        self.assertIn(b"allocation budget exceeded", result.stderr)
+        self.assertNotIn(b"AddressSanitizer", result.stderr)
+        self.assertNotIn(b"runtime error:", result.stderr)
 
 
 if __name__ == "__main__":

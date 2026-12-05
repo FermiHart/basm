@@ -247,7 +247,8 @@ static int g_exec_proof_signed = 0;
 static const char *g_exec_sign_key = NULL; /* global, not a main local: keeps main's frame small */
 #define EXEC_PROOF_BUFSZ 4096
 static uint8_t g_proof_buf[EXEC_PROOF_BUFSZ];
-static int build_exec_proof_note(uint8_t *out, size_t cap);
+static int build_exec_proof_note(uint8_t *out, size_t cap, const uint8_t object_sha256[32], int reuse_descriptor);
+static void basm_exec_proof_commit_file(FILE *stream, uint64_t proof_off, int proof_len);
 
 /* Uniform section accessors so the ELF writer treats fixed + custom sections
  * identically. Author: F E R M I ∞ H A R T. */
@@ -446,7 +447,7 @@ static void write_elf(FILE *stream) {
      * mirroring emission order below. */
     uint64_t proof_off = 0; int proof_len = 0;
     if (g_exec_proof) {
-        proof_len = build_exec_proof_note(g_proof_buf, sizeof(g_proof_buf));
+        proof_len = build_exec_proof_note(g_proof_buf, sizeof(g_proof_buf), NULL, 0);
         if (proof_len <= 0) die("exec proof too large");
         while(off%16)off++;
         proof_off = off; off += (uint64_t)proof_len;
@@ -496,7 +497,10 @@ static void write_elf(FILE *stream) {
     }
     if (g_exec_proof) {
         out_pad_to(f,(long)proof_off);
-        write_bytes(f, g_proof_buf, (size_t)proof_len);
+        /* The whole-object commitment is defined over the ELF with the note
+         * payload zeroed. Write that canonical form first, hash it, then fill
+         * the note and sign the commitment below. */
+        out_zero(f, (size_t)proof_len);
     }
     out_pad_to(f,(long)shstr_off);
     write_bytes(f, shstr.buf, (size_t)shstr.len);
@@ -557,5 +561,6 @@ static void write_elf(FILE *stream) {
 
     free(sym_index_of); free(loc); free(shstr.buf);
     out_finish(f);
+    if (g_exec_proof) basm_exec_proof_commit_file(stream, proof_off, proof_len);
     (void)idx_symtab; (void)rela_shidx;
 }

@@ -96,6 +96,8 @@ def main():
                               '--output-dir', evidence / 'name-boundaries'])
     record('input-admission', [py, 'tests/campaign/test_inputs.py', '--basm', basm,
                               '--json-out', evidence / 'inputs.json'])
+    record('encoder-modes', [py, 'tests/campaign/test_encoder_modes.py', '--basm', compat,
+                            '--json-out', evidence / 'encoder-modes.json'])
     # This inherited suite explicitly selects public for most cases and also
     # tests the compatibility parser's diagnostic in selector-free cases.
     record('preprocessor', [py, 'tests/campaign/test_preprocessor.py', '--basm', compat,
@@ -107,6 +109,7 @@ def main():
     record('attestation-trust', [py, 'tests/campaign/test_trust.py', '--basm', compat,
                                 '--elftool', elftool, '--json', evidence / 'trust.json',
                                 '--work-dir', evidence / 'trust-cases'])
+    record('exec-proof-commitment', [py, 'tests/campaign/test_exec_proof.py', '--basm', compat])
     record('layout-stability', ['sh', 'tests/layout_stability_test.sh'])
     record('intent-encoding', ['sh', 'tests/intent_encoding_test.sh'])
     record('intent-trace', ['sh', 'tests/intent_trace_test.sh'], public=True)

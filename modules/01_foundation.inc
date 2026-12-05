@@ -98,24 +98,33 @@ static FILE *basm_open_regular(const char *path) {
     }
     return f;
 }
+static FILE *incbin_record_open(const char *path) {
+    FILE *f=basm_open_regular(path);
+    if(!f) return NULL;
+    if(strlen(path)>=sizeof(g_last_open_path)){ fclose(f); die("include path too long"); }
+    memcpy(g_last_open_path,path,strlen(path)+1);
+    return f;
+}
 static FILE *incbin_open(const char *fn) {
     char path[1024];
     g_last_open_path[0]=0;
-    FILE *bf = basm_open_regular(fn);      /* as given (absolute or CWD-relative) */
-    if (bf) {
-        if(strlen(fn)>=sizeof(g_last_open_path)){fclose(bf);die("include path too long");}
-        memcpy(g_last_open_path,fn,strlen(fn)+1);
-        return bf;
-    }
-    if (g_srcdir[0]) {                    /* relative to the source file's dir */
+    /* Absolute names are exact and never reinterpreted.  For relative names,
+     * the top-level source directory is the trusted root and wins before the
+     * lower-trust working directory; -I paths remain the final fallback. */
+    if(fn[0]=='/') return incbin_record_open(fn);
+    if (g_srcdir[0]) {
         int n=snprintf(path, sizeof(path), "%s/%s", g_srcdir, fn);
         if(n<0 || n>=(int)sizeof(path))die("include path too long");
-        bf = basm_open_regular(path); if (bf) { memcpy(g_last_open_path,path,strlen(path)+1); return bf; }
+        FILE *bf=incbin_record_open(path);
+        if(bf) return bf;
     }
+    FILE *bf=incbin_record_open(fn);
+    if(bf) return bf;
     for (int i=0;i<g_nincpaths;i++) {     /* -I search paths */
         int n=snprintf(path, sizeof(path), "%s/%s", g_incpaths[i], fn);
         if(n<0 || n>=(int)sizeof(path))die("include path too long");
-        bf = basm_open_regular(path); if (bf) { memcpy(g_last_open_path,path,strlen(path)+1); return bf; }
+        bf=incbin_record_open(path);
+        if(bf) return bf;
     }
     return NULL;
 }
@@ -339,8 +348,70 @@ static void macro_add(const char *name, const char *value) {
 static struct { char *buf; char *p; char fname[1024]; } g_inc_stack[INCLUDE_DEPTH];
 static int g_inc_depth = 0;
 
-/* Conditional assembly state */
-static int g_if_stack[64]; static int g_if_depth=0; static int g_if_active=1;
+/* Conditional assembly state.  Every frame retains the activity of its
+ * parent at entry, its own current activity, whether any branch already
+ * matched, and whether %else appeared.  Closing a frame therefore restores
+ * the exact outer branch state instead of guessing from sibling frames.
+ * The preprocessor and the deferred assembly parser share these transitions
+ * so direct and macro/repetition conditionals cannot drift apart. */
+#define BASM_COND_DEPTH 64
+typedef struct {
+    int parent_active;
+    int active;
+    int matched;
+    int else_seen;
+} BasmCondFrame;
+typedef struct {
+    BasmCondFrame frame[BASM_COND_DEPTH];
+    int depth;
+    int active;
+} BasmCondState;
+static void basm_cond_init(BasmCondState *state) {
+    memset(state,0,sizeof(*state));
+    state->active=1;
+}
+static void basm_cond_if(BasmCondState *state, int condition) {
+    if (state->depth>=BASM_COND_DEPTH) die("%if nesting too deep");
+    BasmCondFrame *frame=&state->frame[state->depth++];
+    frame->parent_active=state->active ? 1 : 0;
+    frame->active=(frame->parent_active && condition) ? 1 : 0;
+    frame->matched=frame->active;
+    frame->else_seen=0;
+    state->active=frame->active;
+}
+/* True when an %elif condition still needs evaluation for this frame. */
+static int basm_cond_elif_pending(const BasmCondState *state) {
+    if (state->depth<=0) die("%elif without %if");
+    const BasmCondFrame *frame=&state->frame[state->depth-1];
+    if (frame->else_seen) die("%elif after %else");
+    return frame->parent_active && !frame->matched;
+}
+static void basm_cond_elif(BasmCondState *state, int condition) {
+    if (state->depth<=0) die("%elif without %if");
+    BasmCondFrame *frame=&state->frame[state->depth-1];
+    if (frame->else_seen) die("%elif after %else");
+    if (!frame->parent_active || frame->matched) {
+        frame->active=0;
+    } else {
+        frame->active=condition ? 1 : 0;
+        if (frame->active) frame->matched=1;
+    }
+    state->active=frame->active;
+}
+static void basm_cond_else(BasmCondState *state) {
+    if (state->depth<=0) die("%else without %if");
+    BasmCondFrame *frame=&state->frame[state->depth-1];
+    if (frame->else_seen) die("duplicate %else");
+    frame->else_seen=1;
+    if (!frame->parent_active || frame->matched) frame->active=0;
+    else { frame->active=1; frame->matched=1; }
+    state->active=frame->active;
+}
+static void basm_cond_endif(BasmCondState *state) {
+    if (state->depth<=0) die("%endif without %if");
+    state->depth--;
+    state->active=state->depth ? state->frame[state->depth-1].active : 1;
+}
 
 static char g_last_global[NAME_MAX]; /* most recent non-local label, for ".x" qualification */
 

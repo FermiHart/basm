@@ -11,6 +11,10 @@
  *   elftool syms   <obj>            normalized symbol table dump
  *   elftool relocs <obj>            normalized relocation dump
  *
+ * General inspection accepts regular files up to 64 MiB and charges all
+ * file/metadata/normalized-record allocations to a cumulative 512 MiB
+ * per-process budget (both diff operands share it).
+ *
  * Output is a stable, platform-independent text format: two objects
  * dumped by the same elftool can be compared with cmp/diff for
  * byte-parity gates (basm vs reference assembler).
@@ -20,19 +24,70 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
 #include <stdarg.h>
 #include <limits.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#define ELFTOOL_FILE_MAX ((uint64_t)64 * 1024 * 1024)
+#define ELFTOOL_ALLOC_BUDGET ((uint64_t)512 * 1024 * 1024)
 
 static uint8_t *g_buf;
 static size_t   g_len;
+/* General inspection charges every allocation to one per-process ceiling.
+ * Frees are deliberately not refunded: diff spends the same budget on both
+ * operands, so a second load cannot reset the accounting. */
+static uint64_t g_alloc_budget_used;
 
 static void die(const char *msg) {
     fprintf(stderr, "elftool: %s\n", msg);
     exit(1);
+}
+
+static void budget_charge(uint64_t n) {
+    if (n > ELFTOOL_ALLOC_BUDGET - g_alloc_budget_used)
+        die("ELF inspection allocation budget exceeded");
+    g_alloc_budget_used += n;
+}
+
+static void *budget_malloc(size_t n) {
+    void *p;
+    budget_charge((uint64_t)n);
+    p = malloc(n ? n : 1);
+    if (!p) die("out of memory");
+    return p;
+}
+
+static void *budget_calloc(size_t count, size_t size) {
+    void *p;
+    if (size && count > SIZE_MAX / size) die("allocation size overflow");
+    budget_charge((uint64_t)(count * size));
+    p = calloc(count ? count : 1, size ? size : 1);
+    if (!p) die("out of memory");
+    return p;
+}
+
+static void *budget_realloc(void *old, size_t n) {
+    void *p;
+    budget_charge((uint64_t)n);
+    p = realloc(old, n ? n : 1);
+    if (!p) die("out of memory");
+    return p;
+}
+
+static char *budget_strdup(const char *s) {
+    size_t n = strlen(s) + 1;
+    char *p = budget_malloc(n);
+    memcpy(p, s, n);
+    return p;
 }
 
 /* Check the operands before adding them. Offsets remain uint64_t until
@@ -81,10 +136,26 @@ enum {
     SHT_SYMTAB   = 2,
     SHT_STRTAB   = 3,
     SHT_RELA     = 4,
+    SHT_HASH     = 5,
+    SHT_DYNAMIC  = 6,
     SHT_NOTE     = 7,
     SHT_NOBITS   = 8,
     SHT_REL      = 9,
+    SHT_SHLIB    = 10,
     SHT_DYNSYM   = 11,
+    SHT_INIT_ARRAY = 14,
+    SHT_FINI_ARRAY = 15,
+    SHT_PREINIT_ARRAY = 16,
+    SHT_RELR     = 19,
+    SHT_ANDROID_REL = 0x60000001,
+    SHT_ANDROID_RELA = 0x60000002,
+    SHT_ANDROID_RELR = 0x6fffff00,
+    SHT_GNU_HASH = 0x6ffffff6,
+    SHT_GNU_LIBLIST = 0x6ffffff7,
+    SHT_CHECKSUM = 0x6ffffff8,
+    SHT_GNU_VERDEF = 0x6ffffffd,
+    SHT_GNU_VERNEED = 0x6ffffffe,
+    SHT_GNU_VERSYM = 0x6fffffff,
     SYM_ENTSZ    = 24,
     RELA_ENTSZ   = 24,
     REL_ENTSZ    = 16
@@ -241,15 +312,23 @@ static void validate_tables(void) {
 static void load(const char *path) {
     free(g_secs); g_secs = NULL; g_nsecs = 0;
     free(g_buf); g_buf = NULL; g_len = 0;
+    /* Bound the artifact before opening or allocating it. stat follows a
+     * symlink to a regular file, which remains a valid inspection input. */
+    struct stat st;
+    if (stat(path, &st) != 0) die("cannot open input");
+    if (!S_ISREG(st.st_mode)) die("input is not a regular file");
+    if (st.st_size < 0 || (uintmax_t)st.st_size > ELFTOOL_FILE_MAX)
+        die("ELF inspection file exceeds 64 MiB limit");
     FILE *f = fopen(path, "rb");
     if (!f) die("cannot open input");
     if (fseek(f, 0, SEEK_END) != 0) { fclose(f); die("cannot seek input"); }
     long sz = ftell(f);
-    if (sz < 0x40 || (uintmax_t)sz > SIZE_MAX || fseek(f, 0, SEEK_SET) != 0) {
+    if (sz < 0x40 || (uintmax_t)sz > ELFTOOL_FILE_MAX ||
+        (uintmax_t)sz > SIZE_MAX || fseek(f, 0, SEEK_SET) != 0) {
         fclose(f); die("not a readable ELF64 object (too small or too large)");
     }
     g_len = (size_t)sz;
-    g_buf = malloc(g_len);
+    g_buf = budget_malloc(g_len);
     if (!g_buf) { fclose(f); die("out of memory"); }
     int read_bad = fread(g_buf, 1, g_len, f) != g_len || ferror(f);
     if (fclose(f) != 0) read_bad = 1;
@@ -291,7 +370,7 @@ static void load(const char *path) {
     uint64_t str_off  = rd64(shoff + (uint64_t)shstrndx * shentsize + SH_OFFSET);
     uint64_t str_size = rd64(shoff + (uint64_t)shstrndx * shentsize + SH_SIZE);
 
-    g_secs = calloc(g_nsecs, sizeof(Sec));
+    g_secs = budget_calloc(g_nsecs, sizeof(Sec));
     if (!g_secs) die("out of memory");
     for (uint16_t i = 0; i < g_nsecs; i++) {
         uint64_t b = shoff + (uint64_t)i * shentsize;
@@ -432,11 +511,7 @@ typedef struct {
 static int cmp_dsec_name(const void *a, const void *b);
 
 static char *dstrdup(const char *s) {
-    size_t n = strlen(s) + 1;
-    char *p = malloc(n);
-    if (!p) die("out of memory");
-    memcpy(p, s, n);
-    return p;
+    return budget_strdup(s);
 }
 
 /* Never truncate a name in a comparison or fingerprint. Escape separators
@@ -445,8 +520,7 @@ static char *norm_name(const char *s) {
     static const char hex[] = "0123456789abcdef";
     size_t len = strlen(s);
     if (len > (SIZE_MAX - 1) / 4) die("ELF name too large");
-    char *out = malloc(len * 4 + 1), *p = out;
-    if (!out) die("out of memory");
+    char *out = budget_malloc(len * 4 + 1), *p = out;
     while (*s) {
         unsigned char c = (unsigned char)*s++;
         if (c > 0x20 && c < 0x7f && c != '\\') *p++ = (char)c;
@@ -462,6 +536,7 @@ static char *format_line(const char *fmt, ...) {
     int len = vsnprintf(NULL, 0, fmt, ap);
     va_end(ap);
     if (len < 0 || (uintmax_t)len >= SIZE_MAX) die("comparison line too large");
+    budget_charge((uint64_t)len + 1);
     char *out = malloc((size_t)len + 1);
     if (!out) die("out of memory");
     va_start(ap, fmt);
@@ -475,7 +550,7 @@ static void append_line(char ***lines, size_t *count, size_t *cap, char *line) {
     if (*count == *cap) {
         if (*cap > SIZE_MAX / sizeof(char *) / 2) die("too many comparison records");
         size_t next = *cap ? *cap * 2 : 64;
-        char **p = realloc(*lines, next * sizeof(char *));
+        char **p = budget_realloc(*lines, next * sizeof(char *));
         if (!p) die("out of memory");
         *lines = p; *cap = next;
     }
@@ -500,7 +575,7 @@ static void snap_take(const char *path, Snap *sn) {
     sn->header[3] = rd32(0x30);
     sn->header[4] = rd64(0x18);
     sn->nsecs = 0;
-    sn->secs  = calloc(g_nsecs ? g_nsecs : 1, sizeof(DSec));
+    sn->secs  = budget_calloc(g_nsecs ? g_nsecs : 1, sizeof(DSec));
     if (!sn->secs) die("out of memory");
     for (uint16_t i = 0; i < g_nsecs; i++) {
         if (g_secs[i].type == SHT_NULL) continue;
@@ -516,7 +591,7 @@ static void snap_take(const char *path, Snap *sn) {
             !is_reloc(&g_secs[i]) && g_secs[i].type != 8 /*NOBITS*/ &&
             g_secs[i].size > 0) {
             require_span(g_secs[i].off, g_secs[i].size, "section out of file");
-            d->bytes = malloc(g_secs[i].size);
+            d->bytes = budget_malloc(g_secs[i].size);
             if (!d->bytes) die("out of memory");
             memcpy(d->bytes, g_buf + g_secs[i].off, g_secs[i].size);
         }
@@ -528,7 +603,7 @@ static void snap_take(const char *path, Snap *sn) {
 
     /* normalized symbols */
     size_t cap = 64; sn->nsyms = 0;
-    sn->syms = malloc(cap * sizeof(char *));
+    sn->syms = budget_malloc(cap * sizeof(char *));
     if (!sn->syms) die("out of memory");
     for (uint16_t i = 0; i < g_nsecs; i++) {
         if (g_secs[i].type != SHT_SYMTAB) continue;
@@ -557,7 +632,7 @@ static void snap_take(const char *path, Snap *sn) {
 
     /* normalized relocations */
     cap = 64; sn->nrelocs = 0;
-    sn->relocs = malloc(cap * sizeof(char *));
+    sn->relocs = budget_malloc(cap * sizeof(char *));
     if (!sn->relocs) die("out of memory");
     for (uint16_t i = 0; i < g_nsecs; i++) {
         if (!is_reloc(&g_secs[i])) continue;
@@ -888,7 +963,8 @@ static int cmd_digest(const char *path) {
 /* --------------------------------------------------------------- audit --
  * Institutional invariants from ADR-000 checked on every object:
  *   A1  relocatable ET_REL (a sovereign build links its own world)
- *   A2  zero dynamic-linking machinery (.dynsym/.dynamic/.interp/PLT/GOT)
+ *   A2  zero dynamic-linking machinery (no loader program headers,
+ *       dynamic/PLT/GOT/version metadata, or loader relocation sections)
  *   A3  W^X: no section both writable and executable
  *   A4  every non-NOBITS section lies inside the file, and none overlap
  *   A5  every symbol references a valid section (or ABS/UND)
@@ -897,6 +973,44 @@ static int cmd_digest(const char *path) {
  * resolved by the sovereign linker), never as failure.
  * Exit: 0 all invariants hold, 1 violation.
  */
+
+static int starts_with(const char *s, const char *prefix) {
+    return !strncmp(s, prefix, strlen(prefix));
+}
+
+/* Section types that only have meaning to a program loader or dynamic linker.
+ * They remain inspectable by the other commands; A2 rejects them in ET_REL. */
+static int loader_section_type(uint32_t type) {
+    switch (type) {
+        case SHT_HASH: case SHT_DYNAMIC: case SHT_SHLIB: case SHT_DYNSYM:
+        case SHT_INIT_ARRAY: case SHT_FINI_ARRAY: case SHT_PREINIT_ARRAY:
+        case SHT_RELR:
+        case SHT_ANDROID_REL: case SHT_ANDROID_RELA: case SHT_ANDROID_RELR:
+        case SHT_GNU_HASH: case SHT_GNU_LIBLIST: case SHT_CHECKSUM:
+        case SHT_GNU_VERDEF: case SHT_GNU_VERNEED: case SHT_GNU_VERSYM:
+            return 1;
+        default:
+            return 0;
+    }
+}
+
+/* Name fallback for loader metadata whose type was made generic, and for the
+ * PLT/GOT/version/relocation families that share no single section type. */
+static int loader_section_name(const char *name) {
+    static const char *exact[] = { ".hash", ".jcr", NULL };
+    static const char *family[] = {
+        ".dyn", ".plt", ".got", ".interp", ".gnu.hash", ".gnu.version",
+        ".rel.dyn", ".rela.dyn", ".relr.", ".rel.plt", ".rela.plt",
+        ".rel.iplt", ".rela.iplt", ".rel.got", ".rela.got",
+        ".iplt", ".igot", ".init_array", ".fini_array", ".preinit_array",
+        ".ctors", ".dtors", NULL
+    };
+    for (int i = 0; exact[i]; i++)
+        if (!strcmp(name, exact[i])) return 1;
+    for (int i = 0; family[i]; i++)
+        if (starts_with(name, family[i])) return 1;
+    return 0;
+}
 
 static int cmd_audit(void) {
     int fails = 0;
@@ -907,22 +1021,38 @@ static int cmd_audit(void) {
         fails++;
     }
 
-    /* A2: sovereignty — no dynamic machinery by name or type */
-    static const char *banned[] = {
-        ".dynsym", ".dynstr", ".dynamic", ".interp",
-        ".plt", ".got", ".got.plt", ".hash", ".gnu.hash", NULL
-    };
+    /* A2: sovereignty — no loader metadata or dynamic-linking machinery.
+     * ET_REL never needs a program-header table; reject it before inspecting
+     * section names so PT_INTERP/PT_DYNAMIC cannot bypass the section view. */
+    if (rd16(0x38) != 0) {
+        printf("AUDIT FAIL A2: loader-facing program-header table present\n");
+        fails++;
+    }
     for (uint16_t i = 0; i < g_nsecs; i++) {
-        for (int b = 0; banned[b]; b++)
-            if (!strcmp(g_secs[i].name, banned[b])) {
-                printf("AUDIT FAIL A2: dynamic section %s present\n",
-                       g_secs[i].name);
+        Sec *s = &g_secs[i];
+        if (loader_section_name(s->name)) {
+            printf("AUDIT FAIL A2: loader-facing section %s present\n", s->name);
+            fails++;
+        }
+        if (loader_section_type(s->type)) {
+            printf("AUDIT FAIL A2: section %s has loader-facing type %u\n",
+                   s->name, s->type);
+            fails++;
+        }
+        if (is_reloc(s)) {
+            /* Ordinary ET_REL relocation sections are non-allocated and
+             * linked to .symtab; SHF_ALLOC or a .dynsym link makes them
+             * loader-facing relocation metadata. */
+            if (s->flags & 0x2) {
+                printf("AUDIT FAIL A2: relocation section %s is SHF_ALLOC\n",
+                       s->name);
                 fails++;
             }
-        if (g_secs[i].type == 6 /*DYNAMIC*/ || g_secs[i].type == 11 /*DYNSYM*/) {
-            printf("AUDIT FAIL A2: section %s has dynamic type %u\n",
-                   g_secs[i].name, g_secs[i].type);
-            fails++;
+            if (s->link < g_nsecs && g_secs[s->link].type == SHT_DYNSYM) {
+                printf("AUDIT FAIL A2: relocation section %s links to .dynsym\n",
+                       s->name);
+                fails++;
+            }
         }
     }
 
@@ -1077,8 +1207,6 @@ static int cmd_notes(void) {
  * stage produced is exactly the tool the next stage ran).
  * Author: F E R M I ∞ H A R T. */
 #include "sign.h"
-#include <sys/stat.h>
-#include <unistd.h>
 
 #define ATTEST_ARTIFACT_MAX ((uint64_t)1 << 30)
 #define ATTEST_SOURCE_MAX ((uint64_t)16 * 1024 * 1024)
@@ -1468,16 +1596,16 @@ static int attest_one(const char *path,int strict,const uint8_t *prev_out,
     sha256_final(&s, calc);
     if (memcmp(calc, mh, 32)) { printf("ATTEST FAIL %s: merkle_node_id inconsistent\n", path); fails++; }
 
-    /* 2. Recompute source/output hashes from disk when present. */
+    /* 2. Recompute source/output hashes. A recorded digest never substitutes
+     * for the claimed artifact: an unreadable, non-regular, oversized or
+     * read-failing file is a failure in every verification mode. */
     uint8_t fh[32];
     if (attest_sha_file_limit(src_path,ATTEST_SOURCE_MAX,fh)) {
         if (memcmp(fh, sh, 32)) { printf("ATTEST FAIL %s: source hash mismatch (%s)\n", path, src_path); fails++; }
-    } else if (strict) { printf("ATTEST FAIL %s: source missing (%s)\n", path, src_path); fails++; }
-    else printf("ATTEST NOTE %s: source not on disk, recorded hash only (%s)\n", path, src_path);
+    } else { printf("ATTEST FAIL %s: source missing (%s)\n", path, src_path); fails++; }
     if (attest_sha_file(out_path, fh)) {
         if (memcmp(fh, oh, 32)) { printf("ATTEST FAIL %s: output hash mismatch (%s)\n", path, out_path); fails++; }
-    } else if (strict) { printf("ATTEST FAIL %s: output missing (%s)\n", path, out_path); fails++; }
-    else printf("ATTEST NOTE %s: output not on disk, recorded hash only (%s)\n", path, out_path);
+    } else { printf("ATTEST FAIL %s: output missing (%s)\n", path, out_path); fails++; }
 
     /* 3. Chain custody: previous stage's output must be this stage's tool. */
     if (prev_out) {

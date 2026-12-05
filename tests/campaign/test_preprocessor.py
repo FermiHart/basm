@@ -36,14 +36,19 @@ def main():
               "tests": []}
     sentinel = b"previous artifact must remain intact\n"
 
-    def case(name, source, expected=None, diagnostic=None, files=None, profile="public", prepare=None):
+    def case(name, source, expected=None, diagnostic=None, files=None, profile="public", prepare=None,
+             source_subdir=None, run_cwd=None):
         folder = output / name
         folder.mkdir(exist_ok=True)
         for filename, content in (files or {}).items():
-            (folder / filename).write_bytes(content)
+            target = folder / filename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
         if prepare:
             prepare(folder)
-        source_file = folder / "input.basm"
+        source_dir = folder / source_subdir if source_subdir else folder
+        source_dir.mkdir(parents=True, exist_ok=True)
+        source_file = source_dir / "input.basm"
         source_file.write_bytes(source.encode() if isinstance(source, str) else source)
         result_file = folder / "output.bin"
         result_file.write_bytes(sentinel)
@@ -51,9 +56,11 @@ def main():
         if profile:
             argv += ["--target-profile", profile]
         argv.append(str(source_file))
+        cwd = folder / run_cwd if run_cwd else folder
+        cwd.mkdir(parents=True, exist_ok=True)
         began = time.perf_counter()
         try:
-            result = subprocess.run(argv, cwd=folder, capture_output=True, timeout=20)
+            result = subprocess.run(argv, cwd=cwd, capture_output=True, timeout=20)
             elapsed = time.perf_counter() - began
             stderr = result.stderr.decode(errors="replace")
             actual = result_file.read_bytes() if result_file.exists() else b""
@@ -101,6 +108,17 @@ def main():
     case("structure_zero_and_expression", "struc S\n.zero resq 0\n.a resw 1+2\n.b resq 1\nendstruc\n" + data("dq S.zero,S.a,S.b,S_size\n"), qword(0, 0, 6, 14))
     case("rep_expression", data("%define N 2\n%rep N+1\ndb 7\n%endrep\n"), b"\x07" * 3)
     case("include_shared_definition", '%include "values.inc"\n' + data("db N\n"), b"\x03", files={"values.inc": b"%define N 3\n"})
+    case("source_dir_precedes_cwd_for_include_and_incbin",
+         '%include "dep.inc"\nincbin "blob.bin"\n',
+         b"\x01S",
+         files={
+             "source/dep.inc": b"db 1\n",
+             "cwd/dep.inc": b"db 2\n",
+             "source/blob.bin": b"S",
+             "cwd/blob.bin": b"C",
+         },
+         source_subdir="source",
+         run_cwd="cwd")
     case("incbin_snapshot_bytes", data('incbin "blob.bin",1,3\n'), b"bcd", files={"blob.bin": b"abcdef"})
     case("function_missing_close", data("%define F(a,b) a+b\ndb F(1,2\n"), diagnostic="unterminated macro argument")
     case("function_missing_argument", data("%define F(a,b) a+b\ndb F(1)\n"), diagnostic="argument count mismatch")
@@ -124,6 +142,20 @@ def main():
     case("ifidn_extra_argument", "%ifidn one,two,three\ndb 1\n%endif\n", diagnostic="too many macro arguments")
     case("duplicate_else", "%if 1\n%else\n%else\n%endif\n", diagnostic="duplicate %else")
     case("elif_after_else", "%if 1\n%else\n%elif 0\n%endif\n", diagnostic="%elif after %else")
+    case("conditional_dead_parent_skips_expression",
+         data("%if 0\n%if 0\n%elif (bad\n%else\ndb 1\n%endif\n%else\ndb 2\n%endif\n"),
+         b"\x02")
+    case("conditional_nested_inactive_parent",
+         data("%if 0\n%if 1\n%else\ndb 1\n%endif\n%else\ndb 2\n%endif\n"),
+         b"\x02")
+    case("conditional_macro_deferred_parent",
+         "%macro M 0\n%if 0\n%if 1\n%else\ndb 1\n%endif\n%else\ndb 2\n%endif\n%endmacro\n" +
+         data("M\n"),
+         b"\x02")
+    case("conditional_rep_deferred_parent",
+         "%rep 1\n%if 0\n%if 1\n%else\ndb 1\n%endif\n%else\ndb 2\n%endif\n%endrep\n" +
+         data(""),
+         b"\x02")
     case("endif_trailing_tokens", "%if 1\n%endif extra\n", diagnostic="takes no arguments")
     case("undef_trailing_tokens", "%undef N junk\n", diagnostic="takes one identifier")
     case("include_trailing_tokens", '%include "a.inc" junk\n', diagnostic="takes one filename", files={"a.inc": b"db 1\n"})

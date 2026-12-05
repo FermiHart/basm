@@ -53,7 +53,13 @@ static void parse_mem(const char *tok, Mem *out) {
     if (buf[0] != '[') die2("expected memory operand", tok);
     char *p = buf+1; char *end = strchr(p, ']');
     if (!end) die2("unterminated memory operand", tok);
-    if (prefetch && end[1]) die("prefetcht0: trailing memory operand text");
+    /* The complete operand must be consumed: accepting a valid prefix while
+     * silently ignoring a suffix would let reviewed source describe different
+     * bytes from those emitted. Comments remain legal after the bracket. */
+    char *tail = end + 1;
+    while (char_in(*tail, " \t\r\n")) tail++;
+    if (*tail && *tail != ';') die2("trailing text after memory operand", tok);
+    if (prefetch && *tail) die("prefetcht0: trailing memory operand text");
     *end = 0;
     while (*p==' ') p++;
     int force_abs = 0;
@@ -240,6 +246,33 @@ static int scale_bits(int s){ switch(s){case 1:return 0;case 2:return 1;case 4:r
 
 /* N02: one emission path owns the field width, absolute relocation type,
  * signed addend and flat-binary resolution for every displacement shape. */
+static void check_mem_disp(const Mem *m, int width) {
+    long d=m->disp;
+    if (width==2) {
+        /* Compatibility 16-bit fields accept either canonical sign form. */
+        if (d < -32768L || d > 65535L)
+            die("16-bit memory displacement out of range");
+    } else if (m->abs32s) {
+        /* A 64-bit effective address sign-extends its disp32 field. */
+        if (d < -2147483648L || d > 2147483647L)
+            die("64-bit memory displacement out of signed 32-bit range");
+    } else if (d < -2147483648L || d > 4294967295L) {
+        /* A 32-bit effective address is modular; accept the canonical signed
+         * and unsigned representatives, never a value that silently loses
+         * high bits. */
+        die("32-bit memory displacement out of canonical range");
+    }
+}
+static long mem_addr_add(long a, long b) {
+    if ((b>0 && a>BASM_LONG_MAX-b) || (b<0 && a<BASM_LONG_MIN-b))
+        die("memory address arithmetic overflow");
+    return a+b;
+}
+static long mem_addr_sub(long a, long b) {
+    if ((b<0 && a>BASM_LONG_MAX+b) || (b>0 && a<BASM_LONG_MIN+b))
+        die("memory address arithmetic overflow");
+    return a-b;
+}
 static void emit_mem_disp(Mem *m, int width) {
     if (m->disp_has_sym==1 && strcmp(g_fmt,"bin")) {
         int at=cur_off();
@@ -259,6 +292,7 @@ static void emit_mem_disp(Mem *m, int width) {
         if (m->disp_has_sym && m->disp_sym_sec==SEC_NONE &&
             (g_pass==2 || m->disp_sym_glob))
             die("external symbol requires ELF64 output");
+        check_mem_disp(m,width);
         if (width==2) emit16((uint32_t)m->disp); else emit32((uint32_t)m->disp);
     }
 }
@@ -272,7 +306,10 @@ static void encode_mem(int regfield, Mem *m, int trailing_imm) {
         Sym *s = sym_find(m->sym);
         long extra = m->has_disp ? m->disp : 0;
         if (s && s->defined && s->section == g_cur) {
-            long rel = (long)s->offset + extra - (long)(disp_off + 4 + trailing_imm);
+            long end=mem_addr_add((long)disp_off,4L+(long)trailing_imm);
+            long rel=mem_addr_sub(mem_addr_add((long)s->offset,extra),end);
+            if (rel < -2147483648L || rel > 2147483647L)
+                die("RIP-relative displacement out of signed 32-bit range");
             if (g_bounded_sse) sse_disp32(rel);
             emit32((uint32_t)rel);
             return;
@@ -489,7 +526,7 @@ static void enc_mov(const char *dst, const char *src) {
                /* BUG-06: Use short form A1 for mov eax, [disp32] in 32-bit mode */
         if (rd->size==4 && rd->num==0 && m.no_base && !m.has_index && g_bits==32) {
             emit(0xa1);
-            emit32((uint32_t)m.disp);
+            emit_mem_disp(&m,4);
             return;
         }
         if (rd->size==1)      { emit_rex(0,rr,rx,rb,rd->rex_req); emit(0x8a); }
@@ -503,7 +540,7 @@ static void enc_mov(const char *dst, const char *src) {
                /* BUG-04: Use short form A2 for mov [disp32], al in 32-bit mode */
         if (rs->size==1 && rs->num==0 && m.no_base && !m.has_index && g_bits==32) {
             emit(0xa2);
-            emit32((uint32_t)m.disp);
+            emit_mem_disp(&m,4);
             return;
         }
         if (rs->size==1)      { emit_rex(0,rr,rx,rb,rs->rex_req); emit(0x88); }
@@ -597,6 +634,20 @@ static void enc_mov(const char *dst, const char *src) {
     die("unsupported mov form");
 }
 
+/* Reject register encodings that have no architectural meaning in the current
+ * BITS mode. Without REX, r8-r15, 64-bit registers and SPL/BPL/SIL/DIL would
+ * silently alias the legacy encodings selected by their low three bits. */
+static void reg_require_mode(const Reg *r, const char *what) {
+    if (g_bits != 64 && (r->size == 8 || r->num >= 8 || r->rex_req))
+        die2("register requires BITS 64 for this operand", what);
+}
+
+/* One unprefixed register operand with legal separator placement. */
+static void require_one_register_operand(const char *what) {
+    if (g_ntok != 2 || g_token_trailing_comma || g_tok_precomma[0] || g_tok_precomma[1])
+        die2("instruction requires one comma-free register operand", what);
+}
+
 /* mov <size> [mem], imm  (size keyword present) */
 static void enc_mov_mem_imm(const char *szkw, const char *memtok, const char *immtok) {
     Mem m; parse_mem(memtok, &m);
@@ -624,20 +675,34 @@ static void enc_mov_mem_imm(const char *szkw, const char *memtok, const char *im
 }
 
 static void enc_lea(const char *dst, const char *src) {
+    if (g_ntok != 3 || g_token_trailing_comma || g_tok_precomma[0] ||
+        g_tok_precomma[1] || !g_tok_precomma[2])
+        die("lea needs two comma-separated operands");
     const Reg *rd = reg_find(dst);
-    if (!rd || !is_mem(src)) die("unsupported lea form");
+    if (!rd || rd->size == 1 || !is_mem(src)) die("unsupported lea form");
+    reg_require_mode(rd, dst);
     Mem m; parse_mem(src, &m); int rr=(rd->num>=8),rx,rb; mem_begin(&m,&rx,&rb);
+    if (rd->size==2) emit_opsize(16); else if (rd->size==4) emit_opsize(32);
     emit_rex(rd->size==8,rr,rx,rb,0); emit(0x8d); encode_mem(rd->num, &m,0);
 }
 
 /* movsxd r64, r/m32  (4c 63 /r) */
 static void enc_movsxd(const char *dst, const char *src) {
+    if (g_ntok != 3 || g_token_trailing_comma || g_tok_precomma[0] ||
+        g_tok_precomma[1] || !g_tok_precomma[2])
+        die("movsxd needs two comma-separated operands");
+    if (g_bits != 64) die("movsxd requires BITS 64");
     const Reg *rd=reg_find(dst), *rs=reg_find(src);
-    if (!rd) die("movsxd dst not reg");
-    if (rs) { emit_rex(1,(rd->num>=8),0,(rs->num>=8),0); emit(0x63); emit_modrm(3,rd->num,rs->num); return; }
+    if (!rd || rd->size != 8) die("movsxd destination must be r64");
+    reg_require_mode(rd, dst);
+    if (rs) {
+        if (rs->size != 4) die("movsxd source must be r/m32");
+        reg_require_mode(rs, src);
+        emit_rex(1,(rd->num>=8),0,(rs->num>=8),0); emit(0x63); emit_modrm(3,rd->num,rs->num); return;
+    }
     if (is_mem(src)) { Mem m; parse_mem(src, &m); int rx,rb; mem_begin(&m,&rx,&rb);
         emit_rex(1,(rd->num>=8),rx,rb,0); emit(0x63); encode_mem(rd->num, &m,0); return; }
-    die("movsxd src");
+    die("movsxd source must be r/m32");
 }
 
 /* N05: NASM 3.02's legacy MOVSX/MOVZX forms include same-width forms
@@ -905,38 +970,60 @@ static void enc_shift(int ext, const char *dst, const char *src) {
     if(!one)emit_arithmetic_immediate(1,&imm);
 }
 
-/* inc/dec : reg (FF /0, /1) or  <size> [mem] */
+/* inc/dec : reg (FE/FF /0, /1) or  <size> [mem] */
 static void enc_incdec(int ext, int ntok) {
-    if (ntok==2) { /* inc reg */
+    (void)ntok;
+    if (g_ntok == 2 && !g_token_trailing_comma && !g_tok_precomma[0] && !g_tok_precomma[1]) {
         const Reg *rd=reg_find(g_tok[1]); if(!rd) die("inc/dec reg");
-        /* BUG-01: In BITS 16/32, use short form (0x40+rd for inc, 0x48+rd for dec) */
-        if (g_bits != 64 && rd->size != 1 && rd->num < 8) {
+        reg_require_mode(rd, g_tok[1]);
+        /* In 16/32-bit modes the compact 40+rd/48+rd forms remain valid;
+         * a 16-bit operand still needs the mode-dependent 0x66 prefix. */
+        if (g_bits != 64 && rd->size != 1) {
+            if (rd->size==2) emit_opsize(16); else if (rd->size==4) emit_opsize(32);
             emit((ext == 0 ? 0x40 : 0x48) + rd->num);
             return;
         }
-        emit_rex(rd->size==8,0,0,(rd->num>=8),0); emit(rd->size==1?0xfe:0xff); emit_modrm(3,ext,rd->num); return;
+        if (rd->size==2) emit_opsize(16); else if (rd->size==4) emit_opsize(32);
+        emit_rex(rd->size==8,0,0,(rd->num>=8),rd->size==1 && rd->rex_req);
+        emit(rd->size==1?0xfe:0xff); emit_modrm(3,ext,rd->num); return;
     }
+    if (g_ntok != 3 || g_token_trailing_comma || g_tok_precomma[0] ||
+        g_tok_precomma[1] || g_tok_precomma[2])
+        die("inc/dec memory form requires a size and one operand");
     /* inc <size> [mem] : 3 tokens (mnemonic, size, [mem]) */
-    const char *szkw=g_tok[1]; Mem m; parse_mem(g_tok[2], &m); int rx,rb; mem_begin(&m,&rx,&rb);
+    const char *szkw=g_tok[1];
+    if ((strcmp(szkw,"byte") && strcmp(szkw,"word") &&
+         strcmp(szkw,"dword") && strcmp(szkw,"qword")) || !is_mem(g_tok[2]))
+        die("inc/dec memory form requires a size and memory operand");
+    if (!strcmp(szkw,"qword") && g_bits != 64) die("inc/dec qword requires BITS 64");
+    Mem m; parse_mem(g_tok[2], &m); int rx,rb; mem_begin(&m,&rx,&rb);
     if (!strcmp(szkw,"byte")) { emit_rex(0,0,rx,rb,0); emit(0xfe); }
-    else if (!strcmp(szkw,"word")) { emit(0x66); emit_rex(0,0,rx,rb,0); emit(0xff); }
-    else if (!strcmp(szkw,"dword")) { emit_rex(0,0,rx,rb,0); emit(0xff); }
-    else if (!strcmp(szkw,"qword")) { emit_rex(1,0,rx,rb,0); emit(0xff); }
-    else die2("inc/dec size", szkw);
+    else if (!strcmp(szkw,"word")) { emit_opsize(16); emit_rex(0,0,rx,rb,0); emit(0xff); }
+    else if (!strcmp(szkw,"dword")) { emit_opsize(32); emit_rex(0,0,rx,rb,0); emit(0xff); }
+    else { emit_rex(1,0,rx,rb,0); emit(0xff); }
     encode_mem(ext, &m, 0);
 }
 
-/* neg/mul/imul1/div : F7 /3 neg, /4 mul, /5 imul, /6 div, /7 idiv */
+/* neg/mul/imul1/div : F6/F7 /3 neg, /4 mul, /5 imul, /6 div, /7 idiv */
 static void enc_unary_grp3(int ext, const char *r) {
+    require_one_register_operand("group-three operation");
     const Reg *rd=reg_find(r); if(!rd) die("grp3 needs reg");
-    emit_rex(rd->size==8,0,0,(rd->num>=8),0); emit(0xf7); emit_modrm(3,ext,rd->num);
+    reg_require_mode(rd, r);
+    if (rd->size==2) emit_opsize(16); else if (rd->size==4) emit_opsize(32);
+    emit_rex(rd->size==8,0,0,(rd->num>=8),rd->size==1 && rd->rex_req);
+    emit(rd->size==1?0xf6:0xf7); emit_modrm(3,ext,rd->num);
 }
 /* imul r, r/m  (two-operand 0F AF /r) — also handles imul r, [mem] */
 static void enc_imul2(const char *dst, const char *src) {
     const Reg *rd=reg_find(dst); if(!rd) die("imul2 dst");
+    if (rd->size==1) die("imul destination must be r16/r32/r64");
+    reg_require_mode(rd, dst);
     const Reg *rs=reg_find(src);
     if (rs) {
-        /* reg, reg */
+        /* reg, reg: 0F AF requires equal non-byte operand widths. */
+        if (rs->size != rd->size) die("imul operand widths must match");
+        reg_require_mode(rs, src);
+        if (rd->size==2) emit_opsize(16); else if (rd->size==4) emit_opsize(32);
         emit_rex(rd->size==8,(rd->num>=8),0,(rs->num>=8),0); emit(0x0f); emit(0xaf);
         emit_modrm(3,rd->num,rs->num);
         return;
@@ -944,7 +1031,8 @@ static void enc_imul2(const char *dst, const char *src) {
     /* reg, [mem] — 0F AF /r with r/m = mem */
     if (is_mem(src)) {
         Mem m; parse_mem(src, &m); int rx,rb; mem_begin(&m,&rx,&rb);
-       emit_rex(rd->size==8,(rd->num>=8),rx,rb,0); emit(0x0f); emit(0xaf);
+        if (rd->size==2) emit_opsize(16); else if (rd->size==4) emit_opsize(32);
+        emit_rex(rd->size==8,(rd->num>=8),rx,rb,0); emit(0x0f); emit(0xaf);
         encode_mem(rd->num, &m, 0);
         return;
     }
@@ -987,6 +1075,15 @@ static void enc_call(const char *t) {
         add_reloc_named(cur_off(), q, -4);
         emit32(0);
     }
+}
+
+/* Control-transfer signatures are validated before an operand pointer is
+ * dereferenced; a missing target must fail closed, not read a NULL token. */
+static void enc_call_dispatch(void) {
+    if (g_ntok != 2 || g_token_trailing_comma || g_tok_precomma[0] || g_tok_precomma[1])
+        die("call requires one comma-free target");
+    if (!g_tok[1]) die("call requires a target");
+    enc_call(g_tok[1]);
 }
 
 /* INV-538: SETcc r8: REX must precede 0F 9X+cond /0 (ModRM.reg=0, rm=reg). The codegen emits
@@ -1179,6 +1276,13 @@ static void enc_loop(const char *target) {
     emit(0xe2); emit((uint8_t)disp);
 }
 
+static void enc_loop_dispatch(void) {
+    if (g_ntok != 2 || g_token_trailing_comma || g_tok_precomma[0] || g_tok_precomma[1])
+        die("loop requires one comma-free target");
+    if (!g_tok[1]) die("loop requires a target");
+    enc_loop(g_tok[1]);
+}
+
 /* After a sizing pass, decide branch sizes from the just-recorded consistent
  * layout. Target offset is re-read from the Sym NOW (every label holds this
  * pass's offset), so forward and backward branches use the SAME layout. A
@@ -1239,9 +1343,20 @@ static void enc_alu_dispatch(int ext) {
 }
 
 static int branch_force_arg(int *target_index) {
-    if (g_ntok > 2 && !strcmp(g_tok[1],"short")) { *target_index=2; return 0; }
-    if (g_ntok > 2 && !strcmp(g_tok[1],"near"))  { *target_index=2; return 1; }
-    *target_index=1; return -1;
+    if (g_ntok < 2 || !g_tok[1]) die("branch requires a target");
+    if (g_token_trailing_comma || g_tok_precomma[0] || g_tok_precomma[1])
+        die("branch target must be comma-free");
+    if (g_ntok == 2) {
+        if (!strcmp(g_tok[1],"short") || !strcmp(g_tok[1],"near"))
+            die("branch requires a target after short/near");
+        *target_index=1; return -1;
+    }
+    if (g_ntok == 3 && !g_tok_precomma[2]) {
+        if (!strcmp(g_tok[1],"short")) { *target_index=2; return 0; }
+        if (!strcmp(g_tok[1],"near"))  { *target_index=2; return 1; }
+    }
+    die("branch takes one target with optional short/near");
+    return -1;
 }
 
 /* INV-586: share operand dispatch rather than spilling it for every Jcc. */
@@ -1759,12 +1874,26 @@ static void enc_prefetcht0_dispatch(void) {
 static void enc_jmp_dispatch(void) {
     int has_colon=0; for(int k=1;k<g_ntok;k++) if(strchr(g_tok[k],':')){has_colon=1;break;}
     if (g_ntok>2 && (has_colon || is_size_kw(g_tok[1]))) {
+        /* Far expressions are the only multi-token JMP form. Require every
+         * separator to be clean and the complete expression to fit the
+         * encoder's buffer; truncating it would assemble different bytes. */
+        if (g_token_trailing_comma || g_tok_precomma[0]) die("far jump expression must be comma-free");
         char j[256]; size_t jl=0; j[0]=0;
-        for (int k=1;k<g_ntok;k++){ size_t tl=strlen(g_tok[k]);
-            if (jl+tl<sizeof(j)-1){ memcpy(j+jl,g_tok[k],tl); jl+=tl; j[jl]=0; }
-            if (k==1 && is_size_kw(g_tok[k]) && jl<sizeof(j)-1){ j[jl++]=' '; j[jl]=0; } }
+        for (int k=1;k<g_ntok;k++){
+            if (g_tok_precomma[k]) die("far jump expression must be comma-free");
+            size_t tl=strlen(g_tok[k]);
+            if (jl+tl>=sizeof(j)-1) die("far jump expression too long");
+            memcpy(j+jl,g_tok[k],tl); jl+=tl; j[jl]=0;
+            if (k==1 && is_size_kw(g_tok[k])){
+                if (jl>=sizeof(j)-1) die("far jump expression too long");
+                j[jl++]=' '; j[jl]=0;
+            }
+        }
+        if (!jl) die("jmp requires a target");
         enc_jmp(j,-1);
-    } else { int ti; int force=branch_force_arg(&ti); enc_jmp(g_tok[ti],force); }
+    } else {
+        int ti; int force=branch_force_arg(&ti); enc_jmp(g_tok[ti],force);
+    }
 }
 
 static void enc_imul_dispatch(void) {
@@ -1775,6 +1904,7 @@ static void enc_imul_dispatch(void) {
         else if (is_mem(g_tok[2])) enc_imul2(g_tok[1],g_tok[2]);
         else {
             const Reg*rd=reg_find(g_tok[1]); if(!rd || rd->size==1)die("imul immediate needs r16/r32/r64");
+            reg_require_mode(rd, g_tok[1]);
             ImmediateExpr imm; parse_immediate(g_tok[2],&imm);
             if(rd->size==2)emit_opsize(16); else if(rd->size==4)emit_opsize(32);
             emit_rex(rd->size==8,(rd->num>=8),0,(rd->num>=8),0);
@@ -2112,7 +2242,7 @@ static void do_instruction_body(void) {
     break;
     case INSN_call:
     {
-        enc_call(g_tok[1]);
+        enc_call_dispatch();
     }
     break;
     case INSN_dec:
@@ -2245,7 +2375,7 @@ static void do_instruction_body(void) {
     break;
     case INSN_loop:
     {
-        enc_loop(g_tok[1]);
+        enc_loop_dispatch();
     }
     break;
     case INSN_lea:

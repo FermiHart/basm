@@ -889,7 +889,7 @@ static int publish_basm_attestation(const char *attest_path,const char *src_path
  * silently. Deterministic: hashes and tables only, no time/PID/paths beyond
  * the already-recorded source identity. */
 #define EXEC_PROOF_MAGIC 0x54494E50u
-#define EXEC_PROOF_VERSION 1u
+#define EXEC_PROOF_VERSION 2u
 #define EXEC_PROOF_NOTETYPE 0x54494E41u
 #define EXEC_PROOF_NAME "TinaLinux"
 #define EXEC_PROOF_MAXSEC 24
@@ -950,11 +950,12 @@ typedef struct {
     uint32_t nsec;
     ProofSecEntry sec[EXEC_PROOF_MAXSEC];
     uint8_t sec_hash[EXEC_PROOF_MAXSEC][32];
+    uint8_t object_sha256[32];
     uint8_t pubkey[32], sig[64];
 } ExecProofDesc;
 typedef struct { uint32_t namesz, descsz, type; char name[12]; } ProofNoteHead;
 static ExecProofDesc g_proof_desc;
-static int build_exec_proof_note(uint8_t *out, size_t cap){
+static int build_exec_proof_note(uint8_t *out, size_t cap, const uint8_t object_sha256[32], int reuse_descriptor){
     int nsec=g_nsecorder;
     if (nsec<0 || nsec>EXEC_PROOF_MAXSEC) die("exec proof: too many sections");
     /* Entries beyond nsec are never written here; they stay BSS-fresh zeros
@@ -963,6 +964,7 @@ static int build_exec_proof_note(uint8_t *out, size_t cap){
     ExecProofDesc *d=&g_proof_desc;
     /* No bulk memset: every byte read below is written explicitly first, so
      * Bear emits stores instead of a 1.4 KiB zero loop. */
+    if (!reuse_descriptor) {
     d->magic=EXEC_PROOF_MAGIC; d->version=EXEC_PROOF_VERSION;
     if (!g_attestation_source_ready) die("exec proof: source snapshot missing");
     memcpy(d->src_sha256,g_attestation_source,32);
@@ -982,7 +984,10 @@ static int build_exec_proof_note(uint8_t *out, size_t cap){
         if (sec_has_content(sec)) hash_section_bytes(sec,&sc);
         basm_sha_final(&sc,d->sec_hash[i]);
     }
+    }
     memset(d->pubkey,0,32); memset(d->sig,0,64);
+    if (object_sha256) memcpy(d->object_sha256,object_sha256,32);
+    else memset(d->object_sha256,0,32);
     if (g_exec_proof_signed){
         /* Publisher key first: the digest covers the final bytes, pub
          * included (sig field still zero here). Sign-what-you-ship. */
@@ -1001,4 +1006,34 @@ static int build_exec_proof_note(uint8_t *out, size_t cap){
     memcpy(h.name,EXEC_PROOF_NAME,9); memset(h.name+9,0,3);
     memcpy(out,&h,sizeof(h)); memcpy(out+sizeof(h),d,(size_t)dlen);
     return (int)(sizeof(h)+(size_t)dlen);
+}
+
+/* Commit to the complete ELF object with the .note.TinaProof payload zeroed,
+ * then install the signed note. The output stream is the still-owned temporary
+ * object file, so hashing and replacement never reopen a shared pathname. */
+static void basm_exec_proof_commit_file(FILE *stream, uint64_t proof_off, int proof_len){
+    uint8_t object_digest[32], hashbuf[512];
+    if (proof_len<=0) die("exec proof too large");
+    if (fflush(stream)!=0) die("write error");
+    if (fseek(stream,0,SEEK_END)!=0) die("cannot seek completed output");
+    long object_end=ftell(stream);
+    if (object_end<0 || (uint64_t)object_end < proof_off+(uint64_t)proof_len)
+        die("invalid completed output size");
+    if (fseek(stream,0,SEEK_SET)!=0) die("cannot seek completed output");
+    basm_sha_ctx object_hash;
+    basm_sha_init(&object_hash);
+    long remaining=object_end;
+    while (remaining>0) {
+        size_t want=remaining>(long)sizeof(hashbuf)?sizeof(hashbuf):(size_t)remaining;
+        size_t got=fread(hashbuf,1,want,stream);
+        if (!got) die("cannot hash completed output");
+        basm_sha_update(&object_hash,hashbuf,got);
+        remaining-=(long)got;
+    }
+    basm_sha_final(&object_hash,object_digest);
+    if (build_exec_proof_note(g_proof_buf,EXEC_PROOF_BUFSZ,object_digest,1)!=proof_len)
+        die("exec proof size changed");
+    if (fseek(stream,(long)proof_off,SEEK_SET)!=0) die("cannot seek exec proof");
+    if (fwrite(g_proof_buf,1,(size_t)proof_len,stream)!=(size_t)proof_len) die("write error");
+    if (fflush(stream)!=0) die("write error");
 }
