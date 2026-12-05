@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "final-candidate.json": "a7b314cb83aae36eab76c901b3a22581d9b42528e2de5e0c7c5f738d4f1f3335",
+    "gate-checks.json": "efadfed0f1274f1787f887f5c1c29d13a5751017ef8120d35c7f0776e3ed3a5e",
+    "qualification.json": "04446e722eae064161bc200408a2c6086c584a4a5cb1641daa9a6712dcb1f102",
+    "review.json": "3dc077c6d477f85a746310112fd266e40c7762d64adb76790fd97abdfa8a59f0"
+  },
+  "binaries": {
+    "basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "basm_compat": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+    "elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
+  },
+  "candidate_revision": "7dc6fab1e1ad73edb08ae5e8ab04c9d6bcaa6549",
+  "remote_publication": false,
+  "roadmap": "COMPLETE",
+  "schema": "basm-final-revision-v1",
+  "source": {
+    "commit": "7dc6fab1e1ad73edb08ae5e8ab04c9d6bcaa6549",
+    "source_files": 709,
+    "worktree_dirty": false
+  }
+}
