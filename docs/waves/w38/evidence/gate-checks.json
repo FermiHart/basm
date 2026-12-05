@@ -5,15 +5,15 @@
   "scope": "local standalone host qualification; no Beyond guest claim",
   "binaries": {
     "/home/ec2-user/work/basm/build/host/basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
-    "/home/ec2-user/work/basm/build/host/basm-compat": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
+    "/home/ec2-user/work/basm/build/host/basm-compat": "993f596a255849c8a487743893cbe9d99b205fff6db7cb786ecdc3998fb7e0e6",
     "/home/ec2-user/work/basm/build/host/elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
   },
   "tested_snapshots": {
-    "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
-    "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm-compat": "03cf11487ead64f4f71e1b5447c2a19ce78cc2db3f4995d7a85ebe368b0020de",
-    "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
+    "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm-compat": "993f596a255849c8a487743893cbe9d99b205fff6db7cb786ecdc3998fb7e0e6",
+    "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/elftool": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467"
   },
-  "evidence": "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r",
+  "evidence": "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3",
   "suites": [
     {
       "name": "isa-generated",
@@ -33,7 +33,7 @@
         "tests/subset_spec_test.sh"
       ],
       "returncode": 0,
-      "seconds": 0.024,
+      "seconds": 0.021,
       "status": "PASS"
     },
     {
@@ -42,12 +42,12 @@
         "/usr/bin/python3.11",
         "tests/standalone/test_cli.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm",
         "--compat",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm-compat"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm-compat"
       ],
       "returncode": 0,
-      "seconds": 0.395,
+      "seconds": 0.384,
       "status": "PASS"
     },
     {
@@ -56,14 +56,14 @@
         "/usr/bin/python3.11",
         "tests/standalone/test_data_sections.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm",
         "--nasm",
         "/usr/bin/nasm",
         "--output-dir",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/data-sections"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/data-sections"
       ],
       "returncode": 0,
-      "seconds": 0.167,
+      "seconds": 0.166,
       "status": "PASS"
     },
     {
@@ -72,14 +72,14 @@
         "/usr/bin/python3.11",
         "tests/standalone/test_names.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm",
         "--nasm",
         "/usr/bin/nasm",
         "--output-dir",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/name-boundaries"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/name-boundaries"
       ],
       "returncode": 0,
-      "seconds": 0.091,
+      "seconds": 0.093,
       "status": "PASS"
     },
     {
@@ -88,12 +88,12 @@
         "/usr/bin/python3.11",
         "tests/campaign/test_inputs.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm",
         "--json-out",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/inputs.json"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/inputs.json"
       ],
       "returncode": 0,
-      "seconds": 0.163,
+      "seconds": 0.168,
       "status": "PASS"
     },
     {
@@ -103,7 +103,7 @@
         "tests/campaign/test_portable_paths.py"
       ],
       "returncode": 0,
-      "seconds": 0.052,
+      "seconds": 0.054,
       "status": "PASS"
     },
     {
@@ -113,7 +113,7 @@
         "tests/campaign/test_portable_closure.py"
       ],
       "returncode": 0,
-      "seconds": 0.306,
+      "seconds": 0.298,
       "status": "PASS"
     },
     {
@@ -123,7 +123,7 @@
         "tests/campaign/test_portable_verify.py"
       ],
       "returncode": 0,
-      "seconds": 0.131,
+      "seconds": 0.128,
       "status": "PASS"
     },
     {
@@ -133,7 +133,7 @@
         "tests/campaign/test_portable_transport.py"
       ],
       "returncode": 0,
-      "seconds": 0.699,
+      "seconds": 0.655,
       "status": "PASS"
     },
     {
@@ -143,7 +143,7 @@
         "tests/campaign/test_portable_migration.py"
       ],
       "returncode": 0,
-      "seconds": 0.124,
+      "seconds": 0.088,
       "status": "PASS"
     },
     {
@@ -153,7 +153,7 @@
         "tests/campaign/test_portable_negative.py"
       ],
       "returncode": 0,
-      "seconds": 0.286,
+      "seconds": 0.224,
       "status": "PASS"
     },
     {
@@ -163,7 +163,7 @@
         "tests/campaign/test_portable_checkpoint.py"
       ],
       "returncode": 0,
-      "seconds": 0.63,
+      "seconds": 0.477,
       "status": "PASS"
     },
     {
@@ -173,7 +173,7 @@
         "tests/campaign/test_portable_anchors.py"
       ],
       "returncode": 0,
-      "seconds": 0.168,
+      "seconds": 0.119,
       "status": "PASS"
     },
     {
@@ -183,7 +183,7 @@
         "tests/campaign/test_portable_policy.py"
       ],
       "returncode": 0,
-      "seconds": 0.232,
+      "seconds": 0.153,
       "status": "PASS"
     },
     {
@@ -193,7 +193,7 @@
         "tests/campaign/test_portable_lifecycle.py"
       ],
       "returncode": 0,
-      "seconds": 0.314,
+      "seconds": 0.225,
       "status": "PASS"
     },
     {
@@ -203,7 +203,7 @@
         "tests/campaign/test_portable_evaluator.py"
       ],
       "returncode": 0,
-      "seconds": 0.334,
+      "seconds": 0.327,
       "status": "PASS"
     },
     {
@@ -213,7 +213,7 @@
         "tests/campaign/test_publisher_policy.py"
       ],
       "returncode": 0,
-      "seconds": 0.526,
+      "seconds": 0.523,
       "status": "PASS"
     },
     {
@@ -223,7 +223,7 @@
         "tests/campaign/test_portable_freshness.py"
       ],
       "returncode": 0,
-      "seconds": 2.398,
+      "seconds": 2.394,
       "status": "PASS"
     },
     {
@@ -233,7 +233,7 @@
         "tests/campaign/test_trust_negative.py"
       ],
       "returncode": 0,
-      "seconds": 0.919,
+      "seconds": 0.928,
       "status": "PASS"
     },
     {
@@ -243,7 +243,7 @@
         "tests/campaign/test_product_flow.py"
       ],
       "returncode": 0,
-      "seconds": 0.299,
+      "seconds": 0.3,
       "status": "PASS"
     },
     {
@@ -263,7 +263,7 @@
         "tests/campaign/test_link_closure.py"
       ],
       "returncode": 0,
-      "seconds": 0.912,
+      "seconds": 1.116,
       "status": "PASS"
     },
     {
@@ -273,7 +273,7 @@
         "tests/campaign/test_executable_evidence.py"
       ],
       "returncode": 0,
-      "seconds": 1.051,
+      "seconds": 0.859,
       "status": "PASS"
     },
     {
@@ -283,7 +283,7 @@
         "tests/campaign/test_post_link.py"
       ],
       "returncode": 0,
-      "seconds": 0.671,
+      "seconds": 0.658,
       "status": "PASS"
     },
     {
@@ -293,7 +293,7 @@
         "tests/campaign/test_final_contract.py"
       ],
       "returncode": 0,
-      "seconds": 0.816,
+      "seconds": 0.812,
       "status": "PASS"
     },
     {
@@ -303,7 +303,7 @@
         "tests/campaign/test_capsule_contract.py"
       ],
       "returncode": 0,
-      "seconds": 0.619,
+      "seconds": 0.609,
       "status": "PASS"
     },
     {
@@ -313,7 +313,7 @@
         "tests/campaign/test_capsule_package.py"
       ],
       "returncode": 0,
-      "seconds": 1.232,
+      "seconds": 1.063,
       "status": "PASS"
     },
     {
@@ -323,7 +323,7 @@
         "tests/campaign/test_chain_verify.py"
       ],
       "returncode": 0,
-      "seconds": 1.671,
+      "seconds": 1.774,
       "status": "PASS"
     },
     {
@@ -333,7 +333,7 @@
         "tests/campaign/test_capsule_consume.py"
       ],
       "returncode": 0,
-      "seconds": 1.108,
+      "seconds": 0.812,
       "status": "PASS"
     },
     {
@@ -343,7 +343,7 @@
         "tests/campaign/test_chain_checkpoint.py"
       ],
       "returncode": 0,
-      "seconds": 1.192,
+      "seconds": 1.276,
       "status": "PASS"
     },
     {
@@ -353,7 +353,7 @@
         "tests/campaign/test_integration_matrix.py"
       ],
       "returncode": 0,
-      "seconds": 3.91,
+      "seconds": 3.757,
       "status": "PASS"
     },
     {
@@ -363,7 +363,7 @@
         "tests/campaign/test_hostile_boundaries.py"
       ],
       "returncode": 0,
-      "seconds": 13.496,
+      "seconds": 18.078,
       "status": "PASS"
     },
     {
@@ -373,7 +373,7 @@
         "tests/campaign/test_resource_profile.py"
       ],
       "returncode": 0,
-      "seconds": 3.24,
+      "seconds": 4.036,
       "status": "PASS"
     },
     {
@@ -383,7 +383,7 @@
         "tests/campaign/test_io_recovery.py"
       ],
       "returncode": 0,
-      "seconds": 21.273,
+      "seconds": 23.886,
       "status": "PASS"
     },
     {
@@ -393,7 +393,7 @@
         "tests/campaign/test_privacy_audit.py"
       ],
       "returncode": 0,
-      "seconds": 1.454,
+      "seconds": 1.128,
       "status": "PASS"
     },
     {
@@ -403,7 +403,7 @@
         "tests/campaign/test_ux_check.py"
       ],
       "returncode": 0,
-      "seconds": 0.719,
+      "seconds": 0.728,
       "status": "PASS"
     },
     {
@@ -413,7 +413,7 @@
         "tests/campaign/test_reproduce_package.py"
       ],
       "returncode": 0,
-      "seconds": 115.984,
+      "seconds": 79.404,
       "status": "PASS"
     },
     {
@@ -423,7 +423,7 @@
         "tests/campaign/test_qualification.py"
       ],
       "returncode": 0,
-      "seconds": 67.604,
+      "seconds": 40.299,
       "status": "PASS"
     },
     {
@@ -433,7 +433,7 @@
         "tests/campaign/test_review_candidate.py"
       ],
       "returncode": 0,
-      "seconds": 119.612,
+      "seconds": 109.115,
       "status": "PASS"
     },
     {
@@ -443,7 +443,7 @@
         "tests/campaign/test_final_checkpoint.py"
       ],
       "returncode": 0,
-      "seconds": 0.796,
+      "seconds": 0.799,
       "status": "PASS"
     },
     {
@@ -453,7 +453,7 @@
         "tests/campaign/test_portable_receipts.py"
       ],
       "returncode": 0,
-      "seconds": 0.857,
+      "seconds": 0.692,
       "status": "PASS"
     },
     {
@@ -462,12 +462,12 @@
         "/usr/bin/python3.11",
         "tests/campaign/test_encoder_modes.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm-compat",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm-compat",
         "--json-out",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/encoder-modes.json"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/encoder-modes.json"
       ],
       "returncode": 0,
-      "seconds": 0.157,
+      "seconds": 0.19,
       "status": "PASS"
     },
     {
@@ -476,12 +476,12 @@
         "/usr/bin/python3.11",
         "tests/campaign/test_preprocessor.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm-compat",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm-compat",
         "--output-dir",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/preprocessor"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/preprocessor"
       ],
       "returncode": 0,
-      "seconds": 0.298,
+      "seconds": 0.337,
       "status": "PASS"
     },
     {
@@ -490,10 +490,10 @@
         "/usr/bin/python3.11",
         "tests/campaign/test_writer.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm"
       ],
       "returncode": 0,
-      "seconds": 0.118,
+      "seconds": 0.132,
       "status": "PASS"
     },
     {
@@ -502,10 +502,10 @@
         "/usr/bin/python3.11",
         "tests/campaign/test_main.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm"
       ],
       "returncode": 0,
-      "seconds": 0.935,
+      "seconds": 1.076,
       "status": "PASS"
     },
     {
@@ -513,10 +513,10 @@
       "command": [
         "/usr/bin/python3.11",
         "tests/atomic_publish_test.py",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm"
       ],
       "returncode": 0,
-      "seconds": 0.984,
+      "seconds": 0.986,
       "status": "PASS"
     },
     {
@@ -525,16 +525,16 @@
         "/usr/bin/python3.11",
         "tests/campaign/test_trust.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm-compat",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm-compat",
         "--elftool",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/elftool",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/elftool",
         "--json",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/trust.json",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/trust.json",
         "--work-dir",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/trust-cases"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/trust-cases"
       ],
       "returncode": 0,
-      "seconds": 0.776,
+      "seconds": 0.708,
       "status": "PASS"
     },
     {
@@ -543,10 +543,10 @@
         "/usr/bin/python3.11",
         "tests/campaign/test_exec_proof.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm-compat"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm-compat"
       ],
       "returncode": 0,
-      "seconds": 0.056,
+      "seconds": 0.043,
       "status": "PASS"
     },
     {
@@ -556,7 +556,7 @@
         "tests/layout_stability_test.sh"
       ],
       "returncode": 0,
-      "seconds": 0.027,
+      "seconds": 0.018,
       "status": "PASS"
     },
     {
@@ -566,7 +566,7 @@
         "tests/intent_encoding_test.sh"
       ],
       "returncode": 0,
-      "seconds": 0.085,
+      "seconds": 0.051,
       "status": "PASS"
     },
     {
@@ -576,7 +576,7 @@
         "tests/intent_trace_test.sh"
       ],
       "returncode": 0,
-      "seconds": 0.113,
+      "seconds": 0.057,
       "status": "PASS"
     },
     {
@@ -586,7 +586,7 @@
         "tests/intent_cfg_test.sh"
       ],
       "returncode": 0,
-      "seconds": 0.114,
+      "seconds": 0.067,
       "status": "PASS"
     },
     {
@@ -595,18 +595,18 @@
         "/usr/bin/python3.11",
         "tests/standalone/test_differential.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm",
         "--elftool",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/elftool",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/elftool",
         "--seed",
         "1",
         "--count",
         "250",
         "--output-dir",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/fuzz-1"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/fuzz-1"
       ],
       "returncode": 0,
-      "seconds": 0.861,
+      "seconds": 0.813,
       "status": "PASS"
     },
     {
@@ -615,28 +615,28 @@
         "/usr/bin/python3.11",
         "tests/standalone/test_differential.py",
         "--basm",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm",
         "--elftool",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/elftool",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/elftool",
         "--seed",
         "11",
         "--count",
         "250",
         "--output-dir",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/fuzz-11"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/fuzz-11"
       ],
       "returncode": 0,
-      "seconds": 0.777,
+      "seconds": 0.776,
       "status": "PASS"
     },
     {
       "name": "flat-example",
       "command": [
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm",
         "-f",
         "bin",
         "-o",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bytes.bin",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bytes.bin",
         "examples/bytes.basm"
       ],
       "returncode": 0,
@@ -646,11 +646,11 @@
     {
       "name": "hello-assemble",
       "command": [
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/bin/basm",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/bin/basm",
         "-f",
         "elf64",
         "-o",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/hello.o",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/hello.o",
         "examples/hello_linux_x86_64.basm"
       ],
       "returncode": 0,
@@ -662,8 +662,8 @@
       "command": [
         "ld",
         "-o",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/hello",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/hello.o"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/hello",
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/hello.o"
       ],
       "returncode": 0,
       "seconds": 0.002,
@@ -675,10 +675,10 @@
         "/usr/bin/python3.11",
         "-c",
         "import subprocess,sys; r=subprocess.run([sys.argv[1]],capture_output=True,timeout=5); assert r.returncode==0 and r.stdout==b\"Hello from BearBasm!\\n\", (r.returncode,r.stdout,r.stderr)",
-        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-nn6uww2r/hello"
+        "/home/ec2-user/work/recovery-tmp/w38-evidence/work/checks-n608u0e3/hello"
       ],
       "returncode": 0,
-      "seconds": 0.021,
+      "seconds": 0.024,
       "status": "PASS"
     },
     {
@@ -688,7 +688,7 @@
         "tests/standalone/test_packaging.py"
       ],
       "returncode": 0,
-      "seconds": 0.341,
+      "seconds": 0.446,
       "status": "PASS"
     }
   ],

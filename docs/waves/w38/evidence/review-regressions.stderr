@@ -7,6 +7,6 @@ test_06_fifo_manifest_is_rejected_without_opening (__main__.ReviewRegressions.te
 test_07_signature_and_output_claim_share_one_snapshot (__main__.ReviewRegressions.test_07_signature_and_output_claim_share_one_snapshot) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.436s
+Ran 7 tests in 0.453s
 
 OK

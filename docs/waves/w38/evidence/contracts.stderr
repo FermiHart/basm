@@ -32,6 +32,6 @@ test_undeclared_clobber_is_rejected (__main__.Contracts.test_undeclared_clobber_
 test_unknown_memory_rsp_call_and_privileged_instructions (__main__.Contracts.test_unknown_memory_rsp_call_and_privileged_instructions) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 0.362s
+Ran 32 tests in 0.581s
 
 OK
