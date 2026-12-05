@@ -190,6 +190,18 @@ def main():
             command('elftool-tool-anchor-mismatch', [elftool, 'attest', '--tool',
                     src, proof], 1)
 
+        # Recorded digests are not a substitute for the claimed artifacts,
+        # even in default (non-strict) verification mode.
+        if elftool:
+            saved_source = src.read_bytes()
+            src.unlink()
+            command('elftool-default-missing-source', [elftool, 'attest', proof], 1)
+            src.write_bytes(saved_source)
+            saved_object = obj.read_bytes()
+            obj.unlink()
+            command('elftool-default-missing-output', [elftool, 'attest', proof], 1)
+            obj.write_bytes(saved_object)
+
         oversized = work / 'oversized.proof'
         with oversized.open('wb') as f:
             f.truncate(16 * 1024 * 1024 + 1)
