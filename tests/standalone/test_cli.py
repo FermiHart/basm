@@ -230,6 +230,20 @@ class CliContract(unittest.TestCase):
         self.refuses("-o", "out.o", "source.basm")
         self.assertEqual((self.directory / "out.o").read_bytes(), b"previous successful artifact")
 
+    @unittest.skipUnless(Path("/dev/full").exists(), "requires POSIX /dev/full")
+    def test_explain_stdout_failure_preserves_previous_output(self):
+        output = self.directory / "out.o"
+        output.write_bytes(b"previous successful artifact")
+        with open("/dev/full", "wb") as sink:
+            result = subprocess.run(
+                [str(self.binary), "--target-profile", "public", "--explain",
+                 "-f", "elf64", "-o", str(output), "source.basm"],
+                cwd=self.directory, stdout=sink, stderr=subprocess.PIPE, timeout=10)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertGreater(result.returncode, 0)
+        self.assertEqual(output.read_bytes(), b"previous successful artifact")
+        self.assertFalse(list(self.directory.glob("out.o.tmp.*")))
+
     def test_explicit_profiles_remain_available_only_in_their_build(self):
         result = self.succeeds("--target-profile", "public", "--capabilities")
         manifest = json.loads(result.stdout)

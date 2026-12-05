@@ -226,12 +226,12 @@ def validate_exec_note(data, tool, source, signer):
     if len(payload) < 24:
         raise ValueError("truncated proof note")
     namesz, descsz, kind = struct.unpack_from("<III", payload)
-    if (namesz, descsz, kind) != (12, 2288, 0x54494e41) or len(payload) != 24 + descsz:
-        raise ValueError("unsupported exec proof v1 representation")
+    if (namesz, descsz, kind) != (12, 2320, 0x54494e41) or len(payload) != 24 + descsz:
+        raise ValueError("unsupported exec proof v2 representation")
     if payload[12:24] != b"TinaLinux\x00\x00\x00":
         raise ValueError("incorrect proof note name")
     desc = payload[24:]
-    if struct.unpack_from("<II", desc) != (0x54494e50, 1):
+    if struct.unpack_from("<II", desc) != (0x54494e50, 2):
         raise ValueError("incorrect exec proof framing")
     if desc[8:40] != hashlib.sha256(source.read_bytes()).digest() or desc[40:72] != hashlib.sha256(tool.read_bytes()).digest():
         raise ValueError("exec proof does not bind tool/source")
@@ -260,11 +260,13 @@ def validate_exec_note(data, tool, source, signer):
                      if name not in (".note.TinaProof", ".symtab", ".strtab", ".shstrtab") and section["type"] != 4}
     if declared != content_names:
         raise ValueError("exec proof does not cover every source section")
-    if desc[2192:2224].hex() != signer:
+    if desc[2224:2256].hex() != signer:
         raise ValueError("exec proof signer differs from requested sidecar signer")
     normalized = bytearray(data)
     normalized[note["offset"]:note["offset"]+note["size"]] = b"\x00" * note["size"]
-    return bytes(normalized), desc[2192:2224].hex(), hashlib.sha256(desc[:2224]).hexdigest(), desc[2224:2288].hex()
+    if desc[2192:2224] != hashlib.sha256(normalized).digest():
+        raise ValueError("exec proof whole-object commitment differs")
+    return bytes(normalized), desc[2224:2256].hex(), hashlib.sha256(desc[:2256]).hexdigest(), desc[2256:2320].hex()
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

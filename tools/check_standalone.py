@@ -107,6 +107,7 @@ def main():
     record('attestation-trust', [py, 'tests/campaign/test_trust.py', '--basm', compat,
                                 '--elftool', elftool, '--json', evidence / 'trust.json',
                                 '--work-dir', evidence / 'trust-cases'])
+    record('exec-proof-commitment', [py, 'tests/campaign/test_exec_proof.py', '--basm', compat])
     record('layout-stability', ['sh', 'tests/layout_stability_test.sh'])
     record('intent-encoding', ['sh', 'tests/intent_encoding_test.sh'])
     record('intent-trace', ['sh', 'tests/intent_trace_test.sh'], public=True)
