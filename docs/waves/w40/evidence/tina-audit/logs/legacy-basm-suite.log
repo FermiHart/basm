@@ -1,0 +1,19 @@
+TEST ifdef ... PASS
+TEST local_labels ... SKIP (nasm rejects subset extension)
+TEST test_istruc ... PASS
+TEST test_minimal_struct ... PASS
+TEST test_simple_struct ... SKIP (nasm rejects subset extension)
+TEST test_structures ... SKIP (nasm rejects subset extension)
+TEST variadic ... PASS
+TEST test_addressing ... SKIP (nasm rejects subset extension)
+TEST test_basic ... SKIP (nasm rejects subset extension)
+TEST test_bug07_movzx ... SKIP (nasm rejects subset extension)
+TEST test_bug08_lea ... SKIP (nasm rejects subset extension)
+TEST test_bug09_jmpfar ... SKIP (nasm rejects subset extension)
+TEST test_bug10_call ... SKIP (nasm rejects subset extension)
+TEST test_bug11_push ... SKIP (nasm rejects subset extension)
+TEST test_bug12_movmem ... SKIP (nasm rejects subset extension)
+TEST test_preproc ... SKIP (nasm rejects subset extension)
+TEST test_sec03_depth ... SKIP (nasm rejects subset extension)
+TEST test_warning_size ... SKIP (nasm rejects subset extension)
+TEST test_warning_unused ... SKIP (nasm rejects subset extension)

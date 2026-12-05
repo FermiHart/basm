@@ -1,0 +1,9 @@
+memset_64 rc=0
+memcpy_64 rc=0
+memmove_64 rc=0
+msr-reg rc=0
+clear_page_64 rc=0
+copy_mc_64 rc=0
+getuser rc=0
+putuser rc=0
+copy_user_uncached_64 rc=0

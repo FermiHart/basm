@@ -1,0 +1,5 @@
+PASS elftool diff
+PASS elftool digest
+elftool: symbol has bad section index
+PASS elftool audit
+PASS elftool notes

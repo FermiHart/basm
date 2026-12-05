@@ -1,0 +1,26 @@
+A evidence: /tmp/opencode/tina-batch10-A-hod_3lqb
+In file included from /home/ec2-user/work/tina-audit/kernel/arch/x86/include/asm/linkage.h:6,
+                 from /home/ec2-user/work/tina-audit/kernel/include/linux/linkage.h:8,
+                 from /home/ec2-user/work/tina-audit/kernel/include/linux/printk.h:8,
+                 from /home/ec2-user/work/tina-audit/kernel/arch/x86/lib/basm-batch10-A-test.c:5:
+/home/ec2-user/work/tina-audit/kernel/arch/x86/include/asm/ibt.h:77:1: warning: ‘nocf_check’ attribute ignored. Use ‘-fcf-protection’ option to enable it [-Wattributes]
+   77 | extern __noendbr u64 ibt_save(bool disable);
+      | ^~~~~~
+/home/ec2-user/work/tina-audit/kernel/arch/x86/include/asm/ibt.h:78:1: warning: ‘nocf_check’ attribute ignored. Use ‘-fcf-protection’ option to enable it [-Wattributes]
+   78 | extern __noendbr void ibt_restore(u64 save);
+      | ^~~~~~
+PASS memset (16, 1, 1, 1, 0, 0): native GAS/NASM differential host ABI
+PASS memcpy (16, 1, 1, 1, 0, 0): native GAS/NASM differential host ABI
+PASS memmove (16, 1, 1, 1, 0, 0): native GAS/NASM differential host ABI
+PASS memset (16, 0, 0, 0, 0, 0): native GAS/NASM differential host ABI
+PASS memcpy (16, 0, 0, 0, 0, 0): native GAS/NASM differential host ABI
+PASS memmove (16, 0, 0, 0, 0, 0): native GAS/NASM differential host ABI
+PASS memset (16, 0, 0, 0, 1, 0): native GAS/NASM differential host ABI
+PASS memcpy (16, 0, 0, 0, 1, 0): native GAS/NASM differential host ABI
+PASS memmove (16, 0, 0, 0, 1, 0): native GAS/NASM differential host ABI
+PASS memset (32, 1, 1, 1, 1, 0): native GAS/NASM differential host ABI
+PASS memcpy (32, 1, 1, 1, 1, 0): native GAS/NASM differential host ABI
+PASS memmove (32, 1, 1, 1, 1, 0): native GAS/NASM differential host ABI
+PASS memset (8, 1, 1, 1, 0, 0): native GAS/NASM differential host ABI
+PASS memcpy (8, 1, 1, 1, 0, 0): native GAS/NASM differential host ABI
+PASS memmove (8, 1, 1, 1, 0, 0): native GAS/NASM differential host ABI

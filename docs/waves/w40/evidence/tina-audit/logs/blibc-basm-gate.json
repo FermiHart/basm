@@ -1,0 +1,100 @@
+{
+  "schema": "tina.blibc-basm-leaf.v1",
+  "source_revision": "7347348ebb435374c1f62c0418a337f7146c6a93",
+  "assembler_sha256": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+  "assembler_provenance": "operator-reviewed digest only",
+  "driver_blob": "f1d268cad1a3d24daaa8642dde01f337fd2fb22a",
+  "host_tools": {
+    "/usr/bin/gcc": "8bffae62fd101725fa713a76b6a5d24efe1dea5d6ab24b902aa2e58e7976eaec",
+    "/usr/bin/readelf": "a15d88392ddd1cb3bf4ba99a933bf5e766caf2504d1c98616130deb594f43a8f"
+  },
+  "host_flags": [
+    "-march=x86-64",
+    "-mtune=generic",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-pie"
+  ],
+  "units": [
+    {
+      "native_blob": "271682b5be948d46b51daef8db4eb4a341a83057",
+      "hosted_blob": "16bfbfb999fe068dff2d0cee464710db9343c6ae",
+      "reference": {
+        "sha256": "b1fdece5197a404a67f41ae42147c5df8da5b36d84479f28cd630b9741016012",
+        "gnu_stack_note": true,
+        "symbols": {
+          "bear_setjmp": {
+            "type": "FUNC",
+            "visibility": "DEFAULT",
+            "size": 43
+          },
+          "bear_longjmp": {
+            "type": "FUNC",
+            "visibility": "DEFAULT",
+            "size": 44
+          }
+        }
+      },
+      "native": {
+        "sha256": "9f0126ff975f0718f480ecaa5f0982dc8ffa489719db056db7fbf4ac43459deb",
+        "gnu_stack_note": true,
+        "symbols": {
+          "bear_setjmp": {
+            "type": "NOTYPE",
+            "visibility": "DEFAULT",
+            "size": 0
+          },
+          "bear_longjmp": {
+            "type": "NOTYPE",
+            "visibility": "DEFAULT",
+            "size": 0
+          }
+        }
+      },
+      "differences": [
+        "bear_setjmp: type NOTYPE != FUNC",
+        "bear_setjmp: missing nonzero function size",
+        "bear_longjmp: type NOTYPE != FUNC",
+        "bear_longjmp: missing nonzero function size"
+      ]
+    },
+    {
+      "native_blob": "678e86c2fe3ec365dfacbfa70b1208e0121ebab5",
+      "hosted_blob": "9a55de838b78929451cd4e4bb4dedef6504717f5",
+      "reference": {
+        "sha256": "e8ffa5494a1f770da6c38de520ff49391b545ddecef57a6a52cf0ac2cef833e8",
+        "gnu_stack_note": true,
+        "symbols": {
+          "__bear_scope_ref_invoke": {
+            "type": "FUNC",
+            "visibility": "HIDDEN",
+            "size": 11
+          }
+        }
+      },
+      "native": {
+        "sha256": "7f43a95e4478a3fd3503ff0321e19d6ffac444c1d2062df4312905396b0d0db4",
+        "gnu_stack_note": true,
+        "symbols": {
+          "__bear_scope_ref_invoke": {
+            "type": "FUNC",
+            "visibility": "DEFAULT",
+            "size": 11
+          }
+        }
+      },
+      "differences": [
+        "__bear_scope_ref_invoke: visibility DEFAULT != HIDDEN"
+      ]
+    }
+  ],
+  "functional_oracle": true,
+  "metadata_parity": false,
+  "bear_qualified": false,
+  "basm_qualified": false,
+  "guest_qualified": false,
+  "executable_sha256": "8214dff3f1337b041ff98de23ff790bd05e1bf944c3e443e11d798c387fbbe28",
+  "oracle": "PASS hosted blibc ABI: 7 register roundtrips, 10 callbacks"
+}

@@ -1,0 +1,18 @@
+copy-page evidence: /tmp/opencode/tina-copy-page-qm8yiyav
+In file included from /home/ec2-user/work/tina-audit/kernel/arch/x86/include/asm/linkage.h:6,
+                 from /home/ec2-user/work/tina-audit/kernel/include/linux/linkage.h:8,
+                 from /home/ec2-user/work/tina-audit/kernel/include/linux/printk.h:8,
+                 from /home/ec2-user/work/tina-audit/kernel/arch/x86/lib/copy-page-basm-test.c:8:
+/home/ec2-user/work/tina-audit/kernel/arch/x86/include/asm/ibt.h:77:1: warning: ‘nocf_check’ attribute ignored. Use ‘-fcf-protection’ option to enable it [-Wattributes]
+   77 | extern __noendbr u64 ibt_save(bool disable);
+      | ^~~~~~
+/home/ec2-user/work/tina-audit/kernel/arch/x86/include/asm/ibt.h:78:1: warning: ‘nocf_check’ attribute ignored. Use ‘-fcf-protection’ option to enable it [-Wattributes]
+   78 | extern __noendbr void ibt_restore(u64 save);
+      | ^~~~~~
+PASS copy-page config=(16, 1, 1, 1, 0): NASM ELF, GAS instructions/exports, fallback/REP guarded ABI
+PASS copy-page config=(16, 0, 0, 0, 0): NASM ELF, GAS instructions/exports, fallback/REP guarded ABI
+PASS copy-page config=(16, 0, 0, 0, 1): NASM ELF, GAS instructions/exports, fallback/REP guarded ABI
+PASS copy-page config=(16, 0, 1, 0, 0): NASM ELF, GAS instructions/exports, fallback/REP guarded ABI
+PASS copy-page config=(32, 1, 1, 1, 1): NASM ELF, GAS instructions/exports, fallback/REP guarded ABI
+PASS copy-page config=(8, 1, 1, 1, 0): NASM ELF, GAS instructions/exports, fallback/REP guarded ABI
+PASS negative controls: 7 ELF corruptions, missing export, and callee-save mutant

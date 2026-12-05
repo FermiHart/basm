@@ -1,0 +1,8 @@
+irqflags evidence: /tmp/opencode/tina-irqflags-qw0glx1m
+PASS irqflags config=(16, 1, 1, 1, 0): bytes/extents/noinstr/exports, GAS+BASM flags/GPR ABI
+PASS irqflags config=(16, 0, 0, 0, 0): bytes/extents/noinstr/exports, GAS+BASM flags/GPR ABI
+PASS irqflags config=(16, 0, 0, 0, 1): bytes/extents/noinstr/exports, GAS+BASM flags/GPR ABI
+PASS irqflags config=(16, 0, 1, 0, 0): bytes/extents/noinstr/exports, GAS+BASM flags/GPR ABI
+PASS irqflags config=(32, 1, 1, 1, 1): bytes/extents/noinstr/exports, GAS+BASM flags/GPR ABI
+PASS irqflags config=(8, 1, 1, 1, 0): bytes/extents/noinstr/exports, GAS+BASM flags/GPR ABI
+PASS irqflags negative control: zero function size rejected

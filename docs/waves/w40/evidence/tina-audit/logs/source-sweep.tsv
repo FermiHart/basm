@@ -1,0 +1,300 @@
+public	0	./blibc/core/signal/sigreturn_x86_64.basm	
+public	0	./blibc/thread/clone_x86_64.basm	
+public	0	./blibc/core/pcd/pcd_doors_x86_64.basm	
+public	0	./blibc/core/setjmp/setjmp_x86_64.basm	
+public	0	./blibc/osif/linux/start.basm	
+beyond	0	./blibc/thread/clone_x86_64.basm	
+public	0	./blibc/osif/linux/syscall_x86_64.basm	
+beyond	0	./blibc/core/signal/sigreturn_x86_64.basm	
+beyond	0	./blibc/osif/linux/start.basm	
+beyond	0	./blibc/core/pcd/pcd_doors_x86_64.basm	
+beyond	0	./blibc/core/setjmp/setjmp_x86_64.basm	
+compat	0	./blibc/thread/clone_x86_64.basm	
+beyond	0	./blibc/osif/linux/syscall_x86_64.basm	
+compat	0	./blibc/osif/linux/start.basm	
+compat	0	./blibc/core/signal/sigreturn_x86_64.basm	
+compat	0	./blibc/core/setjmp/setjmp_x86_64.basm	
+compat	0	./blibc/core/pcd/pcd_doors_x86_64.basm	
+compat	0	./blibc/osif/linux/syscall_x86_64.basm	
+public	1	./kernel/arch/x86/crypto/nh-sse2-x86_64.basm	<stdin>:11: error: SSE requires a literal unsigned integer
+public	1	./kernel/arch/x86/entry/vdso/vdso-note.basm	./kernel/arch/x86/entry/vdso/vdso-note.basm:6: error: %error 'LINUX_VERSION_CODE must come from generated/uapi/linux/version.h'
+public	0	./blibc/thread/scoped_ref_x86_64.basm	
+beyond	1	./kernel/arch/x86/crypto/nh-sse2-x86_64.basm	<stdin>:11: error: SSE requires a literal unsigned integer
+public	1	./kernel/arch/x86/boot/compressed/kernel_info.basm	./kernel/arch/x86/boot/compressed/kernel_info.basm:5: error: %error 'SETUP_TYPE_MAX must come from arch/x86/include/uapi/asm/setup_data.h'
+beyond	1	./kernel/arch/x86/entry/vdso/vdso-note.basm	./kernel/arch/x86/entry/vdso/vdso-note.basm:6: error: %error 'LINUX_VERSION_CODE must come from generated/uapi/linux/version.h'
+beyond	0	./blibc/thread/scoped_ref_x86_64.basm	
+public	1	./kernel/arch/x86/entry/vdso/vgetrandom-chacha.basm	<stdin>:13: error: SSE requires a literal unsigned integer
+public	1	./kernel/arch/x86/entry/vsyscall/vsyscall_emu_64.basm	./kernel/arch/x86/entry/vsyscall/vsyscall_emu_64.basm:8: error: unknown symbol in expression 'CONFIG_X86_64'
+compat	1	./kernel/arch/x86/crypto/nh-sse2-x86_64.basm	<stdin>:11: error: SSE requires a literal unsigned integer
+beyond	1	./kernel/arch/x86/boot/compressed/kernel_info.basm	./kernel/arch/x86/boot/compressed/kernel_info.basm:5: error: %error 'SETUP_TYPE_MAX must come from arch/x86/include/uapi/asm/setup_data.h'
+compat	0	./blibc/thread/scoped_ref_x86_64.basm	
+beyond	1	./kernel/arch/x86/entry/vsyscall/vsyscall_emu_64.basm	./kernel/arch/x86/entry/vsyscall/vsyscall_emu_64.basm:8: error: unknown symbol in expression 'CONFIG_X86_64'
+compat	1	./kernel/arch/x86/entry/vdso/vdso-note.basm	./kernel/arch/x86/entry/vdso/vdso-note.basm:6: error: %error 'LINUX_VERSION_CODE must come from generated/uapi/linux/version.h'
+compat	1	./kernel/arch/x86/boot/compressed/kernel_info.basm	./kernel/arch/x86/boot/compressed/kernel_info.basm:5: error: %error 'SETUP_TYPE_MAX must come from arch/x86/include/uapi/asm/setup_data.h'
+beyond	1	./kernel/arch/x86/entry/vdso/vgetrandom-chacha.basm	<stdin>:13: error: SSE requires a literal unsigned integer
+compat	1	./kernel/arch/x86/entry/vsyscall/vsyscall_emu_64.basm	./kernel/arch/x86/entry/vsyscall/vsyscall_emu_64.basm:8: error: unknown symbol in expression 'CONFIG_X86_64'
+public	1	./kernel/arch/x86/kernel/acpi/madt_playdead.basm	./kernel/arch/x86/kernel/acpi/madt_playdead.basm:7: error: unknown symbol in expression 'CONFIG_X86_64'
+public	1	./kernel/arch/x86/kernel/ibt_selftest.basm	./kernel/arch/x86/kernel/ibt_selftest.basm:7: error: unknown symbol in expression 'CONFIG_X86_64'
+compat	1	./kernel/arch/x86/entry/vdso/vgetrandom-chacha.basm	<stdin>:13: error: SSE requires a literal unsigned integer
+beyond	1	./kernel/arch/x86/kernel/ibt_selftest.basm	./kernel/arch/x86/kernel/ibt_selftest.basm:7: error: unknown symbol in expression 'CONFIG_X86_64'
+public	1	./kernel/arch/x86/kernel/irqflags.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/clear_page_64.basm	<stdin>:7: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/kernel/irqflags.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/kernel/acpi/madt_playdead.basm	./kernel/arch/x86/kernel/acpi/madt_playdead.basm:7: error: unknown symbol in expression 'CONFIG_X86_64'
+compat	1	./kernel/arch/x86/kernel/ibt_selftest.basm	./kernel/arch/x86/kernel/ibt_selftest.basm:7: error: unknown symbol in expression 'CONFIG_X86_64'
+beyond	1	./kernel/arch/x86/lib/clear_page_64.basm	<stdin>:7: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/kernel/acpi/madt_playdead.basm	./kernel/arch/x86/kernel/acpi/madt_playdead.basm:7: error: unknown symbol in expression 'CONFIG_X86_64'
+public	1	./kernel/arch/x86/lib/cmpxchg16b_emu.basm	<stdin>:12: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/kernel/irqflags.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/copy_mc_64.basm	<stdin>:9: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/clear_page_64.basm	<stdin>:7: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/cmpxchg16b_emu.basm	<stdin>:12: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/copy_page_64.basm	<stdin>:9: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/copy_mc_64.basm	<stdin>:9: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/cmpxchg16b_emu.basm	<stdin>:12: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/copy_user_64.basm	<stdin>:11: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/copy_page_64.basm	<stdin>:9: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/csum-copy_64.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/copy_mc_64.basm	<stdin>:9: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/copy_user_uncached_64.basm	<stdin>:7: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/csum-copy_64.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/copy_page_64.basm	<stdin>:9: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/getuser.basm	<stdin>:15: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/getuser.basm	<stdin>:15: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/csum-copy_64.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/hweight.basm	<stdin>:11: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/copy_user_64.basm	<stdin>:11: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/copy_user_64.basm	<stdin>:11: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/hweight.basm	<stdin>:11: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/getuser.basm	<stdin>:15: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/copy_user_uncached_64.basm	<stdin>:7: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/memmove_64.basm	<stdin>:6: error: SSE requires a literal unsigned integer
+public	1	./kernel/arch/x86/lib/memcpy_64.basm	<stdin>:4: error: SSE requires a literal unsigned integer
+compat	1	./kernel/arch/x86/lib/hweight.basm	<stdin>:11: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/copy_user_uncached_64.basm	<stdin>:7: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/memcpy_64.basm	<stdin>:4: error: SSE requires a literal unsigned integer
+beyond	1	./kernel/arch/x86/lib/memmove_64.basm	<stdin>:6: error: SSE requires a literal unsigned integer
+compat	1	./kernel/arch/x86/lib/memcpy_64.basm	<stdin>:4: error: SSE requires a literal unsigned integer
+public	1	./kernel/arch/x86/lib/msr-reg.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+compat	1	./kernel/arch/x86/lib/memmove_64.basm	<stdin>:6: error: SSE requires a literal unsigned integer
+beyond	1	./kernel/arch/x86/lib/msr-reg.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/putuser.basm	<stdin>:14: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+public	1	./kernel/arch/x86/lib/memset_64.basm	<stdin>:4: error: SSE requires a literal unsigned integer
+public	0	./kernel/arch/x86/purgatory/entry64.basm	
+compat	1	./kernel/arch/x86/lib/msr-reg.basm	<stdin>:10: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/arch/x86/lib/memset_64.basm	<stdin>:4: error: SSE requires a literal unsigned integer
+beyond	1	./kernel/arch/x86/lib/putuser.basm	<stdin>:14: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	0	./kernel/arch/x86/purgatory/entry64.basm	
+compat	1	./kernel/arch/x86/lib/memset_64.basm	<stdin>:4: error: SSE requires a literal unsigned integer
+public	0	./kernel/arch/x86/um/setjmp_64.basm	
+public	1	./kernel/usr/initramfs_data.basm	<stdin>:7: error: cannot open dependency 'INITRAMFS_INCBIN'
+compat	0	./kernel/arch/x86/purgatory/entry64.basm	
+public	0	./kernel/arch/x86/purgatory/setup-x86_64.basm	
+beyond	0	./kernel/arch/x86/um/setjmp_64.basm	
+compat	1	./kernel/arch/x86/lib/putuser.basm	<stdin>:14: error: align needs positive power of two 'CONFIG_FUNCTION_ALIGNMENT'
+beyond	1	./kernel/usr/initramfs_data.basm	<stdin>:7: error: cannot open dependency 'INITRAMFS_INCBIN'
+beyond	0	./kernel/arch/x86/purgatory/setup-x86_64.basm	
+compat	0	./kernel/arch/x86/um/setjmp_64.basm	
+public	1	./ring0/arch/amd64/ap_trampoline.basm	<stdin>:30: error: target profile requires BITS 64
+compat	1	./kernel/usr/initramfs_data.basm	<stdin>:7: error: cannot open dependency 'INITRAMFS_INCBIN'
+compat	0	./kernel/arch/x86/purgatory/setup-x86_64.basm	
+beyond	1	./ring0/arch/amd64/ap_trampoline.basm	<stdin>:30: error: target profile requires BITS 64
+public	0	./ring0/arch/amd64/boot.basm	
+public	0	./ring0/arch/amd64/cpu_asm.basm	
+compat	0	./ring0/arch/amd64/ap_trampoline.basm	
+beyond	0	./ring0/arch/amd64/boot.basm	
+public	0	./ring0/arch/amd64/cpu_switch.basm	
+beyond	0	./ring0/arch/amd64/cpu_asm.basm	
+public	0	./ring0/arch/amd64/boot_uefi.basm	
+compat	0	./ring0/arch/amd64/cpu_asm.basm	
+compat	0	./ring0/arch/amd64/boot.basm	
+beyond	0	./ring0/arch/amd64/cpu_switch.basm	
+public	0	./ring0/arch/amd64/iobasm.basm	
+beyond	0	./ring0/arch/amd64/boot_uefi.basm	
+beyond	0	./ring0/arch/amd64/iobasm.basm	
+compat	0	./ring0/arch/amd64/cpu_switch.basm	
+compat	0	./ring0/arch/amd64/boot_uefi.basm	
+public	0	./ring0/arch/amd64/isr_stubs.basm	
+compat	0	./ring0/arch/amd64/iobasm.basm	
+public	0	./ring0/arch/amd64/sovereign_cpu.basm	
+public	0	./ring0/arch/amd64/usermode.basm	
+public	0	./surfaces/gaiola/gaiola_caps.basm	
+beyond	0	./ring0/arch/amd64/sovereign_cpu.basm	
+beyond	0	./ring0/arch/amd64/usermode.basm	
+beyond	0	./ring0/arch/amd64/isr_stubs.basm	
+beyond	0	./surfaces/gaiola/gaiola_caps.basm	
+compat	0	./ring0/arch/amd64/usermode.basm	
+public	0	./surfaces/fs/fstool_caps.basm	
+compat	0	./ring0/arch/amd64/sovereign_cpu.basm	
+compat	0	./surfaces/gaiola/gaiola_caps.basm	
+beyond	0	./surfaces/fs/fstool_caps.basm	
+public	0	./surfaces/immune0/immune0_caps.basm	
+compat	0	./surfaces/fs/fstool_caps.basm	
+beyond	0	./surfaces/immune0/immune0_caps.basm	
+public	0	./surfaces/init/crt0.basm	
+public	0	./surfaces/jash-probe/jash_probe_caps.basm	
+beyond	0	./surfaces/init/crt0.basm	
+compat	0	./surfaces/immune0/immune0_caps.basm	
+compat	0	./ring0/arch/amd64/isr_stubs.basm	
+public	0	./surfaces/init/bsys.basm	
+beyond	0	./surfaces/jash-probe/jash_probe_caps.basm	
+beyond	0	./surfaces/init/bsys.basm	
+compat	0	./surfaces/init/crt0.basm	
+compat	0	./surfaces/jash-probe/jash_probe_caps.basm	
+public	0	./surfaces/liveattest-probe/liveattest_probe_caps.basm	
+compat	0	./surfaces/init/bsys.basm	
+public	0	./surfaces/livemove-probe/livemove_probe_caps.basm	
+beyond	0	./surfaces/liveattest-probe/liveattest_probe_caps.basm	
+beyond	0	./surfaces/livemove-probe/livemove_probe_caps.basm	
+compat	0	./surfaces/liveattest-probe/liveattest_probe_caps.basm	
+public	0	./surfaces/test/hello_surface.basm	
+compat	0	./surfaces/livemove-probe/livemove_probe_caps.basm	
+public	0	./surfaces/proc/proc_caps.basm	
+public	0	./surfaces/test/test_surface_exec.basm	
+public	0	./surfaces/shell/shell_caps.basm	
+public	0	./surfaces/testimony-probe/testimony_probe_caps.basm	
+beyond	0	./surfaces/test/hello_surface.basm	
+beyond	0	./surfaces/proc/proc_caps.basm	
+beyond	0	./surfaces/test/test_surface_exec.basm	
+beyond	0	./surfaces/shell/shell_caps.basm	
+beyond	0	./surfaces/testimony-probe/testimony_probe_caps.basm	
+public	0	./tests/sovereign/basm_selfbuild_probe.basm	
+compat	0	./surfaces/test/test_surface_exec.basm	
+compat	0	./surfaces/test/hello_surface.basm	
+compat	0	./surfaces/proc/proc_caps.basm	
+compat	0	./surfaces/shell/shell_caps.basm	
+compat	0	./surfaces/testimony-probe/testimony_probe_caps.basm	
+beyond	0	./tests/sovereign/basm_selfbuild_probe.basm	
+public	0	./tests/sovereign/batch10_A_abi.basm	
+compat	0	./tests/sovereign/basm_selfbuild_probe.basm	
+public	0	./tests/sovereign/batch10_B_sbb.basm	
+beyond	0	./tests/sovereign/batch10_A_abi.basm	
+beyond	0	./tests/sovereign/batch10_B_sbb.basm	
+public	0	./tests/sovereign/batch10_B_notype.basm	
+public	0	./tests/sovereign/batch10_A_cross_jcc.basm	
+public	0	./tests/sovereign/batch10_A_endbr64.basm	
+compat	0	./tests/sovereign/batch10_A_abi.basm	
+compat	0	./tests/sovereign/batch10_B_sbb.basm	
+beyond	0	./tests/sovereign/batch10_A_cross_jcc.basm	
+beyond	0	./tests/sovereign/batch10_A_endbr64.basm	
+compat	0	./tests/sovereign/batch10_A_cross_jcc.basm	
+beyond	0	./tests/sovereign/batch10_B_notype.basm	
+public	0	./tests/sovereign/batch10_C_host.basm	
+compat	0	./tests/sovereign/batch10_A_endbr64.basm	
+compat	0	./tests/sovereign/batch10_B_notype.basm	
+public	0	./tests/sovereign/copy_page_abi.basm	
+beyond	0	./tests/sovereign/batch10_C_host.basm	
+beyond	0	./tests/sovereign/copy_page_abi.basm	
+compat	0	./tests/sovereign/batch10_C_host.basm	
+public	0	./tests/sovereign/hweight_abi.basm	
+beyond	0	./tests/sovereign/hweight_abi.basm	
+compat	0	./tests/sovereign/hweight_abi.basm	
+public	0	./tests/sovereign/batch10_C_movnti_repro.basm	
+compat	0	./tests/sovereign/copy_page_abi.basm	
+beyond	0	./tests/sovereign/batch10_C_movnti_repro.basm	
+compat	0	./tests/sovereign/batch10_C_movnti_repro.basm	
+public	0	./tests/sovereign/irqflags_abi.basm	
+public	0	./tests/sovereign/selfbuild_linker_fixture.basm	
+public	1	./toolchain/BearBasm/tests/regression/test_addressing.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	0	./tests/sovereign/selfbuild_linker_fixture.basm	
+beyond	0	./tests/sovereign/irqflags_abi.basm	
+public	0	./toolchain/BearBasm/tests/ifdef.basm	
+public	0	./toolchain/BearBasm/tests/local_labels.basm	
+compat	0	./tests/sovereign/selfbuild_linker_fixture.basm	
+compat	0	./tests/sovereign/irqflags_abi.basm	
+beyond	0	./toolchain/BearBasm/tests/local_labels.basm	
+beyond	1	./toolchain/BearBasm/tests/regression/test_addressing.basm	<stdin>:4: error: target profile requires BITS 64
+public	1	./toolchain/BearBasm/tests/regression/test_basic.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	0	./toolchain/BearBasm/tests/ifdef.basm	
+compat	0	./toolchain/BearBasm/tests/local_labels.basm	
+compat	0	./toolchain/BearBasm/tests/regression/test_addressing.basm	
+beyond	1	./toolchain/BearBasm/tests/regression/test_basic.basm	<stdin>:4: error: target profile requires BITS 64
+compat	0	./toolchain/BearBasm/tests/ifdef.basm	
+compat	0	./toolchain/BearBasm/tests/regression/test_basic.basm	
+public	1	./toolchain/BearBasm/tests/regression/test_bug07_movzx.basm	<stdin>:4: error: target profile requires BITS 64
+public	1	./toolchain/BearBasm/tests/regression/test_bug09_jmpfar.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	1	./toolchain/BearBasm/tests/regression/test_bug07_movzx.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	1	./toolchain/BearBasm/tests/regression/test_bug09_jmpfar.basm	<stdin>:4: error: target profile requires BITS 64
+public	1	./toolchain/BearBasm/tests/regression/test_bug11_push.basm	<stdin>:4: error: target profile requires BITS 64
+compat	0	./toolchain/BearBasm/tests/regression/test_bug09_jmpfar.basm	
+public	1	./toolchain/BearBasm/tests/regression/test_bug10_call.basm	<stdin>:4: error: target profile requires BITS 64
+compat	0	./toolchain/BearBasm/tests/regression/test_bug07_movzx.basm	
+beyond	1	./toolchain/BearBasm/tests/regression/test_bug11_push.basm	<stdin>:4: error: target profile requires BITS 64
+public	1	./toolchain/BearBasm/tests/regression/test_bug08_lea.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	1	./toolchain/BearBasm/tests/regression/test_bug10_call.basm	<stdin>:4: error: target profile requires BITS 64
+public	1	./toolchain/BearBasm/tests/regression/test_bug12_movmem.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	1	./toolchain/BearBasm/tests/regression/test_bug08_lea.basm	<stdin>:4: error: target profile requires BITS 64
+compat	0	./toolchain/BearBasm/tests/regression/test_bug10_call.basm	
+beyond	1	./toolchain/BearBasm/tests/regression/test_bug12_movmem.basm	<stdin>:4: error: target profile requires BITS 64
+compat	0	./toolchain/BearBasm/tests/regression/test_bug11_push.basm	
+compat	0	./toolchain/BearBasm/tests/regression/test_bug08_lea.basm	
+compat	0	./toolchain/BearBasm/tests/regression/test_bug12_movmem.basm	
+public	1	./toolchain/BearBasm/tests/regression/test_preproc.basm	<stdin>:4: error: target profile requires BITS 64
+public	0	./toolchain/BearBasm/tests/test_minimal_struct.basm	
+public	0	./toolchain/BearBasm/tests/test_istruc.basm	
+beyond	1	./toolchain/BearBasm/tests/regression/test_preproc.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	0	./toolchain/BearBasm/tests/test_minimal_struct.basm	
+public	1	./toolchain/BearBasm/tests/regression/test_sec03_depth.basm	<stdin>:4: error: target profile requires BITS 64
+public	1	./toolchain/BearBasm/tests/regression/test_warning_size.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	0	./toolchain/BearBasm/tests/test_istruc.basm	
+public	1	./toolchain/BearBasm/tests/regression/test_warning_unused.basm	<stdin>:4: error: target profile requires BITS 64
+beyond	1	./toolchain/BearBasm/tests/regression/test_warning_size.basm	<stdin>:4: error: target profile requires BITS 64
+compat	0	./toolchain/BearBasm/tests/regression/test_preproc.basm	
+beyond	1	./toolchain/BearBasm/tests/regression/test_warning_unused.basm	<stdin>:4: error: target profile requires BITS 64
+compat	0	./toolchain/BearBasm/tests/regression/test_warning_size.basm	
+compat	0	./toolchain/BearBasm/tests/regression/test_warning_unused.basm	
+beyond	1	./toolchain/BearBasm/tests/regression/test_sec03_depth.basm	<stdin>:4: error: target profile requires BITS 64
+compat	0	./toolchain/BearBasm/tests/test_minimal_struct.basm	
+compat	0	./toolchain/BearBasm/tests/regression/test_sec03_depth.basm	
+compat	0	./toolchain/BearBasm/tests/test_istruc.basm	
+public	0	./toolchain/BearBasm/tests/test_structures.basm	
+public	0	./toolchain/BearBasm/tests/test_simple_struct.basm	
+public	1	./toolchain/BearLinker/elf_boot.basm	<stdin>:24: error: target profile requires BITS 64
+beyond	0	./toolchain/BearBasm/tests/test_structures.basm	
+beyond	0	./toolchain/BearBasm/tests/test_simple_struct.basm	
+public	0	./toolchain/stage0/arena.basm	
+compat	0	./toolchain/BearBasm/tests/test_structures.basm	
+beyond	0	./toolchain/stage0/arena.basm	
+public	0	./toolchain/BearBasm/tests/variadic.basm	
+compat	0	./toolchain/BearBasm/tests/test_simple_struct.basm	
+compat	0	./toolchain/stage0/arena.basm	
+beyond	1	./toolchain/BearLinker/elf_boot.basm	<stdin>:24: error: target profile requires BITS 64
+beyond	0	./toolchain/BearBasm/tests/variadic.basm	
+public	0	./toolchain/stage0/codegen.basm	
+compat	1	./toolchain/BearLinker/elf_boot.basm	<stdin>:166: error: unknown instruction 'pusha'
+public	0	./toolchain/stage0/elf.basm	
+compat	0	./toolchain/BearBasm/tests/variadic.basm	
+beyond	0	./toolchain/stage0/elf.basm	
+public	0	./toolchain/stage0/ir.basm	
+public	0	./toolchain/stage0/io.basm	
+beyond	0	./toolchain/stage0/codegen.basm	
+compat	0	./toolchain/stage0/elf.basm	
+beyond	0	./toolchain/stage0/ir.basm	
+beyond	0	./toolchain/stage0/io.basm	
+public	0	./toolchain/stage0/main.basm	
+compat	0	./toolchain/stage0/ir.basm	
+compat	0	./toolchain/stage0/io.basm	
+public	0	./toolchain/stage0/lex.basm	
+beyond	0	./toolchain/stage0/main.basm	
+compat	0	./toolchain/stage0/codegen.basm	
+public	0	./toolchain/stage0/mem.basm	
+public	0	./toolchain/stage1/rt/crt1.basm	
+beyond	0	./toolchain/stage0/mem.basm	
+beyond	0	./toolchain/stage0/lex.basm	
+compat	0	./toolchain/stage0/mem.basm	
+beyond	0	./toolchain/stage1/rt/crt1.basm	
+compat	0	./toolchain/stage0/main.basm	
+public	0	./toolchain/stage0/start.basm	
+compat	0	./toolchain/stage1/rt/crt1.basm	
+compat	0	./toolchain/stage0/lex.basm	
+beyond	0	./toolchain/stage0/start.basm	
+public	0	./toolchain/stage2/st2_crt0.basm	
+compat	0	./toolchain/stage0/start.basm	
+beyond	0	./toolchain/stage2/st2_crt0.basm	
+compat	0	./toolchain/stage2/st2_crt0.basm	
+public	0	./toolchain/stage0/parse.basm	
+public	0	./toolchain/stage2/st2_globals.basm	
+beyond	0	./toolchain/stage2/st2_globals.basm	
+compat	0	./toolchain/stage2/st2_globals.basm	
+beyond	0	./toolchain/stage0/parse.basm	
+compat	0	./toolchain/stage0/parse.basm	

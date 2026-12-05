@@ -1,0 +1,7 @@
+/home/ec2-user/work/basm/build/host/basm --target-profile public -f elf64 -o /home/ec2-user/work/tina-batch10-B/blocker-sbb.o /home/ec2-user/work/tina-audit/tests/sovereign/batch10_B_sbb.basm
+
+B CAPABILITY PASS: sbb
+/home/ec2-user/work/basm/build/host/basm --target-profile public -f elf64 -o /home/ec2-user/work/tina-batch10-B/blocker-notype.o /home/ec2-user/work/tina-audit/tests/sovereign/batch10_B_notype.basm
+
+B CAPABILITY PASS: notype
+B GAS LOCAL NOTYPE CONTROL: binding=LOCAL type=NOTYPE size=1

@@ -1,0 +1,19 @@
+cmpxchg16b evidence: /tmp/opencode/tina-cmpxchg16b-wj47yikq
+PASS cmpxchg16b config=(16, 1, 1, 1, 0, 0): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(16, 1, 1, 1, 0, 1): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(16, 0, 0, 0, 0, 0): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(16, 0, 0, 0, 0, 1): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(16, 0, 0, 0, 1, 0): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(16, 0, 0, 0, 1, 1): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(16, 0, 1, 0, 0, 0): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(16, 0, 1, 0, 0, 1): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(32, 1, 1, 1, 1, 0): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(32, 1, 1, 1, 1, 1): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(8, 1, 1, 1, 0, 0): bytes/size/GS/branches/returns; not executed
+PASS cmpxchg16b config=(8, 1, 1, 1, 0, 1): bytes/size/GS/branches/returns; not executed
+PASS negative control: zero-size rejected
+PASS negative control: wrong-JNE-target rejected
+PASS negative control: missing-GS rejected
+PASS negative control: wrong-thunk-offset rejected
+PASS negative control: wrong-thunk-addend rejected
+PASS negative control: optimized Python cannot disable assertions

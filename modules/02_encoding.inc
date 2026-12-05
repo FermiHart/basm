@@ -2502,13 +2502,17 @@ static void do_instruction_body(void) {
     break;
 #ifndef BASM_PUBLIC_ONLY
     case INSN_popad:
-    {
-        emit(0x61);
-    }
-    break;
     case INSN_popa:
+    case INSN_pushad:
+    case INSN_pusha:
     {
-        emit(0x61);
+        /* Legacy stack-group transfers exist only outside long mode.  In
+         * 16-bit mode the 32-bit forms carry an operand-size prefix; in
+         * 32-bit mode NASM treats the short mnemonics as the 32-bit form. */
+        int wide = (kind==INSN_popad || kind==INSN_pushad);
+        if(g_bits==64) die2("instruction not supported in 64-bit mode",op);
+        if(g_bits==16 && wide) emit(0x66);
+        emit((kind==INSN_popa || kind==INSN_popad) ? 0x61 : 0x60);
     }
     break;
 #endif
@@ -2554,14 +2558,7 @@ static void do_instruction_body(void) {
         emit(0x9d);
     }
     break;
-#ifndef BASM_PUBLIC_ONLY
-    case INSN_pushad:
-    {
-        emit(0x60);
-    }
-    break;
-#endif
-    case INSN_retfq:
+case INSN_retfq:
     {
         emit(0x48); emit(0xcb);
     }

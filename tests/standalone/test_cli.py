@@ -244,6 +244,35 @@ class CliContract(unittest.TestCase):
         self.assertEqual(output.read_bytes(), b"previous successful artifact")
         self.assertFalse(list(self.directory.glob("out.o.tmp.*")))
 
+    def test_compat_legacy_stack_group_matches_nasm_bits(self):
+        if self.build_profile != "bootstrap-capable":
+            self.skipTest("legacy stack operations are compatibility-only")
+        cases = (
+            (16, "pusha", b"\x60"),
+            (16, "pushad", b"\x66\x60"),
+            (16, "popa", b"\x61"),
+            (16, "popad", b"\x66\x61"),
+            (32, "pusha", b"\x60"),
+            (32, "pushad", b"\x60"),
+            (32, "popa", b"\x61"),
+            (32, "popad", b"\x61"),
+        )
+        for bits, mnemonic, expected in cases:
+            with self.subTest(bits=bits, mnemonic=mnemonic):
+                (self.directory / "source.basm").write_text(
+                    f"bits {bits}\n{mnemonic}\n", encoding="utf-8")
+                output = f"{mnemonic}-{bits}.bin"
+                self.succeeds("-f", "bin", "-o", output, "source.basm")
+                self.assertEqual((self.directory / output).read_bytes(), expected)
+        for mnemonic in ("pusha", "pushad", "popa", "popad"):
+            with self.subTest(bits=64, mnemonic=mnemonic):
+                (self.directory / "source.basm").write_text(
+                    f"bits 64\n{mnemonic}\n", encoding="utf-8")
+                output = f"{mnemonic}-64.bin"
+                result = self.refuses("-f", "bin", "-o", output, "source.basm")
+                self.assertIn("64-bit", result.stderr)
+                self.assertFalse((self.directory / output).exists())
+
     def test_explicit_profiles_remain_available_only_in_their_build(self):
         result = self.succeeds("--target-profile", "public", "--capabilities")
         manifest = json.loads(result.stdout)

@@ -1,0 +1,6 @@
+PASS config 0: (16, 1, 1, 1, 0): every executable byte, ELF metadata and GAS relocations
+PASS config 1: (16, 0, 0, 0, 0): every executable byte, ELF metadata and GAS relocations
+PASS config 2: (16, 0, 0, 0, 1): every executable byte, ELF metadata and GAS relocations
+PASS config 3: (32, 1, 1, 1, 1): every executable byte, ELF metadata and GAS relocations
+PASS config 4: (8, 1, 1, 1, 0): every executable byte, ELF metadata and GAS relocations
+PASS five-config native/GAS/objtool gate, metadata/opcode mutants and atomic-output refusals

@@ -1,0 +1,9 @@
+hweight evidence: /tmp/opencode/tina-hweight-01frtdct
+PASS hweight config=(16, 1, 1, 1, 0): function bytes/sizes, exports, ABI (924588 calls)
+PASS hweight config=(16, 0, 0, 0, 0): function bytes/sizes, exports, ABI (924588 calls)
+PASS hweight config=(16, 0, 0, 0, 1): function bytes/sizes, exports, ABI (924588 calls)
+PASS hweight config=(16, 0, 1, 0, 0): function bytes/sizes, exports, ABI (924588 calls)
+PASS hweight config=(32, 1, 1, 1, 1): function bytes/sizes, exports, ABI (924588 calls)
+PASS hweight config=(8, 1, 1, 1, 0): function bytes/sizes, exports, ABI (924588 calls)
+PASS negative control: zero function size rejected
+PASS negative control: optimized Python cannot disable the contract gate

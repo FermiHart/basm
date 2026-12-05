@@ -1,0 +1,55 @@
+{
+  "schema": "basm-tinalinux-audit-v1",
+  "date": "2026-12-05",
+  "tinalinux": {
+    "branch": "work/sovereign-factory-20261124",
+    "revision": "79b2cc6bdf1160f248d1fbf30ac40051b641930a",
+    "executed": false,
+    "method": "static inventory and host-side consumers; kernel configured only for headers/objtool"
+  },
+  "basm": {
+    "binary_selection_for_tina": "basm-compat installed as the canonical basm path",
+    "public_sha256": "9ce1fc2933d9ca17bdebc3ae53dc7665241caca9cb34dc23102dee226e16c954",
+    "compat_sha256": "993f596a255849c8a487743893cbe9d99b205fff6db7cb786ecdc3998fb7e0e6",
+    "elftool_sha256": "67ee768a5deea7b7a3e06325162a73c1c6100ec3106623ce09d3448d6ff68467",
+    "gate": "60/60 PASS after the legacy stack fix"
+  },
+  "checks": {
+    "hweight": "PASS",
+    "irqflags": "PASS",
+    "cmpxchg16b": "PASS",
+    "copy_page": "PASS",
+    "batch10_A_native_and_abi": "PASS",
+    "batch10_A_original_negative_assertion": "FAIL (test accepts only the pre-%error diagnostic)",
+    "batch10_A_adjusted_negative_assertion": "PASS",
+    "batch10_B_blockers": "PASS",
+    "batch10_leaf_checker": "PASS (9/9)",
+    "copy_user_objtool": "PASS",
+    "basm_kbuild_failure": "PASS",
+    "basm_batch_contract": "PASS",
+    "legacy_basm_suite": "PASS (7 PASS, 11 SKIP, 0 FAIL)",
+    "legacy_elftool_diff": "PASS",
+    "legacy_elftool_attest_test": "FAIL (stale test expects source hash after signature failure)",
+    "blibc_functional_oracle": "PASS",
+    "blibc_metadata_parity": "FAIL (native source declares no FUNC/HIDDEN; documented Tina source gap)"
+  },
+  "source_sweep": {
+    "files": 100,
+    "public": {"pass": 63, "fail": 37},
+    "beyond": {"pass": 63, "fail": 37},
+    "compat": {"pass": 76, "fail": 24},
+    "note": "failures are dominated by missing build defines; active consumers were exercised separately"
+  },
+  "fixed_in_basm": [
+    "legacy pusha/pushad/popa/popad encoding in BITS 16/32 and explicit 64-bit refusal"
+  ],
+  "external_followups": [
+    "update Tina batch10_A_test.py negative assertion to accept the implemented %error diagnostic",
+    "update Tina's vendored elftool_attest_test.sh to signature-first rejection semantics",
+    "align Tina kernel exec-proof v1 parser (2288-byte descriptor) with Basm exec-proof v2 before enabling --emit-exec-proof",
+    "use the canonical sibling AP trampoline source pinned by --bootstrap ap-trampoline-v1",
+    "use basm-compat, not the public-only binary, as the drop-in basm path for Tina"
+  ],
+  "blocking_defects": [],
+  "remote_publication": false
+}
