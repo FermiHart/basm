@@ -426,6 +426,43 @@ class PackagingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsafe"):
             installer.uninstall(target)
 
+    def test_package_checksum_symlink_is_replaced_not_followed(self):
+        archive = self.root / "pkg.tar.gz"
+        checksum = self.root / "pkg.tar.gz.sha256"
+        witness = self.root / "witness"
+        witness.write_bytes(b"must not be overwritten\n")
+        checksum.symlink_to(witness)
+
+        returned = packager.publish_archive(
+            archive, "pkg", {"payload.txt": (b"payload\n", 0o644)}, 0)
+
+        self.assertEqual(returned, checksum)
+        self.assertFalse(checksum.is_symlink())
+        self.assertEqual(witness.read_bytes(), b"must not be overwritten\n")
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        self.assertEqual(checksum.read_text(), digest + "  " + archive.name + "\n")
+
+    def test_package_checksum_failure_restores_complete_prior_pair(self):
+        archive = self.root / "pkg.tar.gz"
+        checksum = self.root / "pkg.tar.gz.sha256"
+        archive.write_bytes(b"old archive\n")
+        checksum.write_bytes(b"old checksum\n")
+        real_replace = os.replace
+
+        def fail_checksum(source, destination):
+            if Path(destination) == checksum:
+                raise OSError(errno.EIO, "injected checksum publication failure")
+            return real_replace(source, destination)
+
+        with mock.patch.object(packager.os, "replace", side_effect=fail_checksum):
+            with self.assertRaisesRegex(OSError, "injected checksum"):
+                packager.publish_archive(
+                    archive, "pkg", {"payload.txt": (b"new payload\n", 0o644)}, 0)
+
+        self.assertEqual(archive.read_bytes(), b"old archive\n")
+        self.assertEqual(checksum.read_bytes(), b"old checksum\n")
+        self.assertFalse(list(self.root.glob(".bear-basm-*")))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
